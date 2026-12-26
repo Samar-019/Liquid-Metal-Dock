@@ -43,5 +43,4 @@ jobs:
             dist/LiquidMetalDock-Portable.exe \
             dist/LiquidMetalDock-Installer.zip \
             dist/LiquidMetalDock-Source.zip \
-            dist/LiquidMetalDock.exe \
             --clobber

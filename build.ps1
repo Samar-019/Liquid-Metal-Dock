@@ -44,7 +44,6 @@ if (Test-Path "$PSScriptRoot\SetupWizard.cs") {
     /resource:LiquidMetalDock.exe,LiquidMetalDock.exe /resource:SetupWizard.xaml,SetupWizard.xaml /resource:Styles.xaml,Styles.xaml /resource:LiquidMetalDock.ico,LiquidMetalDock.ico `
     SetupWizard.cs
   if ($LASTEXITCODE) { exit 1 }
-  Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock.exe" -Force
   Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock-Portable.exe" -Force
-  "Built dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, and dist\LiquidMetalDock.exe"
+  "Built dist\LiquidMetalDock-Setup.exe and dist\LiquidMetalDock-Portable.exe"
 }
