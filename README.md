@@ -4,7 +4,7 @@
 
 A free app that makes Windows 11 feel like yours. It has four parts, and you switch on the ones you want: a **dock/taskbar** that moves like liquid, **live wallpapers**, animated **cursors** with trails and click effects, and satisfying **click sounds**.
 
-**[Latest Release (v2.0.0)](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest)** | **[Download setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/setup.exe)** | **[Portable EXE](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)** | **[Installer ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip)** | **[Source ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip)**
+**[Latest Release (v2.0.0)](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest)** | **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** | **[Portable EXE](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)** | **[Installer ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip)** | **[Source ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip)**
 
 ## Taskbar
 
@@ -34,7 +34,7 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
 
 ## Install
 
-1. **[Download setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/setup.exe)** (or standalone **[LiquidMetalDock-Portable.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)**).
+1. **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** (or standalone **[LiquidMetalDock-Portable.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)**).
 2. Open it. It is not signed, so Windows may show a blue warning. If you are happy to run it, choose **More info**, then **Run anyway**.
 3. Pick a style and press **Install Liquid Metal Dock**. That is all: Liquid Metal Dock puts itself in place and becomes your dock. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
 

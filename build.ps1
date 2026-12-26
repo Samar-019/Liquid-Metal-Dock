@@ -1,4 +1,4 @@
-# Builds LiquidMetalDock.exe and dist\setup.exe with the C# compiler that ships with Windows; nothing to install.
+# Builds LiquidMetalDock.exe and dist\LiquidMetalDock-Setup.exe with the C# compiler that ships with Windows; nothing to install.
 Set-Location $PSScriptRoot
 $fw = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 $md = 'C:\Windows\System32\WinMetadata'
@@ -35,15 +35,16 @@ $env:LIQUIDMETALDOCK_DATA = "$env:TEMP\liquidmetaldock-selftest" # not the real 
 $p = Start-Process .\LiquidMetalDock.exe '--selftest' -Wait -PassThru
 "self-test exit code: $($p.ExitCode) (0 = pass, else the number of the check that failed)"
 if ($p.ExitCode) { exit 1 }
-# Build standalone setup.exe embedding the verified LiquidMetalDock.exe
+# Build standalone LiquidMetalDock-Setup.exe embedding the verified LiquidMetalDock.exe
 if (Test-Path "$PSScriptRoot\SetupWizard.cs") {
   New-Item -ItemType Directory -Force -Path "$PSScriptRoot\dist" | Out-Null
-  & "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:dist\setup.exe /win32icon:LiquidMetalDock.ico `
+  & "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:dist\LiquidMetalDock-Setup.exe /win32icon:LiquidMetalDock.ico `
     /lib:"$fw\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll `
     /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
     /resource:LiquidMetalDock.exe,LiquidMetalDock.exe /resource:SetupWizard.xaml,SetupWizard.xaml /resource:Styles.xaml,Styles.xaml /resource:LiquidMetalDock.ico,LiquidMetalDock.ico `
     SetupWizard.cs
   if ($LASTEXITCODE) { exit 1 }
   Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock.exe" -Force
-  "Built dist\setup.exe and dist\LiquidMetalDock.exe"
+  Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock-Portable.exe" -Force
+  "Built dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, and dist\LiquidMetalDock.exe"
 }

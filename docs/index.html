@@ -198,7 +198,7 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
 <section id="top" data-name="Liquid Metal Dock">
   <h1 id="word" aria-label="Liquid Metal Dock"></h1>
   <p>A liquid taskbar, live wallpapers, animated cursors and click sounds.<br>Try it: run your mouse along the bar below.</p>
-  <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+  <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
 </section>
 
 <section id="previews" data-name="Previews">
@@ -261,11 +261,11 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
   <svg class="edge top" fill="#fff" preserveAspectRatio="none"><path/></svg>
   <div class="in">
     <h2>Give your taskbar a pulse</h2>
-    <div class="row"><a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+    <div class="row"><a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
     <p>Free, for 64-bit Windows 11, and it shows on every monitor. One small file, no account. It downloads straight from <a href="https://github.com/Samar-019/Liquid-Metal-Dock">its GitHub page</a>.</p></div>
     <p id="msg" role="status"></p>
     <ol>
-      <li><b>Download setup.exe</b>Press the button above. It installs Liquid Metal Dock cleanly and lands in your Downloads folder.</li>
+      <li><b>Download LiquidMetalDock-Setup.exe</b>Press the button above. It installs Liquid Metal Dock cleanly and lands in your Downloads folder.</li>
       <li><b>Open it</b>It's a new app without a paid signature, so Windows may show a blue warning. If you're happy to run it, choose More info, then Run anyway.</li>
       <li><b>Press Install</b>Liquid Metal Dock puts itself in place and becomes your dock. Turn on the cursor, the sounds and a live wallpaper under Home if you want them. It tells you when a new version is out.</li>
     </ol>
@@ -717,7 +717,7 @@ $('#round').oninput = e => look.round = +e.target.value;
 /* ---------- download ---------- */
 const msg = $('#msg'), say = s => { msg.textContent = s; msg.style.display = 'block'; };
 if (!/Windows/.test(navigator.userAgent)) say('Liquid Metal Dock only runs on Windows. Open this page on your PC to use it.');
-else for (const a of document.querySelectorAll('a.get')) a.addEventListener('click', () => { say('Your download is starting. When it is done, open setup.exe and press Install.'); $('#download ol').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
+else for (const a of document.querySelectorAll('a.get')) a.addEventListener('click', () => { say('Your download is starting. When it is done, open LiquidMetalDock-Setup.exe and press Install.'); $('#download ol').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
 
 /* ---------- one loop for everything ---------- */
 let last = 0, t0 = 0;
