@@ -264,7 +264,9 @@
           <TextBlock Style="{StaticResource Title}" Text="Look"/>
           <ListBox x:Name="StyleList" Style="{StaticResource Choices}" SelectedValue="{Binding Style}" AutomationProperties.Name="Style"/>
           <TextBlock Style="{StaticResource H}" Text="Border glow"/>
-          <ListBox x:Name="BorderList" Style="{StaticResource Choices}" SelectedValue="{Binding BorderFx}" AutomationProperties.Name="Border glow"/>
+          <ListBox x:Name="BorderList" Style="{StaticResource Choices}" SelectedValue="{Binding BorderFx}" AutomationProperties.Name="Border glow">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+          </ListBox>
           <Border Style="{StaticResource Group}"><StackPanel>
             <DockPanel Style="{StaticResource Row}">
               <ListBox x:Name="AccentList" Style="{StaticResource Dots}" DockPanel.Dock="Right" SelectedValue="{Binding Accent}" AutomationProperties.Name="Accent colour"/>

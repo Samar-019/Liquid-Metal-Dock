@@ -322,10 +322,10 @@ public class LiquidBar : Surface
     static readonly Brush faint = Goo.Ice(new SolidColorBrush(Color.FromArgb(1, 0, 0, 0))); // should the shader ever not run, there is nothing to see
 }
 
-// Shared animated multi-colour border glow (Rainbow, Neon, RGB, Aurora) for the dock, previews, and panels.
+// Shared animated multi-colour border glow (all 12 website themes + Off) for the dock, previews, and panels.
 public static class GlowBorder
 {
-    public static readonly string[] Modes = new[] { "Off", "Rainbow", "Neon", "RGB", "Aurora" };
+    public static readonly string[] Modes = new[] { "Off", "Rainbow", "Neon", "RGB", "Aurora", "Liquid Metal", "Sunset", "Ocean", "Emerald", "Sakura", "Gold", "Ice", "Crimson" };
     public static double Phase { get; private set; }
     static string mode = "Off";
     static readonly System.Collections.Generic.HashSet<Action> listeners = new System.Collections.Generic.HashSet<Action>();
@@ -340,7 +340,7 @@ public static class GlowBorder
             double dt = Math.Min(0.1, (now - last).TotalSeconds);
             last = now;
             if (mode == "Off" || listeners.Count == 0) { clock.Stop(); return; }
-            double speed = mode == "RGB" ? 0.36 : mode == "Rainbow" ? 0.24 : 0.16;
+            double speed = mode == "RGB" ? 0.36 : mode == "Rainbow" ? 0.24 : (mode == "Crimson" || mode == "Neon") ? 0.20 : 0.16;
             Phase = (Phase + dt * speed) % 1.0;
             foreach (var cb in new System.Collections.Generic.List<Action>(listeners)) cb();
         };
@@ -382,35 +382,44 @@ public static class GlowBorder
         return Color.FromArgb(a, (byte)Math.Round(ch(h + 1.0 / 3) * 255), (byte)Math.Round(ch(h) * 255), (byte)Math.Round(ch(h - 1.0 / 3) * 255));
     }
 
+    static void AddHexStops(GradientStopCollection stops, byte alpha, params string[] hex)
+    {
+        for (int i = 0; i < hex.Length; i++)
+        {
+            var c = (Color)ColorConverter.ConvertFromString(hex[i]);
+            stops.Add(new GradientStop(Color.FromArgb(alpha, c.R, c.G, c.B), i / (double)(hex.Length - 1)));
+        }
+    }
+
     public static Brush Brush(string m, double phase, byte alpha = 255)
     {
         m = Normalize(m);
         if (m == "Off") return Brushes.Transparent;
         var stops = new GradientStopCollection();
         if (m == "Rainbow")
-        {
             for (int i = 0; i <= 5; i++) stops.Add(new GradientStop(Hsl(phase + i * 0.2, 0.96, 0.62, alpha), i / 5.0));
-        }
         else if (m == "Neon")
-        {
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 0, 246, 255), 0.0));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 255, 42, 185), 0.35));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 152, 66, 255), 0.68));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 0, 246, 255), 1.0));
-        }
+            AddHexStops(stops, alpha, "#00F6FF", "#FF2AB9", "#9842FF", "#00F6FF");
         else if (m == "RGB")
-        {
-            double sh = phase * 1.5;
-            for (int i = 0; i <= 3; i++) stops.Add(new GradientStop(Hsl(sh + i * 0.33, 1.0, 0.56, alpha), i / 3.0));
-        }
-        else // Aurora
-        {
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 32, 238, 168), 0.0));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 48, 210, 250), 0.32));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 138, 96, 255), 0.66));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 255, 92, 198), 0.85));
-            stops.Add(new GradientStop(Color.FromArgb(alpha, 32, 238, 168), 1.0));
-        }
+            for (int i = 0; i <= 3; i++) stops.Add(new GradientStop(Hsl(phase * 1.5 + i * 0.33, 1.0, 0.56, alpha), i / 3.0));
+        else if (m == "Aurora")
+            AddHexStops(stops, alpha, "#20EEA8", "#30D2FA", "#8A60FF", "#FF5CC6", "#20EEA8");
+        else if (m == "Liquid Metal")
+            AddHexStops(stops, alpha, "#FFFFFF", "#C2CDE0", "#6B778D", "#EEF4FF", "#FFFFFF");
+        else if (m == "Sunset")
+            AddHexStops(stops, alpha, "#FF512F", "#FF8C42", "#FFBE0B", "#DD2476", "#FF512F");
+        else if (m == "Ocean")
+            AddHexStops(stops, alpha, "#0077B6", "#00B4D8", "#48CAE4", "#2EC4B6", "#0077B6");
+        else if (m == "Emerald")
+            AddHexStops(stops, alpha, "#00FF87", "#00C978", "#60EFFF", "#16A34A", "#00FF87");
+        else if (m == "Sakura")
+            AddHexStops(stops, alpha, "#FF758F", "#FF9EBB", "#C084FC", "#FDE2E4", "#FF758F");
+        else if (m == "Gold")
+            AddHexStops(stops, alpha, "#FFD700", "#FFB703", "#FFF3B0", "#C98A1C", "#FFD700");
+        else if (m == "Ice")
+            AddHexStops(stops, alpha, "#E0F7FF", "#7DD3FC", "#818CF8", "#FFFFFF", "#E0F7FF");
+        else // Crimson
+            AddHexStops(stops, alpha, "#FF003C", "#FF4D00", "#FF9E00", "#9B002C", "#FF003C");
         double ang = phase * Math.PI * 2.0;
         var br = new LinearGradientBrush(stops, new Point(0.5 - 0.5 * Math.Cos(ang), 0.5 - 0.5 * Math.Sin(ang)), new Point(0.5 + 0.5 * Math.Cos(ang), 0.5 + 0.5 * Math.Sin(ang)));
         return Goo.Ice(br);

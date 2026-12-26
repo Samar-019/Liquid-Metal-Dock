@@ -2,6 +2,14 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.3.0] — 2026-12-26
+
+### Added
+- **All 12 In-App Theme & Border Glow Modes (`Settings > Look`):** Expanded `GlowBorder` (`Liquid.cs`) to include all 12 website themes — **`Rainbow`**, **`Neon`**, **`RGB`**, **`Aurora`**, **`Liquid Metal`**, **`Sunset`**, **`Ocean`**, **`Emerald`**, **`Sakura`**, **`Gold`**, **`Ice`**, and **`Crimson`** (plus **`Off`**) — animating seamlessly across the dock, window previews, and glass panels.
+- **Website Multi-Colour Overhaul (`docs/index.html`):** Added **7 new website themes** (12 total) with a navbar **Theme Picker dropdown**, `localStorage` persistence, a full-screen live multi-colour WebGL glow shader (`#sea`), animated viewport/card border rims, FAQ accordion, Open Graph / Twitter metadata, and mobile polish.
+- **Repository Quality:** Added `Build & Self-Test CI` (`.github/workflows/ci.yml`), `CODE_OF_CONDUCT.md`, `docs/robots.txt`, `docs/sitemap.xml`, and enabled **GitHub Discussions**.
+- Updated `--selftest` to validate all 13 `BorderFx` modes (`Off` + 12 themes).
+
 ## [v2.2.0] — 2026-12-26
 
 ### Added
