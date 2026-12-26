@@ -169,14 +169,16 @@ public class GlassPanel : Window
         ShowInTaskbar = false; Topmost = true; UseLayoutRounding = true;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 13;
         SetResourceReference(ForegroundProperty, "TextBrush");
-        Content = all; all.Children.Add(water); all.Children.Add(Body); Fit(0);
+        Content = all; all.Children.Add(water); all.Children.Add(rimFx); all.Children.Add(Body); Fit(0);
         SourceInitialized += delegate
         {
             hwnd = new WindowInteropHelper(this).Handle;
             var src = HwndSource.FromHwnd(hwnd); src.CompositionTarget.BackgroundColor = Colors.Transparent; src.AddHook(Behind);
             if (liquid) Clear(); else Native.Blur(hwnd, Tone(S));
+            GlowBorder.Attach(PaintRim); PaintRim();
         };
-        Closing += Sink; Closed += delegate { gone = true; Dried(); if (Gone != null) Gone(); }; ContentRendered += delegate { shown = true; };
+        SizeChanged += delegate { if (!liquid) PaintRim(); };
+        Closing += Sink; Closed += delegate { gone = true; GlowBorder.Detach(PaintRim); Dried(); if (Gone != null) Gone(); }; ContentRendered += delegate { shown = true; if (!liquid) PaintRim(); };
         Deactivated += delegate { if (!Hold && !closing) Close(); };
         MouseMove += delegate(object o, MouseEventArgs e) { if (!liquid || closing || glass == null) return; var p = e.GetPosition(all); if (near.X < .02) { mouseX.X = p.X; mouseY.X = p.Y; } mouseX.To = p.X; mouseY.To = p.Y; near.To = .8; Loop.Run(Flow); }; // the water notices the mouse
         MouseLeave += delegate { if (!liquid || closing || glass == null) return; near.To = 0; Loop.Run(Flow); };
@@ -273,7 +275,8 @@ public class GlassPanel : Window
 
     // ---------- Liquid: it comes out of the bar as a drop, shoots up and spreads into a pane of water, and pours back again ----------
     // Lengths are measured from the corner of the window; heights count towards the bar, so a bar at the top is the same picture upside down.
-    readonly bool liquid; readonly Grid all = new Grid(); readonly Surface water = new Surface(); readonly Swell swell = new Swell(); Blob glass; readonly MatrixTransform place = new MatrixTransform();
+    readonly bool liquid; readonly Grid all = new Grid(); readonly Surface water = new Surface(); readonly Surface rimFx = new Surface(); readonly Swell swell = new Swell(); Blob glass; readonly MatrixTransform place = new MatrixTransform();
+    Rect lastRimRect; double lastRimRadius = 14, lastRimOpen;
     const double Room = 46, Ball = 36; // around the panel, for its shadow and what splashes; size of the drop
     readonly Spring outward = new Spring(0), wide = new Spring(0), high = new Spring(0), puff = new Spring(0), mouseX = new Spring(0), mouseY = new Spring(0), near = new Spring(0);
     double side, far, deep, stand, stir, snap, gulp = 9, since, flow; int dir; bool home, spray, wet, clear; Rect drawn; IntPtr before; Brush tint; // side, far: room beside and beyond the panel; deep: the middle of the bar; stand: where the drop comes out of it; before: who had the focus; wet: on its way in or out; clear: it is all there
@@ -334,7 +337,22 @@ public class GlassPanel : Window
         if (Native.GetForegroundWindow() == hwnd && before != hwnd && Native.IsWindowVisible(before)) Native.SetForegroundWindow(before); // what is typed now is meant for the app again
         if (high.X > .5) { double w = across, h = tall * high.X; swell.Lag(side + w / 2, far + tall, w, h, 10); swell.Push(-190, Math.PI / 2, .7); } gulp = -.3; Loop.Run(Flow);
     }
-    void Dried() { pools.Remove(this); if (glass != null || tint != null) { if (wet || snap < 9) D.Tie(0, 0, 0, 0); water.Dye(null); water.Paint(dc => { }); glass = null; tint = null; } wet = false; if (hwnd != IntPtr.Zero && liquid && !gone) Only(0, 0, 0, 0); }
+    void Dried() { pools.Remove(this); if (glass != null || tint != null) { if (wet || snap < 9) D.Tie(0, 0, 0, 0); water.Dye(null); water.Paint(dc => { }); rimFx.Paint(dc => { }); glass = null; tint = null; } wet = false; if (hwnd != IntPtr.Zero && liquid && !gone) Only(0, 0, 0, 0); }
+    void PaintRim()
+    {
+        if (gone || !IsVisible || !GlowBorder.Active(S.BorderFx)) { rimFx.Paint(dc => { }); return; }
+        if (liquid)
+        {
+            if (lastRimOpen <= 0.02 || lastRimRect.Width < 4) { rimFx.Paint(dc => { }); return; }
+            rimFx.Paint(dc => GlowBorder.DrawRounded(dc, S.BorderFx, lastRimRect, lastRimRadius, lastRimOpen, 2.0));
+        }
+        else
+        {
+            double w = ActualWidth, h = ActualHeight;
+            if (w < 4 || h < 4) return;
+            rimFx.Paint(dc => GlowBorder.DrawRounded(dc, S.BorderFx, new Rect(1, 1, w - 2, h - 2), 14, closing ? 0 : 1.0, 2.0));
+        }
+    }
     protected void Nudge(double from) { if (liquid && clear) { swell.Push(60, from, .6); Loop.Run(Flow); } } // something moved in it
     static double Mix(double a, double b, double k) { return a + (b - a) * k; }
     bool Flow(double dt)
@@ -370,13 +388,15 @@ public class GlassPanel : Window
         double r = Math.Min(Mix(Mix(60, 26, Goo.Smooth(open * 1.3)), 54, Goo.Clamp(puff.X / 10)), Math.Min(w, h) / 2), half = Mix(Ball * .42, 9, Goo.Smooth(k)) * (1 - .45 * Goo.Clamp(snap)), hold = 1 - Goo.Clamp(snap), rise = D.Rise(at), left = D.Rise(at - 16), right = D.Rise(at + 16);
         double leaves = Math.Max(mid - Math.Max(0, w / 2 - r - half), Math.Min(mid + Math.Max(0, w / 2 - r - half), stand)), firm = Goo.Smooth((k - .12) / .2), full = gulp > 1.3 ? 0 : 9 * Goo.Smooth(1 - Math.Abs(gulp - .5) / .8);
         if (wet) D.Tie(at, hold * (half + 9), hold * firm, hold * 6);
+        var panelRect = new Rect(mid - w / 2, dir > 0 ? low - h : Height - low, w, h);
         if (glass != null)
         {
             glass.Set(Blob.Body, mid, low - h / 2, w / 2, h / 2); glass.Set(Blob.Neck, snap > 2.4 ? -9999 : leaves, snap > 2.4 ? -9999 : stand, deep - D.BarHeight / 2 + S.Gap - rise + sunk, half); glass.Set(Blob.Lie, (left - right) / 32, (rise - (left + right) / 2) / 256, gulp, full);
             glass.Set(Blob.More, snap, mouseX.X, dir > 0 ? mouseY.X : Height - mouseY.X, near.X); glass.Set(Blob.Form, r, (closing && home ? 3 : Mix(4.5, 8, stir)) * .69, D.BarLight, 0); glass.Set(Blob.Look, S.Style == "White" ? 1 : 0, stir, round, 0);
             D.Cast(glass, Left, Top + drawn.Y, at, flow); swell.Show(glass, mid, low, w, h, 0, round, 0);
         }
-        else water.Paint(dc => dc.DrawRoundedRectangle(tint, rim, new Rect(mid - w / 2, dir > 0 ? low - h : Height - low, w, h), r, r));
+        else water.Paint(dc => dc.DrawRoundedRectangle(tint, rim, panelRect, r, r));
+        lastRimRect = panelRect; lastRimRadius = r; lastRimOpen = Goo.Smooth(open); PaintRim();
         if (clear) { place.Matrix = Matrix.Identity; return; }
         double size = Math.Min(1, Math.Min(W / across, H / tall)), cy = low - H / 2; if (dir < 0) cy = Height - cy; // it keeps its proportions and stays inside, however the water around it stretches
         place.Matrix = new Matrix(size, 0, 0, size, mid - Body.Margin.Left - size * Body.Width / 2, cy - Body.Margin.Top - size * Body.Height / 2); Body.Opacity = Goo.Smooth((open - .3) / .45);

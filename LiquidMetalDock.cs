@@ -28,7 +28,7 @@ using Microsoft.Win32;
 using Path = System.IO.Path;
 [assembly: AssemblyTitle("Liquid Metal Dock")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup
@@ -41,6 +41,7 @@ public class AppGroup
 public class Settings : INotifyPropertyChanged
 {
     public string Style { get; set; }
+    public string BorderFx { get; set; } // Off, Rainbow, Neon, RGB, Aurora
     public string Accent { get; set; }
     public string Layout { get; set; }
     public string Position { get; set; }
@@ -137,7 +138,7 @@ public class Settings : INotifyPropertyChanged
 
     public void ResetLook()
     {
-        Style = "Glass"; Accent = "#34C759"; Layout = "Floating"; Position = "Bottom";
+        Style = "Glass"; BorderFx = "Off"; Accent = "#34C759"; Layout = "Floating"; Position = "Bottom";
         Opacity = 45; Blur = 24; IconSize = 30; Radius = 18; Gap = 6; Tiles = Liquid = true; HoverFx = "Calm"; LaunchStyle = "Water drop"; SwitchStyle = "Enlarge"; PanelFx = "Liquid"; Photo = ""; PhotoAt = 50; Plain = null;
         Notify();
     }
@@ -174,6 +175,7 @@ public class Settings : INotifyPropertyChanged
         s.WallStyle = Wall.Of(s.WallStyle).Name; if (s.WallFps != "30" && s.WallFps != "120") s.WallFps = "60"; if (s.WallDetail != "Sharp" && s.WallDetail != "Light") s.WallDetail = "Automatic";
         s.WallLooks = (s.WallLooks ?? new Dictionary<string, WallLook>()).Where(p => p.Value != null && Wall.Kinds.Any(k => k.Name == p.Key)).ToDictionary(p => p.Key, p => p.Value); foreach (var l in s.WallLooks.Values) l.Fix();
         s.CursorColour = Colour(s.CursorColour); s.FxColour = Colour(s.FxColour);
+        s.BorderFx = GlowBorder.Normalize(s.BorderFx);
         if (s.Events == null) s.Events = new Dictionary<string, List<string>>();
         if (s.Groups != null) { s.Groups.RemoveAll(g => g == null || g.Apps == null); foreach (var g in s.Groups) g.Apps.RemoveAll(a => a == null || a.Id == null); }
         try { ColorConverter.ConvertFromString(s.Accent); } catch { s.Accent = "#34C759"; }
@@ -258,6 +260,7 @@ public partial class Dock : Window
 {
     readonly Settings S;
     readonly Grid bar = new Grid { VerticalAlignment = VerticalAlignment.Center }; readonly LiquidBar liquid = new LiquidBar();
+    readonly Surface borderRim = new Surface();
     readonly Border tint = new Border();
     readonly StackPanel apps = new StackPanel { Orientation = Orientation.Horizontal };
     readonly StackPanel widgets = new StackPanel { Orientation = Orientation.Horizontal };
@@ -282,7 +285,8 @@ public partial class Dock : Window
         var row = new DockPanel { LastChildFill = false };
         DockPanel.SetDock(widgets, System.Windows.Controls.Dock.Right);
         row.Children.Add(apps); row.Children.Add(widgets);
-        bar.Children.Add(liquid); bar.Children.Add(tint); tint.Child = row;
+        bar.Children.Add(liquid); bar.Children.Add(borderRim); bar.Children.Add(tint); tint.Child = row;
+        liquid.Moved += PaintRim;
         // Shrinks everything instead of running off screen when many apps are open.
         Content = fit = new Viewbox { Child = bar, StretchDirection = StretchDirection.DownOnly, RenderTransform = new TransformGroup { Children = { squeeze, shift } } };
         ContentRendered += delegate { if (!down && !gone) Slide(false, null); };
@@ -404,6 +408,9 @@ public partial class Dock : Window
         Color c = (Color)ColorConverter.ConvertFromString(light ? "#FFFFFF" : S.Style == "Midnight" ? "#0A1030" : S.Style == "Black" ? "#000000" : S.Metal ? "#0F1014" : "#101014");
         c.A = (byte)(S.Style == "Black" && Photo.File(S) == null ? 178 + S.Opacity * .77 : S.Opacity * 2.55);
         r["TintBrush"] = liquid.Tint = Goo.Ice(new SolidColorBrush(c)); liquid.Lay();
+        GlowBorder.Set(S.BorderFx);
+        if (GlowBorder.Active(S.BorderFx)) GlowBorder.Attach(PaintRim); else GlowBorder.Detach(PaintRim);
+        PaintRim();
         WinKey.Enabled = S.WinKey && S.Bar; if (main == null) Tune();
 
         peeking = false; peekUntil = DateTime.MinValue; greet = DateTime.Now.AddSeconds(S.Fresh ? 9 : 3);
@@ -1104,6 +1111,15 @@ public partial class Dock : Window
             sp.Children.Add(new TextBlock { Text = name, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 2), FontSize = 13 });
             var it = new ListBoxItem { Tag = name, Content = sp }; AutomationProperties.SetName(it, name); ((ListBox)w.FindName("StyleList")).Items.Add(it);
         }
+        var borders = (ListBox)w.FindName("BorderList");
+        foreach (var mode in GlowBorder.Modes)
+        {
+            var barDemo = new Border { Width = 96, Height = 26, CornerRadius = new CornerRadius(11), Background = B("#161A26"), BorderThickness = new Thickness(2.2), BorderBrush = mode == "Off" ? (Brush)B("#3A3A44") : GlowBorder.Brush(mode, 0.14), Margin = new Thickness(4, 6, 4, 4) };
+            barDemo.Child = new Border { Width = 38, Height = 4, CornerRadius = new CornerRadius(2), Background = mode == "Off" ? (Brush)B("#555562") : GlowBorder.Brush(mode, 0.25), VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 4) };
+            var sp = new StackPanel { Width = 112 }; sp.Children.Add(barDemo);
+            sp.Children.Add(new TextBlock { Text = mode, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 2), FontSize = 12.5 });
+            var it = new ListBoxItem { Tag = mode, Content = sp }; AutomationProperties.SetName(it, mode); borders.Items.Add(it);
+        }
         Demo.Fill((ListBox)w.FindName("LaunchList"), "Launch", "Water drop", "Liquid metal", "Portal", "Black hole", "Burn", "Shatter", "Genie", "Line", "Grow", "Zoom", "Ripple", "Off");
         Demo.Fill((ListBox)w.FindName("SwitchList"), "Switch", "Enlarge", "Bubble", "Slide", "Doors", "Blinds", "Off");
         Demo.Fill((ListBox)w.FindName("PanelList"), "Panel", "Liquid", "Slide", "Cascade", "Pop", "Fade", "Spring", "Side", "Off");
@@ -1345,6 +1361,7 @@ public static class App
         var moved = Settings.Parse(File.ReadAllText(Path.Combine(to, "settings.json"))); ok(moved.Gap == 9 && moved.Pins[0] == Path.Combine(to, "pins", "a.lnk") && File.Exists(moved.Pins[0]) && moved.Pins[1] == "steam:1");
         ok(Crashed(unchecked((int)Native.Broken)) && Crashed(unchecked((int)0xE0434352)) && !Crashed(0) && !Crashed(1) && !Crashed(-1));
         var steel = new Settings(); steel.Pick("Liquid metal"); ok(steel.Metal && steel.Opacity == 30 && Settings.Parse(new JavaScriptSerializer().Serialize(steel)).Metal);
+        var bfx = new Settings { BorderFx = "Aurora" }; ok(new Settings().BorderFx == "Off" && Settings.Parse("{}").BorderFx == "Off" && Settings.Parse("{\"BorderFx\":\"Invalid\"}").BorderFx == "Off" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).BorderFx == "Aurora" && GlowBorder.Active("Rainbow") && GlowBorder.Active("Neon") && GlowBorder.Active("RGB") && !GlowBorder.Active("Off"));
         var gl = Glass.Make(new byte[80 * 40 * 4], 80, 40, 12, 5); ok(gl.PixelWidth == 80);
         ok(Settings.Parse("{\"IconSize\":26.7477}").IconSize == 27);
         // settings from the version with one switch per widget
@@ -1362,10 +1379,10 @@ public static class App
         ok(aid == "msg_1" && use.Fresh == 32 && use.Out == 50 && use.Cached == 400 && AiUsage.Name(use.Model) == "Opus 5.6" && AiUsage.Read("{\"type\":\"user\"}", out aid) == null);
         var lims = AiUsage.ParseLimits("{\"rate-limits\":{\"fiveHour\":{\"percentUsed\":56,\"resetsAt\":\"2026-01-02T10:00:00.000Z\"},\"week\":{\"percentUsed\":47.5,\"resetsAt\":\"2026-01-09T10:00:00.000Z\"}}}", new DateTime(2026, 1, 5));
         ok(lims[0].Used == 0 && lims[0].Reset == null && lims[1].Used == 47.5 && AiUsage.ParseLimits("{\"rate-limits\":{\"fiveHour\":null,\"week\":null}}", DateTime.Now) == null && AiUsage.ParseLimits("{}", DateTime.Now) == null);
-        // updates: only a newer LiquidMetalDock.exe from our own releases, with a checksum
-        Func<string, string, string> rel = (tag, url) => "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"notes.txt\"},{\"name\":\"LiquidMetalDock.exe\",\"digest\":\"sha256:ab\",\"browser_download_url\":\"" + url + "\"}]}";
-        var up = Update.Read(rel("v1.10", "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v1.10/LiquidMetalDock.exe"));
-        ok(up.Sha == "ab" && Update.Newer(up.V, new Version(1, 9, 0, 0)) && !Update.Newer(up.V, new Version(1, 10, 0, 0)) && Update.Name(new Version(1, 4, 0, 0)) == "1.4" && Update.Read(rel("v2.0", "https://example.com/LiquidMetalDock.exe")) == null && Update.Read(rel("next", "x")) == null && Update.Read("{\"message\":\"Not Found\"}") == null);
+        // updates: only a newer LiquidMetalDock-Portable.exe from our own releases, with a checksum
+        Func<string, string, string> rel = (tag, url) => "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"notes.txt\"},{\"name\":\"LiquidMetalDock-Portable.exe\",\"digest\":\"sha256:ab\",\"browser_download_url\":\"" + url + "\"}]}";
+        var up = Update.Read(rel("v1.10", "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v1.10/LiquidMetalDock-Portable.exe"));
+        ok(up.Sha == "ab" && Update.Newer(up.V, new Version(1, 9, 0, 0)) && !Update.Newer(up.V, new Version(1, 10, 0, 0)) && Update.Name(new Version(1, 4, 0, 0)) == "1.4" && Update.Read(rel("v2.0", "https://example.com/LiquidMetalDock-Portable.exe")) == null && Update.Read(rel("next", "x")) == null && Update.Read("{\"message\":\"Not Found\"}") == null);
         ok(AppVolume.Matches("Spotify.exe", "Spotify") && AppVolume.Matches("Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic", "Microsoft.Media.Player") && AppVolume.Matches("308046B0AF4A39CB", "firefox") && AppVolume.Matches("MSEdge", "msedge") && !AppVolume.Matches("Spotify.exe", "") && !AppVolume.Matches("Chrome", "Discord"));
         // a preview keeps the shape of its window
         ok(Photo.Cover(4000, 3000, 1500, 150) == new Size(1500, 1125) && Photo.Cover(8000, 100, 1500, 150) == new Size(12000, 150)); // fills the bar, keeps its shape

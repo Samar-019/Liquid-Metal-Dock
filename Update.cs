@@ -35,7 +35,7 @@ public static class Update
         {
             Func<string, string> get = k => a.TryGetValue(k, out x) ? "" + x : "";
             string url = get("browser_download_url"), sha = get("digest");
-            if (get("name") == "LiquidMetalDock.exe" && url.StartsWith(Files, StringComparison.Ordinal) && sha.StartsWith("sha256:")) return new Release { V = v, Url = url, Sha = sha.Substring(7) };
+            if (get("name") == "LiquidMetalDock-Portable.exe" && url.StartsWith(Files, StringComparison.Ordinal) && sha.StartsWith("sha256:")) return new Release { V = v, Url = url, Sha = sha.Substring(7) };
         }
         return null;
     }

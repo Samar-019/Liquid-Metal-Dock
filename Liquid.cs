@@ -280,16 +280,22 @@ public class LiquidBar : Surface
         Draw(); if (Moved != null) Moved();
         return busy || warm || pace > 0;
     }
-    public void Draw()
+    public Geometry OutlineGeometry()
     {
-        if (w == null) return;
-        if (Pane.Works) { Pour(); return; }
-        if (Glass != null) { Glass = null; Dye(null); }
+        if (w == null) return null;
         var p = new Point[at.Length];
         for (int i = 0; i < p.Length; i++) p[i] = at[i] + side[i] * w.H[i];
         var s = new StreamGeometry();
         using (var g = s.Open()) { g.BeginFigure(p[0], true, true); Goo.Curve(g, p, true); }
         s.Freeze();
+        return s;
+    }
+    public void Draw()
+    {
+        if (w == null) return;
+        if (Pane.Works) { Pour(); return; }
+        if (Glass != null) { Glass = null; Dye(null); }
+        var s = OutlineGeometry();
         var pen = Goo.Ice(new Pen(Edge, 1.2));
         Paint(delegate(DrawingContext dc) { if (Fill != null) dc.DrawGeometry(Fill, null, s); dc.DrawGeometry(Tint, inner, s); dc.DrawGeometry(null, pen, s); });
     }
@@ -314,4 +320,124 @@ public class LiquidBar : Surface
         Glass.SetValue(Pane.Map, new Point4D(m.M11 / Back.Width, m.M22 / Back.Height, (m.OffsetX + x * m.M11 - Back.X) / Back.Width, (m.OffsetY - Back.Y) / Back.Height));
     }
     static readonly Brush faint = Goo.Ice(new SolidColorBrush(Color.FromArgb(1, 0, 0, 0))); // should the shader ever not run, there is nothing to see
+}
+
+// Shared animated multi-colour border glow (Rainbow, Neon, RGB, Aurora) for the dock, previews, and panels.
+public static class GlowBorder
+{
+    public static readonly string[] Modes = new[] { "Off", "Rainbow", "Neon", "RGB", "Aurora" };
+    public static double Phase { get; private set; }
+    static string mode = "Off";
+    static readonly System.Collections.Generic.HashSet<Action> listeners = new System.Collections.Generic.HashSet<Action>();
+    static readonly DispatcherTimer clock = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
+    static DateTime last = DateTime.UtcNow;
+
+    static GlowBorder()
+    {
+        clock.Tick += delegate
+        {
+            var now = DateTime.UtcNow;
+            double dt = Math.Min(0.1, (now - last).TotalSeconds);
+            last = now;
+            if (mode == "Off" || listeners.Count == 0) { clock.Stop(); return; }
+            double speed = mode == "RGB" ? 0.36 : mode == "Rainbow" ? 0.24 : 0.16;
+            Phase = (Phase + dt * speed) % 1.0;
+            foreach (var cb in new System.Collections.Generic.List<Action>(listeners)) cb();
+        };
+    }
+
+    public static string Normalize(string m)
+    {
+        if (string.IsNullOrEmpty(m)) return "Off";
+        foreach (var k in Modes) if (string.Equals(k, m, StringComparison.OrdinalIgnoreCase)) return k;
+        return "Off";
+    }
+    public static bool Active(string m) { return Normalize(m) != "Off"; }
+    public static void Set(string m)
+    {
+        mode = Normalize(m);
+        last = DateTime.UtcNow;
+        if (mode != "Off" && listeners.Count > 0 && SystemParameters.ClientAreaAnimation) { if (!clock.IsEnabled) clock.Start(); }
+        else clock.Stop();
+        foreach (var cb in new System.Collections.Generic.List<Action>(listeners)) cb();
+    }
+    public static void Attach(Action cb)
+    {
+        if (cb == null) return;
+        listeners.Add(cb);
+        if (mode != "Off" && SystemParameters.ClientAreaAnimation && !clock.IsEnabled) { last = DateTime.UtcNow; clock.Start(); }
+    }
+    public static void Detach(Action cb)
+    {
+        if (cb == null) return;
+        listeners.Remove(cb);
+        if (listeners.Count == 0) clock.Stop();
+    }
+
+    static Color Hsl(double h, double s, double l, byte a)
+    {
+        h -= Math.Floor(h);
+        double q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+        Func<double, double> ch = t => { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1.0 / 6) return p + (q - p) * 6 * t; if (t < 0.5) return q; if (t < 2.0 / 3) return p + (q - p) * (2.0 / 3 - t) * 6; return p; };
+        return Color.FromArgb(a, (byte)Math.Round(ch(h + 1.0 / 3) * 255), (byte)Math.Round(ch(h) * 255), (byte)Math.Round(ch(h - 1.0 / 3) * 255));
+    }
+
+    public static Brush Brush(string m, double phase, byte alpha = 255)
+    {
+        m = Normalize(m);
+        if (m == "Off") return Brushes.Transparent;
+        var stops = new GradientStopCollection();
+        if (m == "Rainbow")
+        {
+            for (int i = 0; i <= 5; i++) stops.Add(new GradientStop(Hsl(phase + i * 0.2, 0.96, 0.62, alpha), i / 5.0));
+        }
+        else if (m == "Neon")
+        {
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 0, 246, 255), 0.0));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 255, 42, 185), 0.35));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 152, 66, 255), 0.68));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 0, 246, 255), 1.0));
+        }
+        else if (m == "RGB")
+        {
+            double sh = phase * 1.5;
+            for (int i = 0; i <= 3; i++) stops.Add(new GradientStop(Hsl(sh + i * 0.33, 1.0, 0.56, alpha), i / 3.0));
+        }
+        else // Aurora
+        {
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 32, 238, 168), 0.0));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 48, 210, 250), 0.32));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 138, 96, 255), 0.66));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 255, 92, 198), 0.85));
+            stops.Add(new GradientStop(Color.FromArgb(alpha, 32, 238, 168), 1.0));
+        }
+        double ang = phase * Math.PI * 2.0;
+        var br = new LinearGradientBrush(stops, new Point(0.5 - 0.5 * Math.Cos(ang), 0.5 - 0.5 * Math.Sin(ang)), new Point(0.5 + 0.5 * Math.Cos(ang), 0.5 + 0.5 * Math.Sin(ang)));
+        return Goo.Ice(br);
+    }
+
+    public static void DrawRounded(DrawingContext dc, string m, Rect rect, double radius, double opacity = 1.0, double thickness = 2.0)
+    {
+        m = Normalize(m);
+        if (m == "Off" || opacity <= 0.01 || rect.Width < 4 || rect.Height < 4) return;
+        double r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
+        bool pushed = opacity < 0.99;
+        if (pushed) dc.PushOpacity(Goo.Clamp(opacity));
+        dc.DrawRoundedRectangle(null, Goo.Ice(new Pen(Brush(m, Phase, 46), thickness + 5.0)), rect, r, r);
+        dc.DrawRoundedRectangle(null, Goo.Ice(new Pen(Brush(m, Phase, 86), thickness + 2.2)), rect, r, r);
+        dc.DrawRoundedRectangle(null, Goo.Ice(new Pen(Brush(m, Phase, 245), thickness)), rect, r, r);
+        if (pushed) dc.Pop();
+    }
+
+    public static void DrawGeometry(DrawingContext dc, string m, Geometry shape, double opacity = 1.0, double thickness = 2.0)
+    {
+        m = Normalize(m);
+        if (m == "Off" || shape == null || opacity <= 0.01) return;
+        bool pushed = opacity < 0.99;
+        if (pushed) dc.PushOpacity(Goo.Clamp(opacity));
+        dc.DrawGeometry(null, Goo.Ice(new Pen(Brush(m, Phase, 44), thickness + 5.2)), shape);
+        dc.DrawGeometry(null, Goo.Ice(new Pen(Brush(m, Phase, 88), thickness + 2.2)), shape);
+        dc.DrawGeometry(null, Goo.Ice(new Pen(Brush(m, Phase, 248), thickness)), shape);
+        if (pushed) dc.Pop();
+    }
 }

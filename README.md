@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.0.0 — Rainbow, Neon, RGB & Aurora Animated Banner">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.1.0 — Rainbow, Neon, RGB & Aurora Animated Banner">
 </p>
 
-<h1 align="center">Liquid Metal Dock <code>v2.0.0</code></h1>
+<h1 align="center">Liquid Metal Dock <code>v2.1.0</code></h1>
 
 <p align="center">
   A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.0.0)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.1.0)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Download LiquidMetalDock-Setup.exe</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip"><b>Installer ZIP</b></a> &bull;
@@ -33,8 +33,8 @@
 ## Live Previews &amp; Animated Shorts
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.0.0 Hero Preview — Rounded Liquid Metal UI with Rainbow, Neon, RGB and Aurora Glow"><br>
-  <sub><b>Liquid Metal Dock v2.0.0 — Floating Molten Chrome Dock with Rainbow, Neon, RGB &amp; Aurora Glow</b></sub>
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.1.0 Hero Preview — Rounded Liquid Metal UI with Rainbow, Neon, RGB and Aurora Glow"><br>
+  <sub><b>Liquid Metal Dock v2.1.0 — Floating Molten Chrome Dock with Rainbow, Neon, RGB &amp; Aurora Glow</b></sub>
 </p>
 
 <table>
@@ -84,7 +84,7 @@
     </td>
     <td align="center" width="56%">
       <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.0.0)</b></sub>
+      <sub><b>Setup Wizard (v2.1.0)</b></sub>
     </td>
   </tr>
   <tr>
@@ -177,14 +177,14 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 ## Checksums (SHA-256)
 
-Verify your `v2.0.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
+Verify your `v2.1.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-Setup.exe` | 1,708,032 bytes | `2531FF498A67744CF53863D2408BB7E7050AABC0E77E964590BBC7FDB50CEF05` |
-| `LiquidMetalDock-Portable.exe` | 1,345,024 bytes | `36F1DB28A956115794B53E35FBCAFA2DBF6B9C87B88418E9BE755C64D2C98A3B` |
-| `LiquidMetalDock-Installer.zip` | 1,213,664 bytes | `D4E7048BC140C884C160BA9B29CA884C3F077EF55437C4146F3CBD9520FE2E99` |
-| `LiquidMetalDock-Source.zip` | 508,032 bytes | `02E691334DFF895A459329814D6B25149B38F95BC642876C7E5E3FE843173D9A` |
+| `LiquidMetalDock-Setup.exe` | 1,715,712 bytes | `46A44F888463D75B12EB780C07516F3C0AAED90654F3CC4B26A194BC2B6704B8` |
+| `LiquidMetalDock-Portable.exe` | 1,352,704 bytes | `63BFCC62BE7FA5C90595D2B57B44356BC0873CCEE78123A1D4D8B6E6260CBBED` |
+| `LiquidMetalDock-Installer.zip` | 1,221,093 bytes | `1E0113AE0A9466E5D4469978C8E38FD15EC96876745FC63B047100C0DB91753A` |
+| `LiquidMetalDock-Source.zip` | 584,891 bytes | `E449B31FEDC0B407946B5A81FA0F458557DD681565333F5D45BEA8A4E4012726` |
 
 ## Project Docs
 

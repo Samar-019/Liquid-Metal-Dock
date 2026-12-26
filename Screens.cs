@@ -52,8 +52,17 @@ public partial class Dock
     }
     void Ended() // the window is gone, also when Liquid Metal Dock ends: nothing may touch it any more
     {
+        GlowBorder.Detach(PaintRim);
         Flush(); gone = true; liquid.Glass = null; liquid.Dye(null); Native.UnhookWinEvent(hook1); Native.UnhookWinEvent(hook2);
         foreach (var t in new[] { beat, save, settled, warm, linger, dwell, retry, noted, updates, fresh }) t.Stop();
+    }
+    void PaintRim()
+    {
+        if (gone) return;
+        if (!GlowBorder.Active(S.BorderFx)) { borderRim.Paint(dc => { }); return; }
+        var shape = liquid.OutlineGeometry();
+        if (shape != null) borderRim.Paint(dc => GlowBorder.DrawGeometry(dc, S.BorderFx, shape, 1.0, 2.0));
+        else borderRim.Paint(dc => GlowBorder.DrawRounded(dc, S.BorderFx, new Rect(0, 0, bar.ActualWidth, bar.ActualHeight), S.Radius, 1.0, 2.0));
     }
 
     bool Covers(IntPtr h) { Native.RECT r; return Native.GetWindowRect(h, out r) && r.L <= scr.Left && r.T <= scr.Top && r.R >= scr.Right && r.B >= scr.Bottom; }

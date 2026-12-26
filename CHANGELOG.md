@@ -2,6 +2,18 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.1.0] — 2026-12-26
+
+### Added
+- **In-App Multi-Colour Border Glow Modes (`Settings > Look`):** Added selectable **`Off`**, **`Rainbow`**, **`Neon`**, **`RGB`**, and **`Aurora`** animated borders via a shared zero-overhead `GlowBorder` engine (`Liquid.cs`).
+  - Live-rippling border glow on the main dock bar (`LiquidBar`), synced with mouse wave physics and compatible with both GPU shader and fallback rendering.
+  - Smooth blooming border glow on window previews (`Preview.cs`) and Quick Settings / all glass pop-out panels (`Panels.cs`).
+  - 5 mini live-preview glow cards inside **`Settings > Look` → `Border glow`** (`Settings.xaml`).
+- **Website UI/UX Redesign (`docs/index.html`):** Unified Obsidian Glass & Molten Liquid Metal design system with floating navbar, dedicated **Interactive Cursor Studio** with **12 custom animated cursor pointers & FX**, live playground pad, Bento gallery with lightbox, and verified SHA-256 Download Hub.
+
+### Fixed
+- **In-App Auto-Updater (`Update.cs`):** Updated release asset lookup from the removed `LiquidMetalDock.exe` to **`LiquidMetalDock-Portable.exe`** (and updated `--selftest` accordingly) so automatic updates detect and verify future releases cleanly.
+
 ## [v2.0.0] — 2026-12-26
 
 ### Added

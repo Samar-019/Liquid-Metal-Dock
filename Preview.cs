@@ -120,6 +120,8 @@ public class Preview : Window
     double deep, ball = Ball, lift, snap, falls; bool sinking, falling, dived, spray; DateTime since; // deep: from the far side of the window to the middle of the bar; ball: size of the drop; lift: how much it gathers in its middle instead of at the neck; snap: how far the neck has torn; sinking: the bar is on its way out of the screen; falling, falls, since: and so is the drop, for how long; dived: it has gone under; spray: droplets are about to come off
     AppItem app, next; string shown = ""; IntPtr hwnd; bool leaving, home; Rect body, neck, area; Color hue; // home: the drop has touched the bar again
     Blob glass; Backdrop seen; Brush behind, tint;
+    readonly Surface rimFx = new Surface();
+    Rect lastRimRect; double lastRimRadius, lastRimOpen; Geometry lastRimShape;
     static readonly Pen rim = Goo.Ice(new Pen(Goo.Ice(new LinearGradientBrush(Color.FromArgb(0x78, 255, 255, 255), Color.FromArgb(0x24, 255, 255, 255), 90)), 1.2));
 
     public Preview(Dock d, Settings s)
@@ -127,7 +129,8 @@ public class Preview : Window
         D = d; S = s; Title = "Liquid Metal Dock preview"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent;
         ShowInTaskbar = false; Topmost = true; ShowActivated = false; Content = all;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 12;
-        row.RenderTransform = place; all.Children.Add(water); all.Children.Add(row);
+        row.RenderTransform = place; all.Children.Add(water); all.Children.Add(rimFx); all.Children.Add(row);
+        GlowBorder.Attach(PaintRim);
         seed.RenderTransform = new TransformGroup { Children = { seedSize, seedAt } }; RenderOptions.SetBitmapScalingMode(seed, BitmapScalingMode.Linear); all.Children.Add(seed);
         d.Moved += delegate { if (Out && !Loop.Runs(Step)) Put(); }; // the neck follows the water
         Closing += delegate(object o, System.ComponentModel.CancelEventArgs e) { e.Cancel = !D.gone; };
@@ -241,7 +244,13 @@ public class Preview : Window
         var t1 = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) }; t1.Tick += delegate { t1.Stop(); if (!Out) { Clear(); row.Opacity = 0; row.CacheMode = null; } }; t1.Start();
     }
     public void Rest() { if (!Out && IsVisible) Hide(); } // while the bar is away
-    protected override void OnClosed(EventArgs e) { glass = null; water.Dye(null); base.OnClosed(e); }
+    protected override void OnClosed(EventArgs e) { GlowBorder.Detach(PaintRim); glass = null; water.Dye(null); rimFx.Paint(dc => { }); base.OnClosed(e); }
+    void PaintRim()
+    {
+        if (!Out || !GlowBorder.Active(S.BorderFx) || lastRimOpen <= 0.02) { rimFx.Paint(dc => { }); return; }
+        if (lastRimShape != null) rimFx.Paint(dc => GlowBorder.DrawGeometry(dc, S.BorderFx, lastRimShape, lastRimOpen, 2.0));
+        else rimFx.Paint(dc => GlowBorder.DrawRounded(dc, S.BorderFx, lastRimRect, lastRimRadius, lastRimOpen, 2.0));
+    }
     public void Open(AppItem a, double centre)
     {
         bool fresh = !Out, under = fresh || leaving && home && outward.X < Hidden; Ready(); // under: there is nothing to see of it, so it can start from anywhere
@@ -386,6 +395,7 @@ public class Preview : Window
             glass.Set(Blob.Form, r, (leaving && home ? 3 : Mix(4.5, 8, stir)) * .69, D.BarLight, 0); glass.Set(Blob.Look, S.Style == "White" ? 1 : 0, stir, round, lean.X);
             glass.Set(Blob.Hue, hue.R / 255.0, hue.G / 255.0, hue.B / 255.0, .8 * (1 - Goo.Smooth(open * 1.7)));
             D.Cast(glass, D.Area.X + area.X, Top + area.Y, foot.X, flow); this.swell.Show(glass, mid, low, W, H, area.X, round, falling && !dived ? Goo.Smooth(fall.V / 1300) * round : 0);
+            lastRimShape = null; lastRimRect = body; lastRimRadius = r; lastRimOpen = Goo.Smooth(open);
         }
         else
         {
@@ -399,7 +409,9 @@ public class Preview : Window
             }
             var shape = Goo.Ice(Geometry.Combine(new RectangleGeometry(new Rect(mid - W / 2, low - H, W, H), r, r), tie, GeometryCombineMode.Union, dir > 0 ? null : new ScaleTransform(1, -1, 0, Height / 2)));
             water.Paint(delegate(DrawingContext dc) { if (behind != null) dc.DrawGeometry(behind, null, shape); dc.DrawGeometry(tint, rim, shape); });
+            lastRimShape = shape; lastRimOpen = Goo.Smooth(open);
         }
+        PaintRim();
         // The cards keep their proportions and stay inside, however the water around them stretches.
         double size = Math.Min(1, Math.Min(W / Math.Max(1, goal), H / Deep)), hang = lean.X * dir * size, cx = body.X + (W - goal * size) / 2, cy = body.Y + (H - Deep * size) / 2;
         place.Matrix = new Matrix(size, 0, hang, size, cx - hang * Deep / 2, cy); row.Opacity = Goo.Smooth((open - .35) / .45) * Goo.Smooth(show.X);
