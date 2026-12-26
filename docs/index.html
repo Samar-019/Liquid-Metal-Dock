@@ -102,28 +102,28 @@ body::after{content:"";position:fixed;inset:0;z-index:88;pointer-events:none;pad
 #lmd-cursor svg{filter:drop-shadow(0 0 8px var(--lmd-glow)) drop-shadow(0 0 16px var(--lmd-glow2))}
 
 /* Floating top navbar */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1260px,calc(100% - 20px));max-width:calc(100% - 20px);z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 12px;border-radius:999px;background:rgba(10,14,26,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1.5px solid transparent;background-image:linear-gradient(rgba(10,14,26,.78),rgba(10,14,26,.78)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 6s linear infinite;box-shadow:0 14px 40px rgba(0,0,0,.44),0 0 30px var(--lmd-glow);overflow:hidden}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1340px,calc(100% - 20px));max-width:calc(100% - 20px);z-index:80;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 12px;border-radius:999px;background:rgba(10,14,26,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1.5px solid transparent;background-image:linear-gradient(rgba(10,14,26,.78),rgba(10,14,26,.78)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 6s linear infinite;box-shadow:0 14px 40px rgba(0,0,0,.44),0 0 30px var(--lmd-glow);overflow:hidden}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14.5px;letter-spacing:-.02em;flex:none}
 .brand-short{display:none}
 .brand img{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 0 14px var(--lmd-glow)}
 .ver{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--border-hi);color:#dce6ff}
-.nav-links{display:flex;align-items:center;gap:4px;flex:none}
-.nav-links a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:7px 11px;border-radius:999px;white-space:nowrap;flex:none;transition:color .2s,background .2s}
+.nav-links{display:flex;align-items:center;gap:2px;flex:none}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:6px 9px;border-radius:999px;white-space:nowrap;flex:none;transition:color .2s,background .2s}
 .nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.09)}
-.nav-ctl{display:flex;align-items:center;gap:6px;flex:none}
-.ctl{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#f5f7ff;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap}
+.nav-ctl{display:flex;align-items:center;gap:5px;flex:none}
+.ctl{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#f5f7ff;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap}
 .ctl:hover{background:rgba(255,255,255,.14);border-color:var(--border-hi);transform:translateY(-1px)}
 .ctl .dot{width:8px;height:8px;border-radius:50%;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 3s linear infinite;box-shadow:0 0 10px var(--lmd-glow)}
 
 /* Cursor FX Dropdown */
-.lmd-fx-menu{position:fixed;top:68px;right:max(14px,calc(50vw - 630px));z-index:85;width:min(340px,calc(100vw - 24px));padding:14px;border-radius:22px;background:rgba(10,14,26,.92);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1.5px solid transparent;background-image:linear-gradient(rgba(10,14,26,.94),rgba(10,14,26,.94)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 5s linear infinite;box-shadow:0 24px 60px rgba(0,0,0,.62),0 0 36px var(--lmd-glow);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.lmd-fx-menu{position:fixed;top:68px;right:max(14px,calc(50vw - 670px));z-index:85;width:min(340px,calc(100vw - 24px));padding:14px;border-radius:22px;background:rgba(10,14,26,.92);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1.5px solid transparent;background-image:linear-gradient(rgba(10,14,26,.94),rgba(10,14,26,.94)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 5s linear infinite;box-shadow:0 24px 60px rgba(0,0,0,.62),0 0 36px var(--lmd-glow);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .lmd-fx-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
 .lmd-fx-menu p{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9eb0d4;margin:0 4px 10px}
 .lmd-fx-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .lmd-fx-opt{padding:8px 6px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f2f6ff;font-size:12px;font-weight:600;transition:background .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lmd-fx-opt:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
 .lmd-fx-opt[aria-pressed="true"]{background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 3.5s linear infinite;color:#060810;border-color:transparent;font-weight:700;box-shadow:0 0 18px var(--lmd-glow)}
-.lmd-theme-menu{right:max(14px,calc(50vw - 290px));width:min(360px,calc(100vw - 24px))}
+.lmd-theme-menu{right:max(14px,calc(50vw - 330px));width:min(360px,calc(100vw - 24px))}
 .lmd-theme-opt{display:flex;align-items:center;gap:8px;text-align:left}
 .lmd-sw{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 
@@ -287,7 +287,7 @@ legend,.lab{padding:0;font-weight:600;font-size:13.5px;color:#cbd7f2;margin-bott
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .step{padding:22px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid var(--border)}
 .step em{font:800 12px ui-monospace,monospace;font-style:normal;color:var(--accent);letter-spacing:.08em}
-.step b{display:block;margin:6px 0;font-size:16.5px}
+.step>b{display:block;margin:6px 0;font-size:16.5px}
 .step p{font-size:13.5px;color:var(--muted)}
 #msg{display:none;margin-top:16px;padding:12px 16px;border-radius:14px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);font-weight:600;font-size:14px;color:#e6f9ff}
 
@@ -356,6 +356,8 @@ footer a:hover{color:var(--accent)}
   .brand img{width:28px;height:28px}
   #lmd-mode-label{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #lmd-fx-label{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .eyebrow{font-size:10.5px;padding:5px 11px;gap:4px 6px;letter-spacing:.04em}
+  .eyebrow .sep{opacity:.65}
 }
 @media(max-width:520px){
   .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -406,7 +408,7 @@ footer a:hover{color:var(--accent)}
 <section id="top" data-name="Home">
   <div class="wrap">
     <div class="hero-icon" id="lmd-icon-cycle" title="Click to switch theme"><img src="icon.png" alt="Liquid Metal Dock rounded chrome icon"></div>
-    <div class="eyebrow"><i></i><span style="white-space:nowrap">Windows 11</span><span>&bull;</span><span style="white-space:nowrap">Free &amp; Open Source</span><span>&bull;</span><span style="white-space:nowrap">v2.2.0</span></div>
+    <div class="eyebrow"><i></i><span style="white-space:nowrap">Windows 11</span><span class="sep">&bull;</span><span style="white-space:nowrap">Free &amp; Open Source</span><span class="sep">&bull;</span><span style="white-space:nowrap">v2.2.0</span></div>
     <h1><span class="grad-text">Liquid Metal</span> Dock</h1>
     <p class="hero-sub">A fluid molten-chrome desktop dock, 17 live GPU wallpapers, <b>12 interactive cursor effects</b>, Rainbow/Neon/RGB/Aurora aesthetics, and synthesized click sounds — built for Windows 11.</p>
     <div class="cta-row">
@@ -817,7 +819,7 @@ const setFx = (id, quiet) => {
 applyCursorPointer(curFx);
 
 document.addEventListener('click', e => {
-  const tb = e.target.closest('[data-theme]'); if (tb) { applyTheme(tb.dataset.theme); return; }
+  const tb = e.target.closest('[data-theme]'); if (tb) { applyTheme(tb.dataset.theme); if (tb.closest('#lmd-theme-menu')) { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); } return; }
   const b = e.target.closest('[data-fx]'); if (b) { setFx(b.dataset.fx); return; }
   if (e.target.closest('#lmd-mode-btn')) {
     fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
