@@ -200,6 +200,25 @@ body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#8c99ad,#
 @keyframes lmdFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 #lmd-scroll-bar{position:fixed;top:0;left:0;height:3.5px;width:0%;z-index:80;pointer-events:none;background:var(--lmd-grad);background-size:300% 100%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 14px var(--lmd-glow),0 0 24px var(--lmd-glow2);transition:width .08s linear}
 #lmd-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+@keyframes lmdHueSpin{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@keyframes lmdSpinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes lmdPulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes lmdGlitchPtr{0%,84%,100%{transform:translate(0,0)}88%{transform:translate(-2px,1px)}92%{transform:translate(2px,-1px)}96%{transform:translate(-1px,-1px)}}
+@media (hover:hover) and (pointer:fine){
+  html:not(.worn) body.lmd-custom-cursor,
+  html:not(.worn) body.lmd-custom-cursor *{cursor:none!important}
+}
+html.worn #lmd-cursor{opacity:0!important}
+#lmd-cursor{position:fixed;left:0;top:0;z-index:120;pointer-events:none;opacity:0;transition:opacity .18s ease;will-change:transform}
+#lmd-cursor.is-visible{opacity:1}
+#lmd-cursor .lmd-ptr-wrap{transform:translate(var(--hx,-3px),var(--hy,-3px)) scale(1);transform-origin:center;transition:transform .16s cubic-bezier(.2,.9,.2,1),filter .16s}
+#lmd-cursor.is-hover .lmd-ptr-wrap{transform:translate(var(--hx,-3px),var(--hy,-3px)) scale(1.28)}
+#lmd-cursor.is-down .lmd-ptr-wrap{transform:translate(var(--hx,-3px),var(--hy,-3px)) scale(.84)}
+#lmd-cursor.is-rgb svg{animation:lmdHueSpin 1.6s linear infinite}
+#lmd-cursor.is-spin svg{animation:lmdSpinSlow 3.2s linear infinite}
+#lmd-cursor.is-pulse svg{animation:lmdPulseDot 1.3s ease-in-out infinite}
+#lmd-cursor.is-glitch svg{animation:lmdGlitchPtr 1.8s steps(2,end) infinite}
+#lmd-cursor svg{display:block;overflow:visible;filter:drop-shadow(0 0 8px var(--lmd-glow)) drop-shadow(0 0 14px var(--lmd-glow2))}
 .lmd-hud{position:fixed;top:16px;right:18px;z-index:65;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:rgba(12,15,26,.68);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 24px var(--lmd-glow)}
 .lmd-hud button,.lmd-hud a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#f4f7ff;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .25s,transform .25s}
 .lmd-hud button:hover,.lmd-hud a:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
@@ -875,6 +894,7 @@ requestAnimationFrame(frame);
 </script>
 <div id="lmd-lightbox" role="dialog" aria-modal="true" aria-label="Preview viewer"><div class="lmd-lb-frame"><img alt=""><p></p></div></div>
 <div id="lmd-toast" role="status" aria-live="polite"></div>
+<div id="lmd-cursor" aria-hidden="true"><div class="lmd-ptr-wrap" id="lmd-ptr-wrap"></div></div>
 <script>
 {
   const calmFx = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1014,6 +1034,38 @@ requestAnimationFrame(frame);
   const fxLabel = document.getElementById('lmd-fx-label');
   const fxOpts = document.getElementById('lmd-fx-opts');
   const fxBar = document.getElementById('lmd-fx-bar');
+  const ptrEl = document.getElementById('lmd-cursor');
+  const ptrWrap = document.getElementById('lmd-ptr-wrap');
+  const finePtr = !calmFx && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cursorSVGs = {
+    all: { hx: '-3px', hy: '-3px', cls: 'is-rgb', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><defs><linearGradient id="lmdGAll" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff3b8d"/><stop offset="28%" stop-color="#ffbe0b"/><stop offset="56%" stop-color="#2be3a2"/><stop offset="80%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M4 3 L26 14 L15.5 16.8 L12.5 27 Z" fill="#101524" stroke="url(#lmdGAll)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.2" fill="#fff"/></svg>` },
+    comet: { hx: '-4px', hy: '-4px', cls: 'is-pulse', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><defs><linearGradient id="lmdGCom" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M4 4 L27 13 L15.5 16 L12.5 27 Z" fill="url(#lmdGCom)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="6" cy="6" r="2.6" fill="#fff"/></svg>` },
+    neon: { hx: '-3px', hy: '-3px', cls: '', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M4 3 L26 13.5 L15 16.2 L12 27 Z" fill="rgba(6,14,28,.85)" stroke="#00f6ff" stroke-width="2.3" stroke-linejoin="round"/><path d="M7.2 6.8 L21 13.3 L13.8 15.2 L11.8 22.4 Z" fill="none" stroke="#ff2ab9" stroke-width="1.1" stroke-linejoin="round"/><circle cx="4" cy="3" r="2.1" fill="#fff"/></svg>` },
+    aurora: { hx: '-14px', hy: '-14px', cls: 'is-pulse', svg: `<svg width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="lmdGAur" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#20eea8"/><stop offset="50%" stop-color="#30d2fa"/><stop offset="100%" stop-color="#8a60ff"/></linearGradient></defs><circle cx="15" cy="15" r="10.5" fill="rgba(32,238,168,.18)" stroke="url(#lmdGAur)" stroke-width="2.2"/><circle cx="15" cy="15" r="3.4" fill="#fff"/></svg>` },
+    rgb: { hx: '-3px', hy: '-3px', cls: 'is-rgb', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><defs><linearGradient id="lmdGRgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff1f4b"/><stop offset="50%" stop-color="#00f06a"/><stop offset="100%" stop-color="#2196ff"/></linearGradient></defs><path d="M4 3 L26 14 L15.5 16.8 L12.5 27 Z" fill="url(#lmdGRgb)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>` },
+    metal: { hx: '-3px', hy: '-3px', cls: '', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><defs><linearGradient id="lmdGMet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#b8c4d9"/><stop offset="60%" stop-color="#3e4758"/><stop offset="85%" stop-color="#eef4ff"/><stop offset="100%" stop-color="#6b778d"/></linearGradient></defs><path d="M4 3 C12 6 21 10 26 14 C21 15 17 16 15.5 16.8 C14.5 19.5 13.5 23 12.5 27 C9 20 6 12 4 3 Z" fill="url(#lmdGMet)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="10.5" cy="9.5" rx="2.2" ry="1.1" transform="rotate(24 10.5 9.5)" fill="rgba(255,255,255,.85)"/></svg>` },
+    ripple: { hx: '-15px', hy: '-15px', cls: 'is-pulse', svg: `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(0,229,255,.55)" stroke-width="1.5"/><circle cx="15" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15" cy="15" r="2.6" fill="#00e5ff"/></svg>` },
+    sparkle: { hx: '-15px', hy: '-15px', cls: 'is-spin', svg: `<svg width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="lmdGSpk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#ffbe0b"/><stop offset="100%" stop-color="#ff3b8d"/></linearGradient></defs><path d="M15 2 L17.8 12.2 L28 15 L17.8 17.8 L15 28 L12.2 17.8 L2 15 L12.2 12.2 Z" fill="url(#lmdGSpk)" stroke="#fff" stroke-width=".9"/></svg>` },
+    burst: { hx: '-15px', hy: '-15px', cls: 'is-spin', svg: `<svg width="30" height="30" viewBox="0 0 30 30"><g stroke="#ffbe0b" stroke-width="2" stroke-linecap="round"><line x1="15" y1="2" x2="15" y2="7"/><line x1="15" y1="23" x2="15" y2="28"/><line x1="2" y1="15" x2="7" y2="15"/><line x1="23" y1="15" x2="28" y2="15"/><line x1="5.8" y1="5.8" x2="9.3" y2="9.3"/><line x1="20.7" y1="20.7" x2="24.2" y2="24.2"/><line x1="24.2" y1="5.8" x2="20.7" y2="9.3"/><line x1="9.3" y1="20.7" x2="5.8" y2="24.2"/></g><circle cx="15" cy="15" r="3.4" fill="#fff"/></svg>` },
+    halo: { hx: '-15px', hy: '-15px', cls: '', svg: `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="4.2" fill="#fff"/><circle cx="15" cy="15" r="10" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.3" stroke-dasharray="4 3"/></svg>` },
+    glitch: { hx: '-3px', hy: '-3px', cls: 'is-glitch', svg: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M2 3 L24 14 L13.5 16.8 L10.5 27 Z" fill="none" stroke="#ff2ab9" stroke-width="1.8" opacity=".82"/><path d="M6 3 L28 14 L17.5 16.8 L14.5 27 Z" fill="none" stroke="#00f6ff" stroke-width="1.8" opacity=".82"/><path d="M4 3 L26 14 L15.5 16.8 L12.5 27 Z" fill="#fff" stroke="#090c14" stroke-width="1.2" stroke-linejoin="round"/></svg>` }
+  };
+  const applyCursorPointer = (id) => {
+    if (!finePtr || id === 'off') {
+      document.body.classList.remove('lmd-custom-cursor');
+      ptrEl.classList.remove('is-visible');
+      return;
+    }
+    const spec = cursorSVGs[id] || cursorSVGs.all;
+    ptrEl.className = spec.cls + (ptrEl.dataset.seen ? ' is-visible' : '');
+    ptrEl.style.setProperty('--hx', spec.hx);
+    ptrEl.style.setProperty('--hy', spec.hy);
+    ptrWrap.innerHTML = spec.svg;
+    document.documentElement.classList.remove('worn');
+    const norm = document.getElementById('tip-Normal');
+    if (norm) norm.checked = true;
+    document.body.classList.add('lmd-custom-cursor');
+  };
   const renderFxButtons = (container, cls) => {
     container.innerHTML = fxList.map(([id, name]) =>
       `<button type="button" class="${cls}" data-fx="${id}" aria-pressed="${id === curFx}">${name}</button>`
@@ -1021,13 +1073,34 @@ requestAnimationFrame(frame);
   };
   renderFxButtons(fxOpts, 'lmd-fx-opt');
   renderFxButtons(fxBar, 'lmd-fx-chip');
+  applyCursorPointer(curFx);
+  if (finePtr) {
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || curFx === 'off') return;
+      ptrEl.dataset.seen = '1';
+      ptrEl.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+      ptrEl.classList.add('is-visible');
+      const interactive = e.target && e.target.closest ? e.target.closest('a,button,input,label,select,.lmd-card,.chip,.slot,.lmd-hero-icon') : null;
+      ptrEl.classList.toggle('is-hover', !!interactive);
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || curFx === 'off') return;
+      ptrEl.classList.add('is-down');
+    }, { passive: true });
+    addEventListener('pointerup', () => ptrEl.classList.remove('is-down'), { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => ptrEl.classList.remove('is-visible'));
+    document.documentElement.addEventListener('pointerenter', () => {
+      if (curFx !== 'off' && ptrEl.dataset.seen) ptrEl.classList.add('is-visible');
+    });
+  }
   const setFx = (id, quiet) => {
     const found = fxList.find(x => x[0] === id);
     if (!found) return;
     curFx = id;
     fxLabel.textContent = 'FX: ' + found[1];
     document.querySelectorAll('[data-fx]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fx === id ? 'true' : 'false'));
-    if (!quiet) { playChime(520 + fxList.indexOf(found) * 28); showToast('Cursor FX: ' + found[1]); }
+    applyCursorPointer(id);
+    if (!quiet) { playChime(520 + fxList.indexOf(found) * 28); showToast('Cursor changed: ' + found[1]); }
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-fx]');
@@ -1239,7 +1312,7 @@ requestAnimationFrame(frame);
       }
 
       // Spring-lagged magnetic Halo Ring / Neon Crosshair
-      if (mx > -50 && ['halo','neon','all'].includes(curFx)) {
+      if (curFx !== 'off' && mx > -50 && ['halo','neon','all'].includes(curFx)) {
         hx += (mx - hx) * 0.16; hy += (my - hy) * 0.16;
         const rad = curFx === 'halo' ? 24 : (curFx === 'neon' ? 18 : 15);
         const col = activeColor(1);
@@ -1255,7 +1328,7 @@ requestAnimationFrame(frame);
       }
 
       cx.globalAlpha = 1; cx.shadowBlur = 0;
-      const haloMoving = mx > -50 && ['halo','neon','all'].includes(curFx) && (Math.abs(mx - hx) > 0.4 || Math.abs(my - hy) > 0.4);
+      const haloMoving = curFx !== 'off' && mx > -50 && ['halo','neon','all'].includes(curFx) && (Math.abs(mx - hx) > 0.4 || Math.abs(my - hy) > 0.4);
       if (trail.length || orbs.length || particles.length || ripples.length || glitches.length || haloMoving) requestAnimationFrame(loop);
       else running = false;
     };
