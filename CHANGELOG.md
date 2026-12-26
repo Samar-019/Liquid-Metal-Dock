@@ -2,6 +2,13 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.2.0] — 2026-12-26
+
+### Added
+- **All 12 Native Windows Cursor Effects (`Settings > Cursor`):** Added a 1-click **4×3** **`FxPresetList`** grid (`All Combo`, `Comet`, `Neon`, `Aurora`, `RGB`, `Liquid Metal`, `Ripple`, `Sparkle`, `Fireworks`, `Halo Ring`, `Glitch`, `Off`) applying matching native Windows pointer + trail + click effects system-wide (`Library.cs`, `Settings.xaml`).
+- **Expanded Trail & Click Engines (`Sparks.cs`):** Added **`All Combo`**, **`Aurora`**, **`RGB`**, **`Liquid Metal`**, **`Ripple`**, **`Halo Ring`**, and **`Glitch`** trails plus **`All Combo`**, **`Neon Burst`**, **`Liquid Metal`**, and **`Glitch`** click effects — keeping all previous trails & clicks intact with safe palette indexing.
+- Updated `--selftest` to verify all 12 presets and new trail/click effect registrations.
+
 ## [v2.1.0] — 2026-12-26
 
 ### Added

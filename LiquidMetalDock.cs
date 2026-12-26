@@ -28,7 +28,7 @@ using Microsoft.Win32;
 using Path = System.IO.Path;
 [assembly: AssemblyTitle("Liquid Metal Dock")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup
@@ -1362,6 +1362,7 @@ public static class App
         ok(Crashed(unchecked((int)Native.Broken)) && Crashed(unchecked((int)0xE0434352)) && !Crashed(0) && !Crashed(1) && !Crashed(-1));
         var steel = new Settings(); steel.Pick("Liquid metal"); ok(steel.Metal && steel.Opacity == 30 && Settings.Parse(new JavaScriptSerializer().Serialize(steel)).Metal);
         var bfx = new Settings { BorderFx = "Aurora" }; ok(new Settings().BorderFx == "Off" && Settings.Parse("{}").BorderFx == "Off" && Settings.Parse("{\"BorderFx\":\"Invalid\"}").BorderFx == "Off" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).BorderFx == "Aurora" && GlowBorder.Active("Rainbow") && GlowBorder.Active("Neon") && GlowBorder.Active("RGB") && !GlowBorder.Active("Off"));
+        ok(Dock.FxPresets.Length == 12 && Sparks.Trails.Contains("All Combo") && Sparks.Trails.Contains("Aurora") && Sparks.Trails.Contains("RGB") && Sparks.Trails.Contains("Liquid Metal") && Sparks.Trails.Contains("Ripple") && Sparks.Trails.Contains("Halo Ring") && Sparks.Trails.Contains("Glitch") && Sparks.Clicks.Contains("All Combo") && Sparks.Clicks.Contains("Neon Burst") && Sparks.Clicks.Contains("Liquid Metal") && Sparks.Clicks.Contains("Glitch"));
         var gl = Glass.Make(new byte[80 * 40 * 4], 80, 40, 12, 5); ok(gl.PixelWidth == 80);
         ok(Settings.Parse("{\"IconSize\":26.7477}").IconSize == 27);
         // settings from the version with one switch per widget

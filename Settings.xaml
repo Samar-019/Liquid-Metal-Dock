@@ -77,6 +77,8 @@
               <StackPanel Margin="0,9"><TextBlock Text="Custom cursor"/><TextBlock Style="{StaticResource Sub}" Text="Windows moves it itself, so it is exactly as quick as the normal one. Trails and click effects rest while a game fills the screen."/></StackPanel>
             </CheckBox>
           </Border>
+          <TextBlock Style="{StaticResource H}" Text="All 12 Cursor Effects (One-click presets)"/>
+          <ListBox x:Name="FxPresetList" Style="{StaticResource Four}" Margin="-5,-5,-5,18" AutomationProperties.Name="Cursor effect preset"/>
           <ListBox x:Name="CursorTab" Style="{StaticResource Seg}" Width="330" HorizontalAlignment="Left" Margin="0,0,0,18" SelectedIndex="0" AutomationProperties.Name="Library"><ListBoxItem>Pointers</ListBoxItem><ListBoxItem>Trails</ListBoxItem><ListBoxItem>Clicks</ListBoxItem></ListBox>
           <StackPanel x:Name="CursorPointers">
             <ListBox x:Name="PointerList" Style="{StaticResource Four}" AutomationProperties.Name="Pointer"/>

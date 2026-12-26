@@ -21,6 +21,7 @@ public class Card : Surface
         if (set == "Trail") spray = new Spray(kind, "Off", s.FxColour, .8 * s.TrailSize / 100, 1);
         if (set == "Click") spray = new Spray("Off", kind, s.FxColour, 1, .85 * s.ClickSize / 100);
         if (set == "Home") spray = new Spray(s.Trail, s.Click, s.FxColour, .9 * s.TrailSize / 100, .9 * s.ClickSize / 100);
+        if (set == "Preset") { var p = Dock.FxPresetOf(kind); spray = new Spray(p.Trail, p.Click, "", .85, .85); }
         if (set == "Sound") { bars = new double[(int)((w - 28) / 5)]; Waves(); }
         still = true; if (spray != null) for (int i = 0; i < (set == "Click" ? 34 : 200); i++) Go(1 / 200.0); Draw(); // the picture it rests on
     }
@@ -36,7 +37,7 @@ public class Card : Surface
     void Go(double dt)
     {
         t += dt; if (spray == null) return; if (set != "Click") { var p = Way; spray.Move(p.X, p.Y, dt); }
-        if (set != "Trail") { hit -= dt; if (hit <= 0) { hit = set == "Home" ? 1.1 : .95; var p = set == "Home" ? Way : new Point(W / 2, H / 2); if (t < until || still) spray.Hit(p.X, p.Y); } }
+        if (set != "Trail") { hit -= dt; if (hit <= 0) { hit = set == "Home" ? 1.1 : .95; var p = set == "Home" || set == "Preset" ? Way : new Point(W / 2, H / 2); if (t < until || still) spray.Hit(p.X, p.Y); } }
         spray.Step(dt);
     }
     bool Step(double dt)
@@ -46,8 +47,10 @@ public class Card : Surface
     }
     void Pointer1(DrawingContext dc, string role, double x, double y, double k, double at) // its tip at x, y
     {
-        string style = set == "Pointer" ? kind : S.CursorStyle; var hot = Pointer.Hot(style, role);
-        dc.PushTransform(new MatrixTransform(k, 0, 0, k, x - hot.X * k, y - hot.Y * k)); Pointer.Draw(dc, style, role, S.CursorMoves ? at : .2, S.CursorColour); dc.Pop();
+        string style = set == "Pointer" ? kind : set == "Preset" ? Dock.FxPresetOf(kind).Pointer : S.CursorStyle;
+        if (style == "Windows") style = "Glass";
+        var hot = Pointer.Hot(style, role);
+        dc.PushTransform(new MatrixTransform(k, 0, 0, k, x - hot.X * k, y - hot.Y * k)); Pointer.Draw(dc, style, role, S.CursorMoves ? at : .2, set == "Preset" ? "" : S.CursorColour); dc.Pop();
     }
     void Draw()
     {
@@ -71,6 +74,23 @@ public class Card : Surface
 
 public partial class Dock
 {
+    public struct FxPreset { public string Name, Pointer, Trail, Click; }
+    public static readonly FxPreset[] FxPresets = new[]
+    {
+        new FxPreset { Name = "All Combo", Pointer = "Rainbow", Trail = "All Combo", Click = "All Combo" },
+        new FxPreset { Name = "Comet", Pointer = "Ocean", Trail = "Comet", Click = "Spark" },
+        new FxPreset { Name = "Neon", Pointer = "Neon", Trail = "Neon", Click = "Neon Burst" },
+        new FxPreset { Name = "Aurora", Pointer = "Aurora", Trail = "Aurora", Click = "Ripple" },
+        new FxPreset { Name = "RGB", Pointer = "Rainbow", Trail = "RGB", Click = "Firework" },
+        new FxPreset { Name = "Liquid Metal", Pointer = "Liquid metal", Trail = "Liquid Metal", Click = "Liquid Metal" },
+        new FxPreset { Name = "Ripple", Pointer = "Drop", Trail = "Ripple", Click = "Ripple" },
+        new FxPreset { Name = "Sparkle", Pointer = "Opal", Trail = "Stardust", Click = "Stars" },
+        new FxPreset { Name = "Fireworks", Pointer = "Ember", Trail = "Fire", Click = "Firework" },
+        new FxPreset { Name = "Halo Ring", Pointer = "Halo", Trail = "Halo Ring", Click = "Pulse" },
+        new FxPreset { Name = "Glitch", Pointer = "Pixel", Trail = "Glitch", Click = "Glitch" },
+        new FxPreset { Name = "Off", Pointer = "Windows", Trail = "Off", Click = "Off" }
+    };
+    public static FxPreset FxPresetOf(string name) { return FxPresets.FirstOrDefault(p => p.Name == name).Name != null ? FxPresets.First(p => p.Name == name) : FxPresets[0]; }
     static readonly string[] shades = { "|Own colours", "#FFFFFF|White", "#0A84FF|Blue", "#64D2FF|Cyan", "#34C759|Green", "#FFC93C|Yellow", "#FF9F0A|Orange", "#FF375F|Pink", "#BF5AF2|Purple" };
     void Cards(ListBox list, string set, IEnumerable<string> kinds, string property)
     {
@@ -105,7 +125,28 @@ public partial class Dock
     Action<string> Libraries(Window w, Brush desk, Action<string> open)
     {
         Func<string, FrameworkElement> at = n => (FrameworkElement)w.FindName(n); bool busy = false; var ready = new HashSet<string>(); Border homeBar = (Border)at("HomeBar"), homeCursor = (Border)at("HomeCursor"), homeSounds = (Border)at("HomeSounds"), homeWall = (Border)at("HomeWall"), off = (Border)at("BarOff"); string shown = "Home";
-        ListBox pointers = (ListBox)at("PointerList"), trails = (ListBox)at("TrailList"), clicks = (ListBox)at("ClickList"), sounds = (ListBox)at("SoundList"), tab = (ListBox)at("CursorTab");
+        ListBox pointers = (ListBox)at("PointerList"), trails = (ListBox)at("TrailList"), clicks = (ListBox)at("ClickList"), sounds = (ListBox)at("SoundList"), tab = (ListBox)at("CursorTab"), presets = (ListBox)at("FxPresetList");
+        if (presets != null && presets.Items.Count == 0)
+        {
+            foreach (var p in FxPresets)
+            {
+                var preset = p; var c = new Card("Preset", p.Name, S) { Accent = B(S.Accent) }; var note = Text("Apply", 11.5, false, "SubBrush"); note.Foreground = B("#A3A3AD"); note.HorizontalAlignment = HorizontalAlignment.Center; note.Visibility = Visibility.Hidden;
+                var sp = new StackPanel(); sp.Children.Add(c); sp.Children.Add(new TextBlock { Text = p.Name, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0), FontSize = 12.5 }); sp.Children.Add(note);
+                var it = new ListBoxItem { Tag = p.Name, Content = sp }; AutomationProperties.SetName(it, p.Name);
+                Action say = delegate { note.Text = it.IsSelected ? "Active" : "Apply"; note.Visibility = it.IsSelected || it.IsMouseOver ? Visibility.Visible : Visibility.Hidden; };
+                it.MouseEnter += delegate { say(); c.Held = true; c.Play(.1); }; it.MouseLeave += delegate { say(); c.Held = false; };
+                it.Selected += delegate { say(); c.Play(1.5); }; it.Unselected += delegate { say(); };
+                presets.Items.Add(it);
+            }
+            presets.SelectionChanged += delegate
+            {
+                if (busy || presets.SelectedValue == null) return;
+                var p = FxPresetOf((string)presets.SelectedValue);
+                S.CursorStyle = p.Pointer; S.Trail = p.Trail; S.Click = p.Click; S.FxColour = "";
+                if (p.Name == "Off") { S.Cursor = false; } else { S.Cursor = true; }
+                S.Notify(); tune.Stop(); tune.Start();
+            };
+        }
         var walls = Wallpapers(w); var small = new WallView(196, 116, PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11); homeWall.Child = small; homeWall.MouseEnter += delegate { small.Live = SystemParameters.ClientAreaAnimation; }; homeWall.MouseLeave += delegate { small.Live = false; };
         Action home = delegate
         {

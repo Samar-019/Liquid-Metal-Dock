@@ -76,7 +76,7 @@ public static class Feel
 // It draws on a thread of its own, only while there is something to see, and is taken away when the mouse rests.
 public static class Sparks
 {
-    public static readonly string[] Trails = { "Comet", "Neon", "Rainbow", "Silk", "Liquid", "Stardust", "Fire", "Electric", "Bubbles", "Snow", "Hearts", "Pixel", "Off" }, Clicks = { "Ripple", "Pulse", "Splash", "Spark", "Firework", "Bubble pop", "Stars", "Confetti", "Hearts", "Vortex", "Pixel", "Off" };
+    public static readonly string[] Trails = { "All Combo", "Comet", "Neon", "Aurora", "RGB", "Rainbow", "Liquid Metal", "Silk", "Liquid", "Stardust", "Fire", "Electric", "Ripple", "Halo Ring", "Glitch", "Bubbles", "Snow", "Hearts", "Pixel", "Off" }, Clicks = { "All Combo", "Ripple", "Neon Burst", "Liquid Metal", "Pulse", "Splash", "Spark", "Firework", "Glitch", "Bubble pop", "Stars", "Confetti", "Hearts", "Vortex", "Pixel", "Off" };
     [StructLayout(LayoutKind.Sequential)] struct MONITOR { public int size; public Native.RECT all, work; public int flags; }
     [DllImport("user32")] static extern IntPtr MonitorFromPoint(Native.POINT p, int how);
     [DllImport("user32")] static extern bool GetMonitorInfo(IntPtr m, ref MONITOR i);
@@ -151,7 +151,7 @@ public class Spray
     struct Ring { public double X, Y, Age, Life, From, To, Thick; public int Tint; public bool Full; }
     const int Most = 200, Levels = 12; // particles at a time, steps of fading
     readonly string trail, click; readonly double size, big; readonly Color[] own, hit; readonly Random rnd = new Random(7);
-    readonly List<Spot> path = new List<Spot>(); readonly Bit[] bits = new Bit[Most]; readonly List<Ring> rings = new List<Ring>(); int n; double clock, run; Point at; bool known; Vector speed; public double Lead; // Lead: by how much time the picture comes later than the pointer; the front of a trail is drawn where the pointer will be by then
+    readonly List<Spot> path = new List<Spot>(); readonly Bit[] bits = new Bit[Most]; readonly List<Ring> rings = new List<Ring>(); int n; double clock, run, ringRun; Point at, halo; bool known; Vector speed; public double Lead; // Lead: by how much time the picture comes later than the pointer; the front of a trail is drawn where the pointer will be by then
     readonly Dictionary<int, ImageSource[]> art = new Dictionary<int, ImageSource[]>(); // by look and colour, from faint to full
     readonly int trailLook;
 
@@ -159,11 +159,11 @@ public class Spray
     {
         this.trail = trail; this.click = click; this.size = size; this.big = big; bool mine = !string.IsNullOrEmpty(colour);
         Func<string, Color[]> all = s => s.Split(' ').Select(c => (Color)ColorConverter.ConvertFromString(c)).ToArray(); Color m = mine ? (Color)ColorConverter.ConvertFromString(colour) : Colors.White; Color[] shades = { Pointer.Mix(m, Colors.White, .55), m, Pointer.Mix(m, Colors.White, .25), Pointer.Mix(m, Colors.Black, .18), Pointer.Mix(m, Colors.White, .8), Pointer.Mix(m, Colors.Black, .35) };
-        own = mine ? shades : all(trail == "Neon" ? "#FFFFFF #FF3FD0 #B04CFF #7A5CFF" : trail == "Silk" ? "#FF9AD5 #9A7BFF #5AC8FF #FFFFFF" : trail == "Liquid" ? "#EAF6FF #58B4FF #A7DBFF #2B7FE0" : trail == "Stardust" ? "#FFD75E #7FC1FF #FFFFFF #FF9ADF" : trail == "Fire" ? "#FFF6C8 #FFD23C #FF8A1E #F0431A #A0201A #5A2A2A" : trail == "Electric" ? "#FFFFFF #6FD0FF #3C8CFF #A8E4FF" : trail == "Bubbles" ? "#74C8FF #B79BFF #6FE8C4 #FFA8DA" : trail == "Snow" ? "#BFE4FF #DDF1FF #8CCBFF #FFFFFF" : trail == "Hearts" ? "#FF5C8A #FF86B0 #FF3D6E #FFB3CC" : trail == "Pixel" ? "#5CE1FF #FF6BD6 #FFE45C #7CFF8A" : "#FFFFFF #7FB2FF #4F7DFF #3A5BFF");
-        hit = mine ? shades : all(click == "Splash" ? "#EAF6FF #58B4FF #A7DBFF #2B7FE0" : click == "Spark" ? "#FFFFFF #FFD45C #FFB02E #FFF2C0" : click == "Firework" ? "#FFE45C #FF6B8B #6BD5FF #9B8CFF #8CFFB0 #FFFFFF" : click == "Bubble pop" ? "#8FD2FF #B79BFF #6FE8C4 #FFA8DA" : click == "Stars" ? "#FFD54A #FFF0B0 #FFB52E #FFE27A" : click == "Confetti" ? "#FF5C7A #FFC93C #4CD98A #4CA8FF #B06CFF #FFFFFF" : click == "Hearts" ? "#FF5C8A #FF86B0 #FF3D6E #FFB3CC" : click == "Vortex" ? "#C8A8FF #8A5CFF #5CC8FF #FFFFFF" : click == "Pixel" ? "#5CE1FF #FF6BD6 #FFE45C #7CFF8A" : "#FFFFFF #8FC0FF #5C9CFF #D6E6FF");
+        own = mine ? shades : all(trail == "Neon" ? "#FFFFFF #FF3FD0 #00F6FF #9842FF" : trail == "Aurora" ? "#20EEA8 #30D2FA #8A60FF #FF5CC6" : trail == "RGB" ? "#FF1F4B #00F06A #2196FF #FFFFFF" : trail == "All Combo" ? "#FF3B8D #FFBE0B #2BE3A2 #00E5FF #8B5CF6 #FFFFFF" : trail == "Liquid Metal" ? "#FFFFFF #DCE6F5 #8A98B0 #3E4758" : trail == "Ripple" ? "#FFFFFF #00E5FF #30D2FA #8B5CF6" : trail == "Halo Ring" ? "#FFFFFF #00E5FF #8B5CF6 #2BE3A2" : trail == "Glitch" ? "#FF2AB9 #00F6FF #FFFFFF #FFE45C" : trail == "Silk" ? "#FF9AD5 #9A7BFF #5AC8FF #FFFFFF" : trail == "Liquid" ? "#EAF6FF #58B4FF #A7DBFF #2B7FE0" : trail == "Stardust" ? "#FFD75E #7FC1FF #FFFFFF #FF9ADF" : trail == "Fire" ? "#FFF6C8 #FFD23C #FF8A1E #F0431A #A0201A #5A2A2A" : trail == "Electric" ? "#FFFFFF #6FD0FF #3C8CFF #A8E4FF" : trail == "Bubbles" ? "#74C8FF #B79BFF #6FE8C4 #FFA8DA" : trail == "Snow" ? "#BFE4FF #DDF1FF #8CCBFF #FFFFFF" : trail == "Hearts" ? "#FF5C8A #FF86B0 #FF3D6E #FFB3CC" : trail == "Pixel" ? "#5CE1FF #FF6BD6 #FFE45C #7CFF8A" : "#FFFFFF #7FB2FF #4F7DFF #3A5BFF");
+        hit = mine ? shades : all(click == "All Combo" ? "#FF3B8D #FFBE0B #2BE3A2 #00E5FF #8B5CF6 #FFFFFF" : click == "Neon Burst" ? "#00F6FF #FF2AB9 #FFFFFF #9842FF" : click == "Liquid Metal" ? "#FFFFFF #DCE6F5 #8A98B0 #3E4758" : click == "Glitch" ? "#FF2AB9 #00F6FF #FFE45C #FFFFFF" : click == "Splash" ? "#EAF6FF #58B4FF #A7DBFF #2B7FE0" : click == "Spark" ? "#FFFFFF #FFD45C #FFB02E #FFF2C0" : click == "Firework" ? "#FFE45C #FF6B8B #6BD5FF #9B8CFF #8CFFB0 #FFFFFF" : click == "Bubble pop" ? "#8FD2FF #B79BFF #6FE8C4 #FFA8DA" : click == "Stars" ? "#FFD54A #FFF0B0 #FFB52E #FFE27A" : click == "Confetti" ? "#FF5C7A #FFC93C #4CD98A #4CA8FF #B06CFF #FFFFFF" : click == "Hearts" ? "#FF5C8A #FF86B0 #FF3D6E #FFB3CC" : click == "Vortex" ? "#C8A8FF #8A5CFF #5CC8FF #FFFFFF" : click == "Pixel" ? "#5CE1FF #FF6BD6 #FFE45C #7CFF8A" : "#FFFFFF #8FC0FF #5C9CFF #D6E6FF");
         trailLook = Array.IndexOf(new[] { "Fire", "Stardust", "Bubbles", "Snow", "Pixel", "Hearts", "Liquid" }, trail); // the picture its particles have; none for the lines
     }
-    public void Clear() { path.Clear(); rings.Clear(); n = 0; known = false; run = 0; speed = new Vector(); }
+    public void Clear() { path.Clear(); rings.Clear(); n = 0; known = false; run = ringRun = 0; speed = new Vector(); }
 
     // ---------- what happens ----------
     double R(double a, double b) { return a + (b - a) * rnd.NextDouble(); }
@@ -172,25 +172,39 @@ public class Spray
         if (n == Most) { Array.Copy(bits, 1, bits, 0, Most - 1); n--; } // the oldest makes room
         bits[n++] = new Bit { X = x, Y = y, VX = vx, VY = vy, Life = life, Size = size, Look = look, Tint = tint, Turn = spin == 0 ? 0 : R(0, 360), Spin = spin };
     }
-    double Life { get { return (trail == "Silk" ? .42 : trail == "Rainbow" ? .4 : trail == "Electric" ? .24 : trail == "Liquid" ? .34 : .3) * (.7 + .3 * size); } }
+    double Life { get { return (trail == "Silk" || trail == "Aurora" || trail == "All Combo" ? .46 : trail == "Rainbow" || trail == "RGB" ? .42 : trail == "Electric" ? .24 : trail == "Liquid" || trail == "Liquid Metal" ? .36 : .3) * (.7 + .3 * size); } }
     public void Move(double x, double y, double dt)
     {
-        var p = new Point(x, y); if (!known) { known = true; at = p; path.Add(new Spot { X = x, Y = y, T = clock }); return; }
+        var p = new Point(x, y); if (!known) { known = true; at = halo = p; path.Add(new Spot { X = x, Y = y, T = clock }); return; }
         var v = (p - at) / Math.Max(.001, dt); speed += (v - speed) * (1 - Math.Exp(-dt / (v.Length < speed.Length ? .003 : .012))); // quick to believe that it slows down, so the trail never runs past it
         double d = (p - at).Length; if (d < .5) return; if (path.Count > 0 && clock - path[path.Count - 1].T > .05) path.Add(new Spot { X = at.X, Y = at.Y, T = clock - dt }); // it rested until just now
         path.Add(new Spot { X = x, Y = y, T = clock });
-        if (trailLook >= 0)
+        if (trailLook >= 0 || trail == "All Combo" || trail == "RGB" || trail == "Liquid Metal" || trail == "Glitch")
         {
-            double gap = trail == "Fire" ? 3.6 : trail == "Stardust" ? 7 : trail == "Pixel" ? 9 : trail == "Liquid" ? 34 : trail == "Bubbles" ? 20 : trail == "Snow" ? 16 : 30, from = run; run += d; int all = Math.Min(14, (int)(run / gap)); if (all > 0) run -= (int)(run / gap) * gap;
+            double gap = trail == "Fire" ? 3.6 : trail == "Stardust" ? 7 : trail == "Pixel" || trail == "Glitch" ? 9 : trail == "All Combo" ? 13 : trail == "RGB" ? 14 : trail == "Liquid Metal" ? 18 : trail == "Liquid" ? 34 : trail == "Bubbles" ? 20 : trail == "Snow" ? 16 : 30, from = run; run += d; int all = Math.Min(14, (int)(run / gap)); if (all > 0) run -= (int)(run / gap) * gap;
             for (int i = 1; i <= all; i++) Drop(at + (p - at) * Goo.Clamp((i * gap - from) / d), (p - at) / Math.Max(.004, dt));
+        }
+        if (trail == "Ripple")
+        {
+            ringRun += d;
+            if (ringRun >= 26) { ringRun = 0; Wave(x, y, 2, 26, .55, 2.0, rnd.Next(own.Length)); }
         }
         at = p;
     }
     void Drop(Point q, Vector v)
     {
-        double s = size; v *= .06; int c = rnd.Next(4);
+        double s = size; v *= .06; int c = rnd.Next(own.Length);
         if (trail == "Fire") Add(q.X + R(-2, 2), q.Y + R(-2, 2), v.X + R(-14, 14), v.Y - R(24, 70), R(.35, .62), R(13, 22) * s, 0, 0);
-        else if (trail == "Stardust") Add(q.X + R(-5, 5) * s, q.Y + R(-5, 5) * s, v.X + R(-10, 10), v.Y + R(-6, 16), R(.45, .95), R(8, 18) * s, rnd.Next(3) == 0 ? 7 : 1, c, R(-90, 90));
+        else if (trail == "Stardust" || trail == "RGB") Add(q.X + R(-5, 5) * s, q.Y + R(-5, 5) * s, v.X + R(-10, 10), v.Y + R(-6, 16), R(.42, .88), R(8, 16) * s, rnd.Next(3) == 0 ? 7 : 1, c, R(-90, 90));
+        else if (trail == "All Combo")
+        {
+            int pick = rnd.Next(3);
+            if (pick == 0) Add(q.X + R(-5, 5) * s, q.Y + R(-5, 5) * s, v.X + R(-14, 14), v.Y + R(-10, 18), R(.42, .85), R(8, 15) * s, 1, c, R(-120, 120));
+            else if (pick == 1) Add(q.X + R(-3, 3), q.Y + R(-3, 3), v.X * .5 + R(-10, 10), v.Y * .5 + R(-6, 14), R(.35, .62), R(6, 11) * s, 6, c);
+            else { double g = 5.5 * s; Add(Math.Round((q.X + R(-6, 6)) / g) * g, Math.Round((q.Y + R(-6, 6)) / g) * g, R(-10, 10), R(12, 34), R(.24, .46), g, 4, c); }
+        }
+        else if (trail == "Liquid Metal") Add(q.X + R(-4, 4), q.Y + R(-4, 4), v.X * .4 + R(-10, 10), v.Y * .4 + R(-6, 16), R(.42, .75), R(6, 13) * s, 6, c);
+        else if (trail == "Glitch") { double g = 6 * s; Add(Math.Round((q.X + R(-8, 8)) / g) * g, Math.Round((q.Y + R(-8, 8)) / g) * g, R(-16, 16), R(18, 52), R(.22, .48), g, 4, c); }
         else if (trail == "Bubbles") Add(q.X + R(-4, 4), q.Y + R(-4, 4), v.X + R(-12, 12), v.Y - R(14, 44), R(.6, 1.1), R(5, 14) * s, 2, c);
         else if (trail == "Snow") Add(q.X + R(-5, 5), q.Y + R(-5, 5), v.X + R(-14, 14), v.Y + R(18, 44), R(.7, 1.25), R(7, 13) * s, 3, c, R(-120, 120));
         else if (trail == "Pixel") { double g = 5 * s; Add(Math.Round((q.X + R(-4, 4)) / g) * g, Math.Round((q.Y + R(-4, 4)) / g) * g, 0, 0, R(.25, .55), g, 4, c); }
@@ -205,7 +219,11 @@ public class Spray
     public void Hit(double x, double y) // looks from 10 on belong to clicks
     {
         if (rings.Count > 40) rings.RemoveRange(0, 20);
-        if (click == "Ripple") { Wave(x, y, 2, 34, .62, 2.6, 0); Wave(x, y, 1, 24, .62, 1.9, 1, false, .09); Wave(x, y, 1, 14, .56, 1.5, 3, false, .18); }
+        if (click == "All Combo") { Wave(x, y, 3, 38, .58, 2.8, 0); Wave(x, y, 1, 24, .50, 1.9, 2, false, .08); Burst(x, y, 16, 80, 195, .75, 8, 13, 11, 180, 20); Burst(x, y, 10, 50, 130, .55, 5, 9, 16, 0, 40); }
+        else if (click == "Neon Burst") { Wave(x, y, 3, 38, .44, 3.0, 0); Wave(x, y, 2, 26, .48, 2.1, 1, false, .07); Burst(x, y, 12, 110, 250, .34, 1.8, 3.0, 18); }
+        else if (click == "Liquid Metal") { Wave(x, y, 2, 26, .46, 2.6, 1); Burst(x, y, 14, 65, 175, .60, 6, 11, 16, 0, 75); }
+        else if (click == "Glitch") { Wave(x, y, 2, 22, .26, 2.2, 0); Wave(x, y, 5, 30, .34, 1.6, 1, false, .06); Burst(x, y, 16, 75, 195, .48, 5.5, 9, 14); }
+        else if (click == "Ripple") { Wave(x, y, 2, 34, .62, 2.6, 0); Wave(x, y, 1, 24, .62, 1.9, 1, false, .09); Wave(x, y, 1, 14, .56, 1.5, 3, false, .18); }
         else if (click == "Pulse") { Wave(x, y, 4, 24, .34, 0, 1, true); Wave(x, y, 6, 30, .42, 4.5, 0); }
         else if (click == "Splash") { Wave(x, y, 2, 22, .4, 2.4, 2); Burst(x, y, 13, 50, 150, .55, 4, 9, 16, 0, 90); }
         else if (click == "Spark") { Burst(x, y, 12, 130, 300, .32, 1.3, 2.6, 18); Wave(x, y, 1, 9, .18, 0, 0, true); }
@@ -233,9 +251,11 @@ public class Spray
             }
             bits[keep++] = b;
         }
+        if (known && (trail == "Halo Ring" || trail == "All Combo")) { double k = 1 - Math.Exp(-14 * dt); halo = new Point(halo.X + (at.X - halo.X) * k, halo.Y + (at.Y - halo.Y) * k); }
         n = keep; double old = clock - Life; int drop = 0; while (drop < path.Count - 1 && path[drop + 1].T < old) drop++; if (drop > 0) path.RemoveRange(0, drop);
-        bool line = trailLook < 0 && trail != "Off" || trail == "Liquid"; if (path.Count > 0 && path[path.Count - 1].T < old) { path.Clear(); known = false; }
-        return n > 0 || rings.Count > 0 || known && line && path.Count > 1 || known && path.Count > 0 && clock - path[path.Count - 1].T < .06;
+        bool line = trailLook < 0 && trail != "Off" || trail == "Liquid" || trail == "Liquid Metal" || trail == "All Combo" || trail == "RGB"; if (path.Count > 0 && path[path.Count - 1].T < old) { path.Clear(); known = false; }
+        bool haloMoving = known && (trail == "Halo Ring" || trail == "All Combo") && (at - halo).Length > .6;
+        return n > 0 || rings.Count > 0 || haloMoving || known && line && path.Count > 1 || known && path.Count > 0 && clock - path[path.Count - 1].T < .06;
     }
     public void Warm() // everything once, out of sight, so the first real one does not wait for it
     {
@@ -245,7 +265,8 @@ public class Spray
     // ---------- pictures ----------
     ImageSource Art(int look, int tint, double k) // k 0..1: how strong
     {
-        int id = look * 16 + tint; ImageSource[] all; if (!art.TryGetValue(id, out all)) art[id] = all = Make(look % 10, (look >= 10 ? hit : own)[tint]);
+        var pal = look >= 10 ? hit : own; int idx = tint % pal.Length;
+        int id = look * 16 + idx; ImageSource[] all; if (!art.TryGetValue(id, out all)) art[id] = all = Make(look % 10, pal[idx]);
         return all[Math.Max(0, Math.Min(Levels - 1, (int)(k * Levels)))];
     }
     static ImageSource[] Make(int look, Color c) // drawn once at 48 by 48, then only faded: the graphics card does the rest
@@ -296,8 +317,15 @@ public class Spray
         foreach (var r in rings)
         {
             if (r.Age < 0) continue; double p = r.Age / r.Life, e = 1 - Math.Pow(1 - p, 3), a = Math.Pow(1 - p, 1.4), q = r.From + (r.To - r.From) * e; var o = new Point(r.X, r.Y);
-            if (r.Full) { dc.DrawEllipse(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[r.Tint], a * .55))), null, o, q, q); continue; }
-            double w = r.Thick * (.35 + .65 * (1 - p)); dc.DrawEllipse(null, Goo.Ice(new Pen(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[Math.Min(1, r.Tint + 1)], a * .22))), w * 3.4)), o, q, q); dc.DrawEllipse(null, Goo.Ice(new Pen(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[r.Tint], a * .95))), w)), o, q, q);
+            if (r.Full) { dc.DrawEllipse(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[r.Tint % hit.Length], a * .55))), null, o, q, q); continue; }
+            double w = r.Thick * (.35 + .65 * (1 - p)); dc.DrawEllipse(null, Goo.Ice(new Pen(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[Math.Min(hit.Length - 1, (r.Tint % hit.Length) + 1)], a * .22))), w * 3.4)), o, q, q); dc.DrawEllipse(null, Goo.Ice(new Pen(Goo.Ice(new SolidColorBrush(Pointer.Fade(hit[r.Tint % hit.Length], a * .95))), w)), o, q, q);
+        }
+        if (known && (trail == "Halo Ring" || trail == "All Combo"))
+        {
+            double rad = (trail == "Halo Ring" ? 20 : 15) * size; Color c = Pointer.Hue(clock * .55, .62);
+            if (trail == "Halo Ring") dc.DrawEllipse(Ink(c, .16), null, halo, rad * .85, rad * .85);
+            dc.DrawEllipse(null, Goo.Ice(new Pen(Ink(c, .26), 5.5 * size)), halo, rad, rad);
+            dc.DrawEllipse(null, Goo.Ice(new Pen(Ink(c, .9), 2.0 * size)), halo, rad, rad);
         }
     }
 
@@ -323,12 +351,41 @@ public class Spray
     static Brush Ink(Color c, double a) { return Goo.Ice(new SolidColorBrush(Pointer.Fade(c, a))); }
     void Line(DrawingContext dc)
     {
-        if (trailLook >= 0 && trail != "Liquid" || trail == "Off" || !Trace()) return; double w = size;
+        if (trailLook >= 0 && trail != "Liquid" || trail == "Off" || trail == "Ripple" || trail == "Halo Ring" || trail == "Glitch" || !Trace()) return; double w = size;
         double shown = Goo.Smooth((mid[0] - mid[count - 1]).Length / 40); w *= .35 + .65 * shown; // a small move leaves a small trail
         if (trail == "Comet")
         {
-            for (int i = 0; i < 3; i++) dc.DrawGeometry(Ink(own[2], .14), null, Ribbon(1 - .16 * i, u => (9.5 - 2.2 * i) * w * (1 - u)));
-            for (int i = 0; i < 6; i++) dc.DrawGeometry(Ink(Pointer.Mix(own[2], own[i > 2 ? 0 : 1], i / 5.0), .3 + .06 * i), null, Ribbon(1 - .155 * i, u => (5 - .45 * i) * w * (1 - u)));
+            for (int i = 0; i < 3; i++) dc.DrawGeometry(Ink(own[2 % own.Length], .14), null, Ribbon(1 - .16 * i, u => (9.5 - 2.2 * i) * w * (1 - u)));
+            for (int i = 0; i < 6; i++) dc.DrawGeometry(Ink(Pointer.Mix(own[2 % own.Length], own[i > 2 ? 0 : 1], i / 5.0), .3 + .06 * i), null, Ribbon(1 - .155 * i, u => (5 - .45 * i) * w * (1 - u)));
+        }
+        else if (trail == "All Combo")
+        {
+            for (int i = count * 2 - 3; i >= 0; i--)
+            {
+                double u = i / 2.0 / (count - 1); var half = mid[i / 2] + (mid[i / 2 + 1] - mid[i / 2]) / 2;
+                var c = Pointer.Hue(u * .95 - clock * .9, .62); double t = (1 - u) * 7.6 * w + .4;
+                dc.DrawLine(Goo.Ice(new Pen(Ink(c, .22), t * 2.1) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), i % 2 == 0 ? mid[i / 2] : half, i % 2 == 1 ? mid[i / 2 + 1] : half);
+                dc.DrawLine(Goo.Ice(new Pen(Ink(c, .95), t * .75) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), i % 2 == 0 ? mid[i / 2] : half, i % 2 == 1 ? mid[i / 2 + 1] : half);
+            }
+            dc.DrawEllipse(Ink(Colors.White, .95), null, mid[0], 4.2 * w, 4.2 * w);
+        }
+        else if (trail == "Aurora")
+            for (int i = 0; i < 3; i++) { double f = i * 2.1; for (int j = 0; j < 2; j++) dc.DrawGeometry(Ink(own[i % own.Length], j == 0 ? .26 : .48), null, Ribbon(1 - .14 * j, u => (9.0 - 3.6 * j) * w * Math.Sin(Math.PI * Math.Min(1, .12 + u * .88)) + .4, u => Math.Sin(u * 6.5 - clock * 7 + f) * 9 * w * u)); }
+        else if (trail == "RGB")
+        {
+            for (int pass = 0; pass < 2; pass++) for (int i = count * 2 - 3; i >= 0; i--)
+            {
+                double u = i / 2.0 / (count - 1); var half = mid[i / 2] + (mid[i / 2 + 1] - mid[i / 2]) / 2; if (pass == 0 && i % 2 == 1) continue;
+                var c = Pointer.Hue(u * 1.15 - clock * 1.4, .56); double t = (1 - u) * 9.2 * w + .4;
+                dc.DrawLine(Goo.Ice(new Pen(Ink(c, pass == 0 ? .22 : 1), pass == 0 ? t * 2.2 : t) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), pass == 0 || i % 2 == 0 ? mid[i / 2] : half, pass == 0 || i % 2 == 1 ? mid[i / 2 + 1] : half);
+            }
+        }
+        else if (trail == "Liquid Metal")
+        {
+            Func<double, double> body = u => Math.Max(0, (7.2 * (1 - u) + 1.6 * Math.Sin(u * 14 - clock * 14) * Math.Sin(Math.PI * u)) * w);
+            dc.DrawGeometry(Ink(own[3 % own.Length], .32), null, Ribbon(1, u => body(u) * 1.5));
+            dc.DrawGeometry(Ink(own[2 % own.Length], .78), Goo.Ice(new Pen(Ink(own[0], .92), 1.2)), Ribbon(1, body));
+            dc.DrawGeometry(Ink(own[0], .75), null, Ribbon(.75, u => body(u) * .32, u => -body(u) * .38));
         }
         else if (trail == "Neon")
         {
