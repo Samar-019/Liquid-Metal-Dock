@@ -6,6 +6,36 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
 
 **[Latest Release (v2.0.0)](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest)** | **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** | **[Portable EXE](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)** | **[Installer ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip)** | **[Source ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip)**
 
+## Live Previews
+
+<p align="center">
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.0.0 Hero Preview"><br>
+  <sub><b>Liquid Metal Dock v2.0.0 — Floating Molten Chrome Dock</b></sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/dock-live-preview.gif" width="420" alt="Dock Live Wave Hover Animation"><br>
+      <sub><b>Animated Short — Wave Hover, Chrome Shimmer &amp; Live Preview Bubble</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/wallpapers-live.gif" width="420" alt="Live Wallpapers Showcase"><br>
+      <sub><b>Animated Short — Live Wallpapers (Silk, Aurora, Liquid Metal, Neon Drive)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/quick-settings-live.gif" width="320" alt="Quick Settings Live Controls Animation"><br>
+      <sub><b>Animated Short — Active Volume Sliders, Live Equalizer &amp; Toggles</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/volume-mixer.png" width="350" alt="Volume Mixer Per-App Audio Controls"><br>
+      <sub><b>Volume Mixer — Output Devices &amp; Per-App Level Controls</b></sub>
+    </td>
+  </tr>
+</table>
+
 ## Screenshots
 
 <table>
