@@ -1,40 +1,68 @@
-<img src="docs/icon.png" width="96" alt="">
+<p align="center">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.0.0 — Rainbow, Neon, RGB & Aurora Animated Banner">
+</p>
 
-# Liquid Metal Dock `v2.0.0`
-
-A free app that makes Windows 11 feel like yours. It has four parts, and you switch on the ones you want: a **dock/taskbar** that moves like liquid, **live wallpapers**, animated **cursors** with trails and click effects, and satisfying **click sounds**.
-
-**[Latest Release (v2.0.0)](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest)** | **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** | **[Portable EXE](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)** | **[Installer ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip)** | **[Source ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip)**
-
-## Live Previews
+<h1 align="center">Liquid Metal Dock <code>v2.0.0</code></h1>
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.0.0 Hero Preview"><br>
-  <sub><b>Liquid Metal Dock v2.0.0 — Floating Molten Chrome Dock</b></sub>
+  A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.0.0)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Download LiquidMetalDock-Setup.exe</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip"><b>Installer ZIP</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip"><b>Source ZIP</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
+## Live Previews &amp; Animated Shorts
+
+<p align="center">
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.0.0 Hero Preview — Rounded Liquid Metal UI with Rainbow, Neon, RGB and Aurora Glow"><br>
+  <sub><b>Liquid Metal Dock v2.0.0 — Floating Molten Chrome Dock with Rainbow, Neon, RGB &amp; Aurora Glow</b></sub>
 </p>
 
 <table>
   <tr>
+    <td align="center" width="60%">
+      <img src="docs/screenshots/effects-live.gif" width="490" alt="Multi-Colour Effects Showcase — Rainbow, Neon, RGB and Aurora"><br>
+      <sub><b>Animated Short — Rainbow, Neon, RGB &amp; Aurora Effects Showcase</b></sub>
+    </td>
+    <td align="center" width="40%">
+      <img src="docs/screenshots/icon-showcase.gif" width="290" alt="Rounded Liquid Metal Icon with Orbiting Rainbow Droplets"><br>
+      <sub><b>Animated Short — Rounded Liquid Metal UI Icon</b></sub>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <img src="docs/screenshots/dock-live-preview.gif" width="420" alt="Dock Live Wave Hover Animation"><br>
-      <sub><b>Animated Short — Wave Hover, Chrome Shimmer &amp; Live Preview Bubble</b></sub>
+      <sub><b>Animated Short — Wave Hover, Molten Sheen &amp; Live Preview Bubble</b></sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/wallpapers-live.gif" width="420" alt="Live Wallpapers Showcase"><br>
-      <sub><b>Animated Short — Live Wallpapers (Silk, Aurora, Liquid Metal, Neon Drive)</b></sub>
+      <sub><b>Animated Short — Live Wallpapers (Rainbow, Neon Drive, RGB, Aurora)</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/screenshots/quick-settings-live.gif" width="320" alt="Quick Settings Live Controls Animation"><br>
-      <sub><b>Animated Short — Active Volume Sliders, Live Equalizer &amp; Toggles</b></sub>
+      <sub><b>Animated Short — Active Rainbow Volume Sliders, RGB Equalizer &amp; Toggles</b></sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/volume-mixer.png" width="350" alt="Volume Mixer Per-App Audio Controls"><br>
-      <sub><b>Volume Mixer — Output Devices &amp; Per-App Level Controls</b></sub>
+      <sub><b>Volume Mixer — Output Devices &amp; Multi-Colour Per-App Controls</b></sub>
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## Screenshots
 
@@ -67,6 +95,10 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
   </tr>
 </table>
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Taskbar
 
 - Slides away while you use an app. Rest the mouse on the very bottom of the screen for a second to bring it back; you choose how long.
@@ -92,6 +124,10 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
 ## Click sounds
 
 - 24 sounds, from a deep thock to glass, each in several slightly different takes, with volume and tone. They are worked out by the app, not recordings, and stay quiet while a game fills the screen
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## Install
 

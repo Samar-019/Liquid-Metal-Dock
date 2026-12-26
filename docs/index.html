@@ -187,7 +187,29 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
  #download .get{padding-inline:28px;min-height:76px}
  .in{width:calc(100% - 36px)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}#previews{height:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}#previews{height:auto}}
+/* Rounded Liquid Metal Icon + Multi-colour Rainbow, Neon, RGB & Aurora animations */
+@keyframes lmdRgbFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes lmdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lmdAura{0%,100%{opacity:.55;filter:hue-rotate(0deg) blur(18px)}50%{opacity:.95;filter:hue-rotate(180deg) blur(22px)}}
+.lmd-hero-icon{position:relative;width:104px;height:104px;margin:0 auto 18px;border-radius:30px;padding:3px;background:linear-gradient(135deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.6s ease-in-out infinite;box-shadow:0 16px 46px rgba(0,229,255,.32),0 0 36px rgba(255,59,141,.28)}
+.lmd-hero-icon::before{content:"";position:absolute;inset:-8px;border-radius:36px;background:linear-gradient(135deg,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d,#ffbe0b);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
+.lmd-hero-icon img{width:100%;height:100%;display:block;border-radius:27px;object-fit:cover}
+.lmd-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;padding:0 16px}
+.lmd-pill{padding:6px 15px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(16,20,34,.72);border:1.5px solid transparent;background-image:linear-gradient(rgba(16,20,34,.82),rgba(16,20,34,.82)),linear-gradient(120deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 4.5s linear infinite;box-shadow:0 4px 18px rgba(0,229,255,.18)}
+#lmd-effects{padding:150px 0 130px;background:radial-gradient(ellipse at 20% 20%,rgba(43,227,162,.16),transparent 46%),radial-gradient(ellipse at 82% 28%,rgba(139,92,246,.22),transparent 48%),radial-gradient(ellipse at 50% 85%,rgba(255,59,141,.16),transparent 52%),var(--ink);overflow:clip}
+#lmd-effects .lmd-sub{margin-top:18px;font-size:19px;color:#d6dced}
+.lmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.lmd-card{position:relative;border-radius:26px;padding:3px;background:linear-gradient(135deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:320% 320%;animation:lmdRgbFlow 6s linear infinite;transition:transform .45s var(--ease),box-shadow .45s var(--ease);box-shadow:0 18px 46px rgba(0,0,0,.45)}
+.lmd-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 62px rgba(0,229,255,.26),0 0 40px rgba(255,59,141,.22)}
+.lmd-card-in{border-radius:23px;overflow:hidden;background:rgba(14,18,30,.94);padding:16px;height:100%;display:flex;flex-direction:column;gap:12px}
+.lmd-card img{width:100%;height:auto;display:block;border-radius:16px;object-fit:cover}
+.lmd-card b{font-size:17px;font-weight:600;color:#f6f8ff}
+.lmd-card span{font-size:14px;color:#b8c4de}
+.lmd-card.wide{grid-column:span 2}
+.lmd-divider{height:4px;border-radius:99px;margin:28px auto 0;max-width:720px;background:linear-gradient(90deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:300% 100%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 20px rgba(0,229,255,.35)}
+#top .get{background:linear-gradient(135deg,#fff,#e8f4ff);box-shadow:0 0 0 2px rgba(255,255,255,.2),0 10px 36px rgba(43,227,162,.28),0 0 28px rgba(139,92,246,.28)}
+@media(max-width:860px){.lmd-grid{grid-template-columns:minmax(0,1fr)}.lmd-card.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -196,8 +218,10 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
 
 <main>
 <section id="top" data-name="Liquid Metal Dock">
+  <div class="lmd-hero-icon"><img src="icon.png" alt="Liquid Metal Dock rounded icon"></div>
   <h1 id="word" aria-label="Liquid Metal Dock"></h1>
   <p>A liquid taskbar, live wallpapers, animated cursors and click sounds.<br>Try it: run your mouse along the bar below.</p>
+  <div class="lmd-pills"><span class="lmd-pill">Rainbow</span><span class="lmd-pill">Neon</span><span class="lmd-pill">RGB</span><span class="lmd-pill">Aurora</span><span class="lmd-pill">Liquid Metal</span></div>
   <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
 </section>
 
@@ -209,6 +233,23 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
     <div id="shot" aria-hidden="true"></div>
   </div>
   <svg class="edge bot" fill="#fff" preserveAspectRatio="none"><path/></svg>
+</section>
+
+<section id="lmd-effects" aria-label="Animated effects and live previews">
+  <div class="in">
+    <h2>Rainbow, Neon, RGB and Aurora</h2>
+    <p class="lmd-sub">Every preview, short, and icon wraps rounded liquid metal glass inside living multi-colour spectral glow.</p>
+    <div class="lmd-divider"></div>
+    <div class="lmd-grid">
+      <div class="lmd-card wide"><div class="lmd-card-in"><img src="screenshots/hero-banner.gif" alt="Liquid Metal Dock animated banner"><b>Animated Banner &amp; Effect Pills</b><span>Floating rounded Liquid Metal icon with Rainbow, Neon, RGB &amp; Aurora spectral halo.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/effects-live.gif" alt="Rainbow Neon RGB Aurora effect showcase"><b>Effects Showcase Short</b><span>Cycles smoothly through Rainbow, Neon Glow, RGB Spectrum, and Aurora Lights modes.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/dock-live-preview.gif" alt="Dock wave hover animated short"><b>Dock Wave Hover Short</b><span>Glossy rounded icons magnifying in a wave beneath a flowing chrome sheen.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/wallpapers-live.gif" alt="Live wallpapers animated short"><b>Live Wallpapers Short</b><span>Rainbow Liquid, Neon Drive, RGB Spectrum, and Aurora animated desktop backdrops.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/icon-showcase.gif" alt="Rounded Liquid Metal icon animation"><b>Rounded Liquid Metal UI Icon</b><span>Raytraced chrome squircle orbited by luminous multi-colour mercury droplets.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/quick-settings-live.gif" alt="Quick settings animated short"><b>Quick Settings Short</b><span>Active rainbow &amp; aurora volume sliders, pulsing RGB equalizer, and glowing toggles.</span></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/volume-mixer.png" alt="Volume mixer preview"><b>Volume Mixer</b><span>Per-app multi-colour level controls with active output device pills.</span></div></div>
+    </div>
+  </div>
 </section>
 
 <section id="menus" data-name="Menus">
