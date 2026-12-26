@@ -6,6 +6,37 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
 
 **[Latest Release (v2.0.0)](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest)** | **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** | **[Portable EXE](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)** | **[Installer ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip)** | **[Source ZIP](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip)**
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="44%">
+      <img src="docs/screenshots/quick-settings.png" width="320" alt="Quick Settings Control Center"><br>
+      <sub><b>Quick Settings &amp; Volume Controls</b></sub>
+    </td>
+    <td align="center" width="56%">
+      <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
+      <sub><b>Setup Wizard (v2.0.0)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/settings-layout.png" width="760" alt="Settings - Layout"><br>
+      <sub><b>Settings — Layout &amp; Behaviour</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="55%">
+      <img src="docs/screenshots/settings-general.png" width="440" alt="Settings - General"><br>
+      <sub><b>Settings — General &amp; Updates</b></sub>
+    </td>
+    <td align="center" width="45%">
+      <img src="docs/screenshots/uninstall-dialog.png" width="360" alt="Uninstall Dialog"><br>
+      <sub><b>Clean Uninstall Dialog</b></sub>
+    </td>
+  </tr>
+</table>
+
 ## Taskbar
 
 - Slides away while you use an app. Rest the mouse on the very bottom of the screen for a second to bring it back; you choose how long.
