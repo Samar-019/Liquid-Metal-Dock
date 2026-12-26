@@ -28,7 +28,7 @@ using Microsoft.Win32;
 using Path = System.IO.Path;
 [assembly: AssemblyTitle("Liquid Metal Dock")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
-[assembly: AssemblyVersion("1.9.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup

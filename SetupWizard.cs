@@ -19,7 +19,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Liquid Metal Dock Setup")]
 [assembly: AssemblyProduct("Liquid Metal Dock Setup")]
-[assembly: AssemblyVersion("1.9.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 
 static class SetupWizard
 {
@@ -184,7 +184,7 @@ static class SetupWizard
         {
             k.SetValue("DisplayName", "Liquid Metal Dock");
             k.SetValue("DisplayIcon", TargetExe);
-            k.SetValue("DisplayVersion", "1.9.0");
+            k.SetValue("DisplayVersion", "2.0.0");
             k.SetValue("Publisher", "Samar-019");
             k.SetValue("InstallLocation", InstallDir);
             k.SetValue("UninstallString", "\"" + TargetExe + "\" --uninstall");
