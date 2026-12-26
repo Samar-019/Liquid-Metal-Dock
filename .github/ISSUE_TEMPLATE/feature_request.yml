@@ -1,0 +1,34 @@
+name: Feature Request
+description: Suggest a new widget, live wallpaper, visual effect, or setting
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Have an idea for Liquid Metal Dock? Tell us about it!
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dock / Taskbar
+        - Visual Effects (Rainbow / Neon / RGB / Aurora)
+        - Live Wallpapers
+        - Widgets & Quick Settings
+        - Cursors & Click Sounds
+        - Installer & Updates
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe Your Idea
+      placeholder: What would you like Liquid Metal Dock to do?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or Mockups
+      description: Optional links, references, or screenshots.

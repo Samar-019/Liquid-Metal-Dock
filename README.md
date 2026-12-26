@@ -9,6 +9,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><img src="https://img.shields.io/github/v/release/Samar-019/Liquid-Metal-Dock?style=for-the-badge&color=00c8ff&label=Version" alt="Latest Release"></a>
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases"><img src="https://img.shields.io/github/downloads/Samar-019/Liquid-Metal-Dock/total?style=for-the-badge&color=2be3a2&label=Downloads" alt="Total Downloads"></a>
+  <img src="https://img.shields.io/badge/Windows%2011-64--bit-8b5cf6?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 11 64-bit">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Samar-019/Liquid-Metal-Dock?style=for-the-badge&color=ff3b8d" alt="MIT License"></a>
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/stargazers"><img src="https://img.shields.io/github/stars/Samar-019/Liquid-Metal-Dock?style=for-the-badge&color=ffbe0b" alt="GitHub Stars"></a>
+  <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><img src="https://img.shields.io/badge/Live%20Demo-Interactive-00e5ff?style=for-the-badge" alt="Interactive Live Demo"></a>
+</p>
+
+<p align="center">
+  <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.0.0)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Download LiquidMetalDock-Setup.exe</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
@@ -164,5 +174,23 @@ It needs 64-bit Windows 11 and shows on every monitor.
 Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, so there is nothing to install.
 
 `icon.ps1` draws the app icon.
+
+## Checksums (SHA-256)
+
+Verify your `v2.0.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
+
+| Asset | Size | SHA-256 |
+| --- | ---: | --- |
+| `LiquidMetalDock-Setup.exe` | 1,708,032 bytes | `2531FF498A67744CF53863D2408BB7E7050AABC0E77E964590BBC7FDB50CEF05` |
+| `LiquidMetalDock-Portable.exe` | 1,345,024 bytes | `36F1DB28A956115794B53E35FBCAFA2DBF6B9C87B88418E9BE755C64D2C98A3B` |
+| `LiquidMetalDock-Installer.zip` | 1,213,664 bytes | `D4E7048BC140C884C160BA9B29CA884C3F077EF55437C4146F3CBD9520FE2E99` |
+| `LiquidMetalDock-Source.zip` | 508,032 bytes | `02E691334DFF895A459329814D6B25149B38F95BC642876C7E5E3FE843173D9A` |
+
+## Project Docs
+
+- [Changelog](CHANGELOG.md) — release history and highlights
+- [Contributing](CONTRIBUTING.md) — how to build, test, and send pull requests
+- [Security Policy](SECURITY.md) — reporting vulnerabilities and download verification
+- [MIT License](LICENSE)
 
 Not connected to Microsoft.

@@ -1,0 +1,45 @@
+name: Bug Report
+description: Report a crash, UI glitch, or audio/media issue in Liquid Metal Dock
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please share as much detail as possible so we can fix it quickly.
+  - type: input
+    id: version
+    attributes:
+      label: Liquid Metal Dock Version
+      placeholder: e.g. v2.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 11 Build
+      placeholder: e.g. Windows 11 24H2 (26100)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Clear steps to trigger the issue
+      placeholder: |
+        1. Open Liquid Metal Dock
+        2. Click on ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      placeholder: What should happen, and what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Notes
+      description: Drag and drop screenshots or logs if helpful.

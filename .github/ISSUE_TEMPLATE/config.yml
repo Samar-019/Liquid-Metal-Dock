@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Latest Release & Downloads
+    url: https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest
+    about: Download LiquidMetalDock-Setup.exe, Portable EXE, or ZIP bundles.
+  - name: Interactive Live Demo
+    url: https://samar-019.github.io/Liquid-Metal-Dock/
+    about: Try the web copy of Liquid Metal Dock and preview animations in your browser.
