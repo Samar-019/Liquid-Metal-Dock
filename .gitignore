@@ -1,0 +1,9 @@
+.claude/
+Electron.exe
+settings.json*
+pins/
+taskbar.orig
+error.log
+*.ps
+*.cso
+dist/
