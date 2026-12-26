@@ -1,0 +1,37 @@
+name: Build & Self-Test CI
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.cs"
+      - "**.xaml"
+      - "**.hlsl"
+      - "build.ps1"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "**.cs"
+      - "**.xaml"
+      - "**.hlsl"
+      - "build.ps1"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile shaders, app, setup wizard & run self-test
+        shell: powershell
+        run: .\build.ps1

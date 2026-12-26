@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samar-019.github.io/Liquid-Metal-Dock/sitemap.xml

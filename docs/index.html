@@ -6,6 +6,16 @@
 <meta name="description" content="A free Windows 11 app featuring a rounded liquid metal dock, live wallpapers, Rainbow/Neon/RGB/Aurora effects, 12 animated cursor effects, and click sounds.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060810">
+<link rel="canonical" href="https://samar-019.github.io/Liquid-Metal-Dock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liquid Metal Dock v2.2.0 — Fluid Windows 11 Dock, Live Wallpapers &amp; 12 Cursor FX">
+<meta property="og:description" content="Free open-source Windows 11 dock with molten chrome UI, Rainbow/Neon/RGB/Aurora border modes, 17 live GPU wallpapers, 12 animated cursor effects, and synthesized click sounds.">
+<meta property="og:url" content="https://samar-019.github.io/Liquid-Metal-Dock/">
+<meta property="og:image" content="https://samar-019.github.io/Liquid-Metal-Dock/screenshots/dock-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Metal Dock v2.2.0 — Fluid Windows 11 Dock">
+<meta name="twitter:description" content="Molten chrome dock, Rainbow/Neon/RGB/Aurora effects, 17 live GPU wallpapers, and 12 animated cursor effects for Windows 11.">
+<meta name="twitter:image" content="https://samar-019.github.io/Liquid-Metal-Dock/screenshots/dock-preview.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,8 +90,9 @@ svg{display:block}
 #lmd-cursor svg{filter:drop-shadow(0 0 8px var(--lmd-glow)) drop-shadow(0 0 16px var(--lmd-glow2))}
 
 /* Floating top navbar */
-.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1260px,calc(100% - 28px));z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 12px;border-radius:999px;background:rgba(10,14,26,.68);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--border-hi);box-shadow:0 14px 40px rgba(0,0,0,.42),0 0 28px rgba(0,229,255,.08)}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1260px,calc(100% - 20px));max-width:calc(100% - 20px);z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 12px;border-radius:999px;background:rgba(10,14,26,.68);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--border-hi);box-shadow:0 14px 40px rgba(0,0,0,.42),0 0 28px rgba(0,229,255,.08);overflow:hidden}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14.5px;letter-spacing:-.02em;flex:none}
+.brand-short{display:none}
 .brand img{width:30px;height:30px;border-radius:9px;display:block;box-shadow:0 0 14px var(--lmd-glow)}
 .ver{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--border-hi);color:#dce6ff}
 .nav-links{display:flex;align-items:center;gap:4px;flex:none}
@@ -105,7 +116,7 @@ svg{display:block}
 .wrap{width:min(1240px,calc(100% - 36px));margin-inline:auto}
 section{position:relative;padding:96px 0;scroll-margin-top:84px}
 .sec-head{max-width:720px;margin:0 auto 44px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6edff;background:rgba(255,255,255,.06);border:1px solid var(--border-hi);margin-bottom:16px}
+.eyebrow{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6edff;background:rgba(255,255,255,.06);border:1px solid var(--border-hi);margin-bottom:16px;text-align:center}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 3s linear infinite;display:block}
 h2{font:800 clamp(32px,4.4vw,54px)/1.08 'Mona Sans','Inter',system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance}
 .grad-text{background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -153,7 +164,7 @@ h2{font:800 clamp(32px,4.4vw,54px)/1.08 'Mona Sans','Inter',system-ui,sans-serif
 .fx-meta span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--border)}
 
 /* Bento Showcase Gallery */
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;perspective:1200px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;perspective:1200px}
 .lmd-card{position:relative;border-radius:26px;padding:2px;background:var(--lmd-grad);background-size:320% 320%;animation:lmdRgbFlow 6s linear infinite;box-shadow:0 20px 52px rgba(0,0,0,.48);cursor:zoom-in;transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s}
 .lmd-card:hover{box-shadow:0 28px 68px var(--lmd-glow),0 0 42px var(--lmd-glow2)}
 .lmd-card-in{border-radius:24px;background:rgba(11,15,26,.94);padding:14px;height:100%;display:flex;flex-direction:column;gap:12px}
@@ -232,6 +243,17 @@ legend,.lab{padding:0;font-weight:600;font-size:13.5px;color:#cbd7f2;margin-bott
 #wallpapers .wall-overlay{position:relative;z-index:1;max-width:620px;background:rgba(8,12,24,.72);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--border-hi);border-radius:28px;padding:34px;box-shadow:0 24px 64px rgba(0,0,0,.55)}
 #wallpapers .wall-overlay p{margin:14px 0 24px;color:#c9d4ee}
 
+/* FAQ & Requirements */
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq-item{border-radius:20px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:border-color .25s,box-shadow .25s}
+.faq-item[open]{border-color:var(--border-hi);box-shadow:0 14px 36px rgba(0,0,0,.38),0 0 22px var(--lmd-glow)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:700;font-size:15.5px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--border);font-size:18px;font-weight:500;line-height:1;transition:transform .25s var(--ease),background .2s}
+.faq-item[open] summary::after{transform:rotate(45deg);background:var(--lmd-grad);color:#060810;border-color:transparent}
+.faq-item p{padding:0 22px 18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.faq-item code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);color:#e6edff;font-size:13px}
+
 /* Download Hub */
 .dl-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:32px;border-radius:28px;border:1.5px solid transparent;background-image:linear-gradient(rgba(12,16,30,.92),rgba(12,16,30,.92)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 5s linear infinite;box-shadow:0 24px 64px rgba(0,0,0,.5),0 0 38px var(--lmd-glow)}
 .dl-hero p{color:var(--muted);margin-top:8px;max-width:560px}
@@ -289,7 +311,7 @@ footer a:hover{color:var(--accent)}
 #lmd-toast{position:fixed;left:50%;bottom:92px;z-index:115;transform:translate(-50%,16px);padding:10px 18px;border-radius:999px;background:rgba(10,14,26,.94);color:#fff;font-size:13px;font-weight:600;border:1px solid var(--border-hi);box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px var(--lmd-glow);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
 #lmd-toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:1220px){
+@media(max-width:1240px){
   .nav-links{display:none}
 }
 @media(max-width:1020px){
@@ -300,6 +322,8 @@ footer a:hover{color:var(--accent)}
 }
 @media(max-width:740px){
   section{padding:72px 0}
+  .nav{padding:7px 9px;gap:8px}
+  .ctl{height:32px;padding:0 10px;font-size:12px}
   .fx-studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bento,.dl-grid,.steps{grid-template-columns:1fr}
   .lmd-card.wide{grid-column:auto}
@@ -308,6 +332,12 @@ footer a:hover{color:var(--accent)}
   .desk>*{grid-column:auto!important}
   .qs{grid-template-columns:1fr}
   .ver,.ctl-hide{display:none}
+}
+@media(max-width:560px){
+  .brand .brand-name{display:none}
+  .brand .brand-short{display:inline}
+  .brand img{width:28px;height:28px}
+  #lmd-fx-label{max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(max-width:520px){
   .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -325,13 +355,14 @@ footer a:hover{color:var(--accent)}
 
 <!-- Top Floating Glass Navigation -->
 <header class="nav" role="banner">
-  <a class="brand" href="#top"><img src="icon.png" alt=""><span>Liquid Metal Dock</span><span class="ver">v2.2.0</span></a>
+  <a class="brand" href="#top"><img src="icon.png" alt=""><span class="brand-name">Liquid Metal Dock</span><span class="brand-short">LMD</span><span class="ver">v2.2.0</span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="#cursor-studio">Cursor FX</a>
     <a href="#showcase">Showcase</a>
     <a href="#experience">Control Center</a>
     <a href="#widgets">Widgets</a>
     <a href="#wallpapers">Wallpapers</a>
+    <a href="#faq">FAQ</a>
     <a href="#download">Download</a>
   </nav>
   <div class="nav-ctl">
@@ -352,7 +383,7 @@ footer a:hover{color:var(--accent)}
 <section id="top" data-name="Home">
   <div class="wrap">
     <div class="hero-icon" id="lmd-icon-cycle" title="Click to switch theme"><img src="icon.png" alt="Liquid Metal Dock rounded chrome icon"></div>
-    <div class="eyebrow"><i></i>Windows 11 &bull; Free &amp; Open Source &bull; v2.2.0</div>
+    <div class="eyebrow"><i></i><span style="white-space:nowrap">Windows 11</span><span>&bull;</span><span style="white-space:nowrap">Free &amp; Open Source</span><span>&bull;</span><span style="white-space:nowrap">v2.2.0</span></div>
     <h1><span class="grad-text">Liquid Metal</span> Dock</h1>
     <p class="hero-sub">A fluid molten-chrome desktop dock, 17 live GPU wallpapers, <b>12 interactive cursor effects</b>, Rainbow/Neon/RGB/Aurora aesthetics, and synthesized click sounds — built for Windows 11.</p>
     <div class="cta-row">
@@ -419,6 +450,8 @@ footer a:hover{color:var(--accent)}
       <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/wallpapers-live.gif" alt="Live wallpapers short"><div class="lmd-card-meta"><div><b>Live Wallpapers Short</b><span>Rainbow Liquid, Neon Drive, RGB Spectrum &amp; Aurora animated desktop backdrops.</span></div><span class="zoom">&#x2197;</span></div></div></div>
       <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/quick-settings-live.gif" alt="Quick settings animated short"><div class="lmd-card-meta"><div><b>Quick Settings Short</b><span>Active rainbow &amp; aurora volume sliders, RGB equalizer &amp; glowing toggles.</span></div><span class="zoom">&#x2197;</span></div></div></div>
       <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/volume-mixer.png" alt="Volume mixer preview"><div class="lmd-card-meta"><div><b>Volume Mixer</b><span>Per-app multi-colour level sliders with active output device pills.</span></div><span class="zoom">&#x2197;</span></div></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/settings-border-glow.png" alt="Settings Look border glow modes"><div class="lmd-card-meta"><div><b>In-App Border Glow Modes</b><span>Switch the real dock &amp; menus between Off, Rainbow, Neon, RGB &amp; Aurora inside Settings &gt; Look.</span></div><span class="zoom">&#x2197;</span></div></div></div>
+      <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/settings-cursor-fx.png" alt="Settings Cursor 12 effects grid"><div class="lmd-card-meta"><div><b>All 12 Native Cursor Presets</b><span>One-click 4&times;3 preset grid in Settings &gt; Cursor — zero added mouse latency.</span></div><span class="zoom">&#x2197;</span></div></div></div>
     </div>
   </div>
 </section>
@@ -488,6 +521,45 @@ footer a:hover{color:var(--accent)}
 
 <div class="divider"></div>
 
+<!-- FAQ & REQUIREMENTS -->
+<section id="faq" data-name="FAQ">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow"><i></i>FAQ &amp; System Requirements</div>
+      <h2>Everything you need to <span class="grad-text">know first</span></h2>
+      <p>Quick answers on compatibility, SmartScreen, permissions, performance, and clean removal.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What Windows version &amp; hardware does Liquid Metal Dock need?</summary>
+        <p>64-bit Windows 11 with a DirectX 11/Shader Model 5 capable GPU (any modern Intel, AMD, or NVIDIA graphics). It works across multiple monitors, hiding automatically per screen for apps on that display.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does Windows SmartScreen show a blue warning?</summary>
+        <p>Liquid Metal Dock is a free, open-source indie project without a paid code-signing certificate. Every binary is compiled directly from the public source code in this repository. Verify the SHA-256 checksum below, then choose <b>More info &rarr; Run anyway</b>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it require Administrator rights?</summary>
+        <p>No. It installs for your user account only inside <code>%LOCALAPPDATA%\Programs\Liquid Metal Dock</code> and keeps settings in <code>%LOCALAPPDATA%\Liquid Metal Dock</code>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will live wallpapers or cursor effects slow down games?</summary>
+        <p>No. Live wallpapers, trails, click bursts, and synthesized click sounds automatically pause while a fullscreen game or app covers the screen. The custom pointers themselves are native Windows cursors with zero added input lag.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I uninstall cleanly and restore the normal taskbar?</summary>
+        <p>Right-click the dock &rarr; <b>Liquid Metal Dock settings</b> &rarr; <b>General</b> &rarr; <b>Uninstall</b>, or remove it from <b>Windows Settings &gt; Apps &gt; Installed apps</b>. It removes all shortcuts, settings, and restores your stock Windows taskbar immediately.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How can I verify my downloaded installer?</summary>
+        <p>Run <code>Get-FileHash LiquidMetalDock-Setup.exe -Algorithm SHA256</code> in PowerShell and compare the output against the checksum listed right below.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- DOWNLOAD HUB -->
 <section id="download" data-name="Download">
   <div class="wrap">
@@ -528,7 +600,7 @@ footer a:hover{color:var(--accent)}
     </div>
     <div class="steps">
       <div class="step"><em>STEP 01</em><b>Download &amp; Verify</b><p>Grab <code>LiquidMetalDock-Setup.exe</code> and optionally verify its SHA-256 checksum using PowerShell.</p></div>
-      <div class="step"><em>STEP 02</em><b>Install in One Click</b><p>Unsigned indie build — if SmartScreen appears, choose <b>More info &rarr; Run anyway</b>, then press <b>Install</b>.</p></div>
+      <div class="step"><em>STEP 02</em><b>Install in One Click</b><p>Unsigned indie build — if SmartScreen appears, choose <b style="white-space:nowrap">More info &rarr; Run anyway</b>, then press <b>Install</b>.</p></div>
       <div class="step"><em>STEP 03</em><b>Make It Yours</b><p>Customize wallpapers, widgets, sounds, and animations under Settings. Uninstall anytime from Windows Apps.</p></div>
     </div>
   </div>
@@ -540,8 +612,10 @@ footer a:hover{color:var(--accent)}
   <div style="display:flex;gap:18px;flex-wrap:wrap">
     <a href="https://github.com/Samar-019/Liquid-Metal-Dock">GitHub</a>
     <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest">Releases</a>
+    <a href="#faq">FAQ</a>
     <a href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/CHANGELOG.md">Changelog</a>
     <a href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/CODE_OF_CONDUCT.md">Conduct</a>
   </div>
 </footer>
 
@@ -1024,7 +1098,7 @@ const W = {
   water: ['Hydrate', '<div><b>6 of 8</b>Glasses</div>']
 };
 const whtml = id => `<div class="w">${W[id][1]}</div>`;
-$('.pile').innerHTML = Object.keys(W).map(id => `<button type="button" class="chip" data-id="${id}" aria-pressed="false">${whtml(id)}</button>`).join('');
+$('.pile').innerHTML = Object.keys(W).map(id => `<button type="button" class="chip" data-id="${id}" aria-label="${W[id][0]} widget" title="${W[id][0]} widget" aria-pressed="false">${whtml(id)}</button>`).join('');
 let onBar = innerWidth > 1050 ? ['music','clock'] : [];
 const tickClock = () => $$('.time').forEach(e => e.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
 function lay(gapAt = -1, newest) {

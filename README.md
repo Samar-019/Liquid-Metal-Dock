@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Windows%2011-64--bit-8b5cf6?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 11 64-bit">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Samar-019/Liquid-Metal-Dock?style=for-the-badge&color=ff3b8d" alt="MIT License"></a>
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/stargazers"><img src="https://img.shields.io/github/stars/Samar-019/Liquid-Metal-Dock?style=for-the-badge&color=ffbe0b" alt="GitHub Stars"></a>
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Samar-019/Liquid-Metal-Dock/ci.yml?branch=main&style=for-the-badge&label=Build%20CI" alt="Build CI Status"></a>
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><img src="https://img.shields.io/badge/Live%20Demo-Interactive-00e5ff?style=for-the-badge" alt="Interactive Live Demo"></a>
 </p>
 
@@ -87,6 +88,16 @@
     <td align="center" colspan="2">
       <img src="docs/screenshots/settings-layout.png" width="760" alt="Settings - Layout"><br>
       <sub><b>Settings — Layout &amp; Behaviour</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-border-glow.png" width="420" alt="Settings - Look & Border Glow Modes"><br>
+      <sub><b>Settings — Look &amp; Border Glow Modes (Rainbow, Neon, RGB, Aurora)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings-cursor-fx.png" width="420" alt="Settings - Cursor 12 Effect Presets"><br>
+      <sub><b>Settings — Cursor &amp; All 12 Effect Presets</b></sub>
     </td>
   </tr>
   <tr>
@@ -187,6 +198,7 @@ Verify your `v2.2.0` download using PowerShell (`Get-FileHash <file> -Algorithm 
 - [Changelog](CHANGELOG.md) — release history and highlights
 - [Contributing](CONTRIBUTING.md) — how to build, test, and send pull requests
 - [Security Policy](SECURITY.md) — reporting vulnerabilities and download verification
+- [Code of Conduct](CODE_OF_CONDUCT.md) — community guidelines
 - [MIT License](LICENSE)
 
 Not connected to Microsoft.
