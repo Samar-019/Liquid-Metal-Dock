@@ -39,13 +39,9 @@
 
 <table>
   <tr>
-    <td align="center" width="60%">
-      <img src="docs/screenshots/effects-live.gif" width="490" alt="Multi-Colour Effects Showcase — Rainbow, Neon, RGB and Aurora"><br>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/effects-live.gif" width="760" alt="Multi-Colour Effects Showcase — Rainbow, Neon, RGB and Aurora"><br>
       <sub><b>Animated Short — Rainbow, Neon, RGB &amp; Aurora Effects Showcase</b></sub>
-    </td>
-    <td align="center" width="40%">
-      <img src="docs/screenshots/icon-showcase.gif" width="290" alt="Rounded Liquid Metal Icon with Orbiting Rainbow Droplets"><br>
-      <sub><b>Animated Short — Rounded Liquid Metal UI Icon</b></sub>
     </td>
   </tr>
   <tr>

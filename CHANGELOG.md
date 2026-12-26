@@ -24,7 +24,7 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 ## [v2.0.0] — 2026-12-26
 
 ### Added
-- Complete visual showcase on GitHub: animated `hero-banner.gif`, `effects-live.gif` (Rainbow, Neon Glow, RGB Spectrum, Aurora Lights), `icon-showcase.gif`, `dock-live-preview.gif`, `wallpapers-live.gif`, `quick-settings-live.gif`, `rainbow-divider.gif`, `dock-preview.png`, and `volume-mixer.png`.
+- Complete visual showcase on GitHub: animated `hero-banner.gif`, `effects-live.gif` (Rainbow, Neon Glow, RGB Spectrum, Aurora Lights), `dock-live-preview.gif`, `wallpapers-live.gif`, `quick-settings-live.gif`, `rainbow-divider.gif`, `dock-preview.png`, and `volume-mixer.png`.
 - Interactive GitHub Pages landing page (`docs/index.html`) featuring rounded Liquid Metal hero icon, animated Rainbow/Neon/RGB/Aurora borders, and live preview gallery.
 - Standalone dark Windows 11 installer wizard (`LiquidMetalDock-Setup.exe`) with `/S` silent install support and per-user installation.
 - Automated GitHub Actions release workflow (`.github/workflows/release.yml`) uploading `LiquidMetalDock-Setup.exe`, `LiquidMetalDock-Portable.exe`, `LiquidMetalDock-Installer.zip`, and `LiquidMetalDock-Source.zip`.
