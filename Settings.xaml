@@ -1,5 +1,5 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Electron" Width="960" Height="740" MinWidth="720" MinHeight="420" WindowStartupLocation="CenterScreen"
+        Title="Liquid Metal Dock" Width="960" Height="740" MinWidth="720" MinHeight="420" WindowStartupLocation="CenterScreen"
         Background="#17171A" Foreground="#F4F4F6" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
   <Window.Resources>
     <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/><Setter Property="FontSize" Value="28"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="2,0,0,18"/></Style>
@@ -33,12 +33,12 @@
       <StackPanel x:Name="Root" Margin="30,14,30,10" MaxWidth="660">
 
         <StackPanel x:Name="PageHome">
-          <TextBlock Style="{StaticResource Title}" Margin="2,0,0,4" Text="Electron"/>
+          <TextBlock Style="{StaticResource Title}" Margin="2,0,0,4" Text="Liquid Metal Dock"/>
           <TextBlock Style="{StaticResource Sub}" Margin="2,0,0,18" FontSize="14" Text="Turn on what you like. Each part works on its own."/>
           <Border Style="{StaticResource Feature}"><DockPanel>
             <Border x:Name="HomeBar" DockPanel.Dock="Left" Width="196" Height="116" Margin="0,0,20,0" VerticalAlignment="Center"/>
             <StackPanel VerticalAlignment="Center">
-              <CheckBox IsChecked="{Binding Bar}" AutomationProperties.Name="Taskbar"><StackPanel><TextBlock Style="{StaticResource Big}" Text="Taskbar"/><TextBlock Style="{StaticResource Sub}" Text="Your own bar, menus and widgets. Turn it off and the Windows taskbar comes back. Electron stays in your Start menu."/></StackPanel></CheckBox>
+              <CheckBox IsChecked="{Binding Bar}" AutomationProperties.Name="Taskbar"><StackPanel><TextBlock Style="{StaticResource Big}" Text="Taskbar"/><TextBlock Style="{StaticResource Sub}" Text="Your own dock, menus and widgets. Turn it off and the Windows taskbar comes back. Liquid Metal Dock stays in your Start menu."/></StackPanel></CheckBox>
               <Button x:Name="GoBar" Style="{StaticResource Pill}" HorizontalAlignment="Left" Margin="0,8,0,0" Content="Customise" AutomationProperties.Name="Customise Taskbar"/>
             </StackPanel>
           </DockPanel></Border>
@@ -67,7 +67,7 @@
 
         <Border x:Name="BarOff" Style="{StaticResource Group}" Visibility="Collapsed"><DockPanel Style="{StaticResource Row}">
           <Button x:Name="BarOn" Style="{StaticResource Pill}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,8" Content="Turn it on"/>
-          <TextBlock Style="{StaticResource Name}" Text="The Electron taskbar is off."/>
+          <TextBlock Style="{StaticResource Name}" Text="Liquid Metal Dock is off."/>
         </DockPanel></Border>
 
         <StackPanel x:Name="PageCursor" Visibility="Collapsed">
@@ -286,7 +286,7 @@
             <DockPanel Style="{StaticResource Row}">
               <Button x:Name="PhotoPick" Style="{StaticResource Pill}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,8" Content="Choose a photo"/>
               <Button x:Name="PhotoOff" Style="{StaticResource Pill}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,8,8,8" Content="Remove"/>
-              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Photo on the taskbar"/><TextBlock x:Name="PhotoText" Style="{StaticResource Sub}" Text="Fills the bar without stretching. Electron picks the best part of it." AutomationProperties.LiveSetting="Polite"/></StackPanel>
+              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Photo on the taskbar"/><TextBlock x:Name="PhotoText" Style="{StaticResource Sub}" Text="Fills the bar without stretching. Liquid Metal Dock picks the best part of it." AutomationProperties.LiveSetting="Polite"/></StackPanel>
             </DockPanel>
             <StackPanel x:Name="PhotoPlace">
               <Border Style="{StaticResource Line}"/>
@@ -346,7 +346,7 @@
             <Border Style="{StaticResource Line}"/>
             <CheckBox Content="Search button" IsChecked="{Binding ShowSearch}"/>
             <Border Style="{StaticResource Line}"/>
-            <CheckBox Content="Windows key opens the Electron menu" IsChecked="{Binding WinKey}"/>
+            <CheckBox Content="Windows key opens the Liquid Metal Dock menu" IsChecked="{Binding WinKey}"/>
             <Border Style="{StaticResource Line}"/>
             <CheckBox Content="Hide the Windows taskbar" IsChecked="{Binding ReplaceTaskbar}"/>
           </StackPanel></Border>
@@ -395,12 +395,12 @@
           <Border Style="{StaticResource Group}"><StackPanel>
             <DockPanel Style="{StaticResource Row}">
               <Button x:Name="Quit" Style="{StaticResource Pill}" DockPanel.Dock="Right" VerticalAlignment="Center" Content="Quit"/>
-              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Quit Electron"/><TextBlock Style="{StaticResource Sub}" Text="Brings back the Windows taskbar, your pointer and your own wallpaper. You can open Electron again from your apps."/></StackPanel>
+              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Quit Liquid Metal Dock"/><TextBlock Style="{StaticResource Sub}" Text="Brings back the Windows taskbar, your pointer and your own wallpaper. You can open Liquid Metal Dock again from your apps."/></StackPanel>
             </DockPanel>
             <Border Style="{StaticResource Line}"/>
             <DockPanel Style="{StaticResource Row}">
               <Button x:Name="Uninstall" Style="{StaticResource Pill}" Background="#D9343B" Foreground="White" DockPanel.Dock="Right" VerticalAlignment="Center" Content="Uninstall"/>
-              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Uninstall Electron"/><TextBlock Style="{StaticResource Sub}" Text="Removes the app and everything it saved. Asks first."/></StackPanel>
+              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Uninstall Liquid Metal Dock"/><TextBlock Style="{StaticResource Sub}" Text="Removes the app and everything it saved. Asks first."/></StackPanel>
             </DockPanel>
           </StackPanel></Border>
         </StackPanel>

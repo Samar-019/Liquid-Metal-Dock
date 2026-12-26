@@ -12,17 +12,17 @@ using Microsoft.Win32;
 // The one file people download puts itself in place, and takes everything away again.
 public static class Setup
 {
-    static readonly string Mark = Settings.Testing ? " test" : "", Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Electron taskbar" + Mark;
-    static readonly string Folder = Settings.Testing ? Path.Combine(Settings.Dir, "program") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Electron taskbar");
-    static readonly string Link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Electron" + Mark + ".lnk"), OldLink = Path.Combine(Path.GetDirectoryName(Link), "Electron taskbar" + Mark + ".lnk"); // as it was called up to 1.7
+    static readonly string Mark = Settings.Testing ? " test" : "", Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Liquid Metal Dock" + Mark;
+    static readonly string Folder = Settings.Testing ? Path.Combine(Settings.Dir, "program") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Liquid Metal Dock");
+    static readonly string Link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Liquid Metal Dock" + Mark + ".lnk");
     static readonly string Me = Assembly.GetExecutingAssembly().Location;
-    public static readonly string Exe = Path.Combine(Folder, "Electron.exe");
+    public static readonly string Exe = Path.Combine(Folder, "LiquidMetalDock.exe");
     public static bool Here { get { return Same(Me, Exe); } }
     static bool Same(string a, string b) { return string.Equals(a, b, StringComparison.OrdinalIgnoreCase); }
-    static bool Ours(string file) { return File.Exists(file) && FileVersionInfo.GetVersionInfo(file).ProductName == "Electron taskbar"; }
+    static bool Ours(string file) { return File.Exists(file) && FileVersionInfo.GetVersionInfo(file).ProductName == "Liquid Metal Dock"; }
     public static bool Current { get { try { return Ours(Exe) && AssemblyName.GetAssemblyName(Exe).Version >= Update.Mine; } catch (Exception) { return false; } } } // this version or a newer one is installed already
     static string Downloaded { get { using (var k = Registry.CurrentUser.OpenSubKey(Key)) return k == null ? null : k.GetValue("Downloaded") as string; } }
-    public static string OldDownload { get { string f = Downloaded == null ? null : Path.Combine(Path.GetDirectoryName(Downloaded), "Electron.old.exe"); return f != null && Ours(f) ? f : null; } } // left by a version that updated itself before it was installed
+    public static string OldDownload { get { string f = Downloaded == null ? null : Path.Combine(Path.GetDirectoryName(Downloaded), "LiquidMetalDock.old.exe"); return f != null && Ours(f) ? f : null; } } // left by a version that updated itself before it was installed
     public static void Start(string args) { Process.Start(new ProcessStartInfo(Exe, args) { UseShellExecute = false }); }
 
     public static bool Install()
@@ -41,10 +41,10 @@ public static class Setup
         try
         {
             if (!Here) return;
-            dynamic l = ((dynamic)Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"))).CreateShortcut(Link); l.TargetPath = Exe; l.Description = "Taskbar, cursor, click sounds and live wallpapers"; l.Save(); File.Delete(OldLink);
+            dynamic l = ((dynamic)Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"))).CreateShortcut(Link); l.TargetPath = Exe; l.Description = "Liquid Metal Dock \u2014 dock, cursor, click sounds and live wallpapers"; l.Save();
             using (var k = Registry.CurrentUser.CreateSubKey(Key))
             {
-                k.SetValue("DisplayName", "Electron"); k.SetValue("DisplayIcon", Exe); k.SetValue("DisplayVersion", Update.Name(Update.Mine)); k.SetValue("Publisher", "pattybex"); k.SetValue("InstallLocation", Folder);
+                k.SetValue("DisplayName", "Liquid Metal Dock"); k.SetValue("DisplayIcon", Exe); k.SetValue("DisplayVersion", Update.Name(Update.Mine)); k.SetValue("Publisher", "Samar-019"); k.SetValue("InstallLocation", Folder);
                 k.SetValue("UninstallString", "\"" + Exe + "\" --uninstall"); k.SetValue("NoModify", 1); k.SetValue("NoRepair", 1); k.SetValue("EstimatedSize", (int)(new FileInfo(Exe).Length / 1024));
             }
         }
@@ -61,7 +61,7 @@ public static class Setup
     }
     public static void Leave() // a program cannot delete itself, so a copy in the temporary folder does it once we are gone
     {
-        string to = Path.Combine(Path.GetTempPath(), "Electron-uninstall-" + Process.GetCurrentProcess().Id + ".exe"); File.WriteAllBytes(to, File.ReadAllBytes(Me));
+        string to = Path.Combine(Path.GetTempPath(), "LiquidMetalDock-uninstall-" + Process.GetCurrentProcess().Id + ".exe"); File.WriteAllBytes(to, File.ReadAllBytes(Me));
         Dock.StartsWithWindows = false;
         Process.Start(new ProcessStartInfo(to, "--remove " + Process.GetCurrentProcess().Id + " \"" + Me + "\"") { UseShellExecute = false });
     }
@@ -72,12 +72,12 @@ public static class Setup
         for (int i = 0; i < 60 && Process.GetProcesses().Any(p => Same(Native.ExeOf(p.Id), exe)); i++) Thread.Sleep(250); // its helper puts the Windows taskbar back
         for (int i = 0; i < 60 && File.Exists(Taskbar.Marker); i++) { using (App.Turn()) Taskbar.Restore(); if (File.Exists(Taskbar.Marker)) Thread.Sleep(250); }
         Pointer.Undo(); bool clean = true;
-        foreach (var f in new[] { exe, Exe, Downloaded, OldDownload, Path.Combine(Path.GetDirectoryName(exe), "Electron.old.exe") }.Where(f => f != null).Distinct(StringComparer.OrdinalIgnoreCase)) if (Ours(f)) clean &= Try(() => File.Delete(f)); // only ever our own program
-        string desktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Electron" + Mark + ".lnk");
-        File.Delete(Link); File.Delete(OldLink); if (File.Exists(desktopLink)) File.Delete(desktopLink); Registry.CurrentUser.DeleteSubKeyTree(Key, false);
+        foreach (var f in new[] { exe, Exe, Downloaded, OldDownload, Path.Combine(Path.GetDirectoryName(exe), "LiquidMetalDock.old.exe") }.Where(f => f != null).Distinct(StringComparer.OrdinalIgnoreCase)) if (Ours(f)) clean &= Try(() => File.Delete(f)); // only ever our own program
+        string desktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Liquid Metal Dock" + Mark + ".lnk");
+        File.Delete(Link); if (File.Exists(desktopLink)) File.Delete(desktopLink); Registry.CurrentUser.DeleteSubKeyTree(Key, false);
         if (Directory.Exists(Folder) && !Directory.EnumerateFileSystemEntries(Folder).Any()) Directory.Delete(Folder);
         clean &= Try(() => { if (Directory.Exists(Settings.Dir)) Directory.Delete(Settings.Dir, true); });
-        if (!Settings.Testing) MessageBox.Show(clean ? "Electron is uninstalled and your normal Windows taskbar is back." : "Electron is uninstalled, but a file was in use. After a restart you can delete this folder:\n" + Settings.Dir, "Electron");
+        if (!Settings.Testing) MessageBox.Show(clean ? "Liquid Metal Dock is uninstalled and your normal Windows taskbar is back." : "Liquid Metal Dock is uninstalled, but a file was in use. After a restart you can delete this folder:\n" + Settings.Dir, "Liquid Metal Dock");
         Process.Start(new ProcessStartInfo("cmd.exe", "/c for /l %i in (1,1,15) do if exist \"" + Me + "\" (ping -n 2 127.0.0.1 >nul & del \"" + Me + "\")") { CreateNoWindow = true, UseShellExecute = false }); // and the copy itself
         return clean ? 0 : 1;
     }

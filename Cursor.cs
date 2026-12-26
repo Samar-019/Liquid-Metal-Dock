@@ -56,7 +56,7 @@ public static class Pointer
     }
     static void Bare() { worn = null; SystemParametersInfo(0x57, 0, IntPtr.Zero, 0); File.Delete(Marker); } // Windows puts back the ones chosen in its own settings
     public static void Undo() { lock (one) if (File.Exists(Marker)) Bare(); }
-    public static void Off() { Interlocked.Increment(ref turn); Undo(); } // when Electron ends
+    public static void Off() { Interlocked.Increment(ref turn); Undo(); } // when Liquid Metal Dock ends
     public static void Check(Settings s, double dpi) // Windows puts its own back after signing in or a change of theme
     {
         if (worn == null) return; INFO i; if (!GetIconInfo(LoadCursor(IntPtr.Zero, (IntPtr)32512), out i)) return;

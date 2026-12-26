@@ -124,7 +124,7 @@ public class Preview : Window
 
     public Preview(Dock d, Settings s)
     {
-        D = d; S = s; Title = "Electron preview"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent;
+        D = d; S = s; Title = "Liquid Metal Dock preview"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent;
         ShowInTaskbar = false; Topmost = true; ShowActivated = false; Content = all;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 12;
         row.RenderTransform = place; all.Children.Add(water); all.Children.Add(row);

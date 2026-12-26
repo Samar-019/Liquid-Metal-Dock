@@ -50,7 +50,7 @@ public partial class Dock
         foreach (var p in new[] { panel, kept }) if (p != null) { p.Keep = false; p.Close(); }
         preview.Close(); Close();
     }
-    void Ended() // the window is gone, also when Electron ends: nothing may touch it any more
+    void Ended() // the window is gone, also when Liquid Metal Dock ends: nothing may touch it any more
     {
         Flush(); gone = true; liquid.Glass = null; liquid.Dye(null); Native.UnhookWinEvent(hook1); Native.UnhookWinEvent(hook2);
         foreach (var t in new[] { beat, save, settled, warm, linger, dwell, retry, noted, updates, fresh }) t.Stop();

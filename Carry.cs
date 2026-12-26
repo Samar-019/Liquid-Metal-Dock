@@ -28,7 +28,7 @@ public class Carry : Window
     Carry(Dock d, FrameworkElement o, string what, FrameworkElement v)
     {
         D = d; owner = o; id = what; w = v.DesiredSize.Width + 8; h = v.DesiredSize.Height + 8;
-        Title = "Electron widget"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent; ShowInTaskbar = false; Topmost = true; ShowActivated = false; IsHitTestVisible = false;
+        Title = "Liquid Metal Dock widget"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent; ShowInTaskbar = false; Topmost = true; ShowActivated = false; IsHitTestVisible = false;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 12; Width = w + 2 * Pad; Height = h + 2 * Pad;
         chip = new Border { Child = v, Width = w, Height = h, Padding = new Thickness(4), CornerRadius = new CornerRadius(14), Background = Dock.B(D.Light ? "#F2FFFFFF" : "#F2202026"), BorderBrush = Dock.B("#59FFFFFF"), BorderThickness = new Thickness(1), CacheMode = new BitmapCache(), RenderTransformOrigin = new Point(.5, .5), RenderTransform = new TransformGroup { Children = { st, rt } } };
         Content = new Grid { Children = { chip } };

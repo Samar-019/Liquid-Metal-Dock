@@ -1,4 +1,4 @@
-# Builds Electron.exe with the C# compiler that ships with Windows; nothing to install.
+# Builds LiquidMetalDock.exe and dist\setup.exe with the C# compiler that ships with Windows; nothing to install.
 Set-Location $PSScriptRoot
 $fw = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 $md = 'C:\Windows\System32\WinMetadata'
@@ -23,27 +23,27 @@ foreach ($n in "Glass", "Drop", "Blob") { [Hlsl]::Compile("$PSScriptRoot\$n.hlsl
 $scenes = @([regex]::Matches([IO.File]::ReadAllText("$PSScriptRoot\Wall.hlsl"), '(?m)^float4 (\w+)\((?:float4 pos : SV_Position|uint i : SV_VertexID)') | % { $_.Groups[1].Value })
 foreach ($n in $scenes) { [Hlsl]::Compile("$PSScriptRoot\Wall.hlsl", "$PSScriptRoot\$n.cso", [NullString]::Value, $n, $(if ($n -eq 'Vert') { 'vs_5_0' } else { 'ps_5_0' })) }
 $walls = $scenes | % { "/resource:$_.cso,$_.cso" }
-& "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:Electron.exe /win32icon:Electron.ico `
+& "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:LiquidMetalDock.exe /win32icon:LiquidMetalDock.ico `
   /lib:"$fw\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll `
   /r:UIAutomationTypes.dll /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Data.dll /r:System.Management.dll `
   /r:$md\Windows.Devices.winmd /r:$md\Windows.Media.winmd /r:$md\Windows.Foundation.winmd /r:$md\Windows.Storage.winmd `
   /r:"$fw\System.Runtime.dll" /r:"$fw\System.Runtime.WindowsRuntime.dll" `
   /r:"$fw\System.Runtime.InteropServices.WindowsRuntime.dll" /r:"$fw\System.Threading.Tasks.dll" `
-  /resource:Styles.xaml,Styles.xaml /resource:Settings.xaml,Settings.xaml /resource:Welcome.xaml,Welcome.xaml /resource:Uninstall.xaml,Uninstall.xaml /resource:Glass.ps,Glass.ps /resource:Drop.ps,Drop.ps /resource:Blob.ps,Blob.ps /resource:Portal.ps,Portal.ps /resource:Genie.ps,Genie.ps /resource:Hole.ps,Hole.ps /resource:Burn.ps,Burn.ps /resource:GlassMetal.ps,GlassMetal.ps /resource:DropMetal.ps,DropMetal.ps /resource:BlobMetal.ps,BlobMetal.ps Electron.cs Native.cs Panels.cs Sys.cs Fx.cs Liquid.cs Widgets.cs Tray.cs Ai.cs Preview.cs Carry.cs Extra.cs Update.cs Demo.cs Switch.cs Setup.cs Screens.cs Pane.cs Photo.cs More.cs Cursor.cs Sparks.cs Sound.cs Library.cs Painter.cs Wall.cs Walls.cs $walls
+  /resource:Styles.xaml,Styles.xaml /resource:Settings.xaml,Settings.xaml /resource:Welcome.xaml,Welcome.xaml /resource:Uninstall.xaml,Uninstall.xaml /resource:Glass.ps,Glass.ps /resource:Drop.ps,Drop.ps /resource:Blob.ps,Blob.ps /resource:Portal.ps,Portal.ps /resource:Genie.ps,Genie.ps /resource:Hole.ps,Hole.ps /resource:Burn.ps,Burn.ps /resource:GlassMetal.ps,GlassMetal.ps /resource:DropMetal.ps,DropMetal.ps /resource:BlobMetal.ps,BlobMetal.ps LiquidMetalDock.cs Native.cs Panels.cs Sys.cs Fx.cs Liquid.cs Widgets.cs Tray.cs Ai.cs Preview.cs Carry.cs Extra.cs Update.cs Demo.cs Switch.cs Setup.cs Screens.cs Pane.cs Photo.cs More.cs Cursor.cs Sparks.cs Sound.cs Library.cs Painter.cs Wall.cs Walls.cs $walls
 if ($LASTEXITCODE) { exit 1 }
-$env:ELECTRON_DATA = "$env:TEMP\electron-selftest" # not the real settings
-$p = Start-Process .\Electron.exe '--selftest' -Wait -PassThru
+$env:LIQUIDMETALDOCK_DATA = "$env:TEMP\liquidmetaldock-selftest" # not the real settings
+$p = Start-Process .\LiquidMetalDock.exe '--selftest' -Wait -PassThru
 "self-test exit code: $($p.ExitCode) (0 = pass, else the number of the check that failed)"
 if ($p.ExitCode) { exit 1 }
-# Build standalone setup.exe embedding the verified Electron.exe
+# Build standalone setup.exe embedding the verified LiquidMetalDock.exe
 if (Test-Path "$PSScriptRoot\SetupWizard.cs") {
   New-Item -ItemType Directory -Force -Path "$PSScriptRoot\dist" | Out-Null
-  & "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:dist\setup.exe /win32icon:Electron.ico `
+  & "$fw\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /out:dist\setup.exe /win32icon:LiquidMetalDock.ico `
     /lib:"$fw\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll `
     /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-    /resource:Electron.exe,Electron.exe /resource:SetupWizard.xaml,SetupWizard.xaml /resource:Styles.xaml,Styles.xaml /resource:Electron.ico,Electron.ico `
+    /resource:LiquidMetalDock.exe,LiquidMetalDock.exe /resource:SetupWizard.xaml,SetupWizard.xaml /resource:Styles.xaml,Styles.xaml /resource:LiquidMetalDock.ico,LiquidMetalDock.ico `
     SetupWizard.cs
   if ($LASTEXITCODE) { exit 1 }
-  Copy-Item "$PSScriptRoot\Electron.exe" "$PSScriptRoot\dist\Electron.exe" -Force
-  "Built dist\setup.exe and dist\Electron.exe"
+  Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock.exe" -Force
+  "Built dist\setup.exe and dist\LiquidMetalDock.exe"
 }

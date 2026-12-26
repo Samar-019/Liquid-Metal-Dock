@@ -123,7 +123,7 @@ public static class AiUsage
 public class AiPanel : GlassPanel
 {
     readonly StackPanel page = new StackPanel();
-    public AiPanel(Dock d, Settings s) : base(d, s, "Electron AI usage", 390, 608)
+    public AiPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock AI usage", 390, 608)
     {
         Row(Body, page, 0, Star);
         var links = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2, Margin = new Thickness(-4, 0, -4, 0) };

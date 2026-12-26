@@ -319,7 +319,7 @@ public partial class Dock
 
 public class NotePanel : GlassPanel
 {
-    public NotePanel(Dock d, Settings s) : base(d, s, "Electron note", 340, 360)
+    public NotePanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock note", 340, 360)
     {
         Row(Body, Dock.Text("Note", 17, true, "TextBrush"), 0, Auto);
         UIElement view; var t = Input("Write anything, it saves by itself", 14, out view); t.Text = S.Note; t.MaxLength = 20000;

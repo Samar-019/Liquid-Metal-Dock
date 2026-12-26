@@ -1,10 +1,10 @@
 <img src="docs/icon.png" width="96" alt="">
 
-# Electron
+# Liquid Metal Dock
 
-A free app that makes Windows 11 feel like yours. It has four parts, and you switch on the ones you want: a **taskbar** that moves like liquid, **live wallpapers**, animated **cursors** with trails and click effects, and satisfying **click sounds**.
+A free app that makes Windows 11 feel like yours. It has four parts, and you switch on the ones you want: a **dock/taskbar** that moves like liquid, **live wallpapers**, animated **cursors** with trails and click effects, and satisfying **click sounds**.
 
-**[Website](https://pattybex.github.io/electron-taskbar/)** | **[Download Electron.exe](https://github.com/pattybex/electron-taskbar/releases/latest/download/Electron.exe)**
+**[Repository](https://github.com/Samar-019/Liquid-Metal-Dock)** | **[Download setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/setup.exe)** | **[Download LiquidMetalDock.exe](https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/LiquidMetalDock.exe)**
 
 ## Taskbar
 
@@ -34,26 +34,26 @@ A free app that makes Windows 11 feel like yours. It has four parts, and you swi
 
 ## Install
 
-1. **[Download Electron.exe](https://github.com/pattybex/electron-taskbar/releases/latest/download/Electron.exe)**. It is the only file you need.
+1. **[Download setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/setup.exe)** (or standalone **[LiquidMetalDock.exe](https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/LiquidMetalDock.exe)**).
 2. Open it. It is not signed, so Windows may show a blue warning. If you are happy to run it, choose **More info**, then **Run anyway**.
-3. Pick a style and press **Install**. That is all: Electron puts itself in place and becomes your taskbar. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
+3. Pick a style and press **Install Liquid Metal Dock**. That is all: Liquid Metal Dock puts itself in place and becomes your dock. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
 
 ## Uninstall
 
-Open **Electron** from the Start menu, or right-click the bar and choose **Electron settings**, then choose **Uninstall** under **General**. You can also find it in Windows under **Settings > Apps > Installed apps**. It deletes the app, its settings and the Electron.exe you downloaded, and brings your normal Windows taskbar back.
+Open **Liquid Metal Dock** from the Start menu, or right-click the bar and choose **Liquid Metal Dock settings**, then choose **Uninstall** under **General**. You can also find it in Windows under **Settings > Apps > Installed apps**. It deletes the app, its settings, shortcuts and the executable you downloaded, and brings your normal Windows taskbar back.
 
 It needs 64-bit Windows 11 and shows on every monitor.
 
 ## What it does on your PC
 
-- Installs for your account only, in `%LOCALAPPDATA%\Programs\Electron taskbar`, without needing administrator rights. Your settings are in `%LOCALAPPDATA%\Electron taskbar`.
+- Installs for your account only, in `%LOCALAPPDATA%\Programs\Liquid Metal Dock`, without needing administrator rights. Your settings are in `%LOCALAPPDATA%\Liquid Metal Dock`.
 - Hides the Windows taskbar while it runs, and puts it back when it quits. If it crashes, it starts itself again.
 - Shows a live wallpaper in a window of its own behind the desktop icons, only while you have one on. It changes nothing about your Windows wallpaper.
 - A wallpaper that moves with your music listens to what your PC is playing, never to the microphone. Nothing is kept or sent.
 - Gives Windows its own cursors while the cursor part is on, and has Windows put yours back when you turn it off, quit or uninstall.
 - Trails, click effects and click sounds need to know when the mouse moves or a button is pressed. Nothing about it is kept or sent, and nothing listens while they are off.
 - Listens for the Windows key so it can open its own menu. You can turn that off in the settings.
-- Starts when you turn on your PC, if you leave that on in the setup. It uses a task called "Electron taskbar" in Task Scheduler, because Windows makes ordinary startup apps wait. You can turn that off in the settings under **General**.
+- Starts when you turn on your PC, if you leave that on in the setup. It uses a task called "Liquid Metal Dock" in Task Scheduler, because Windows makes ordinary startup apps wait. You can turn that off in the settings under **General**.
 - Looks up the weather from [Open-Meteo](https://open-meteo.com) if you type in a city.
 - Asks GitHub a few times a day whether there is a new version, and tells you. It installs one only when you choose **Update now**, and checks the download against the checksum GitHub lists. Turn this off in the settings under **General**.
 - The Claude widget reads the usage records Claude keeps on your own PC.
@@ -68,4 +68,4 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 `icon.ps1` draws the app icon.
 
-Not connected to Microsoft or to the Electron framework.
+Not connected to Microsoft.

@@ -17,22 +17,21 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Electron Taskbar Setup")]
-[assembly: AssemblyProduct("Electron taskbar setup")]
+[assembly: AssemblyTitle("Liquid Metal Dock Setup")]
+[assembly: AssemblyProduct("Liquid Metal Dock Setup")]
 [assembly: AssemblyVersion("1.9.0.0")]
 
 static class SetupWizard
 {
-    static readonly string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Electron taskbar");
-    static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Electron taskbar");
-    static readonly string TargetExe = Path.Combine(InstallDir, "Electron.exe");
+    static readonly string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Liquid Metal Dock");
+    static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Liquid Metal Dock");
+    static readonly string TargetExe = Path.Combine(InstallDir, "LiquidMetalDock.exe");
     static readonly string SettingsPath = Path.Combine(DataDir, "settings.json");
-    static readonly string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Electron taskbar";
+    static readonly string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Liquid Metal Dock";
     static readonly string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    static readonly string TaskName = "Electron taskbar";
-    static readonly string StartLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Electron.lnk");
-    static readonly string OldStartLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Electron taskbar.lnk");
-    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Electron.lnk");
+    static readonly string TaskName = "Liquid Metal Dock";
+    static readonly string StartLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Liquid Metal Dock.lnk");
+    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Liquid Metal Dock.lnk");
 
     [DllImport("dwmapi")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int s);
     [DllImport("shell32")] static extern void SHChangeNotify(int what, int how, IntPtr a, IntPtr b);
@@ -85,8 +84,8 @@ static class SetupWizard
 
         using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
         {
-            if (enable && !taskOk) k.SetValue("Electron", "\"" + TargetExe + "\" --boot");
-            else k.DeleteValue("Electron", false);
+            if (enable && !taskOk) k.SetValue("LiquidMetalDock", "\"" + TargetExe + "\" --boot");
+            else k.DeleteValue("LiquidMetalDock", false);
         }
     }
 
@@ -97,13 +96,13 @@ static class SetupWizard
         link.TargetPath = TargetExe;
         link.WorkingDirectory = InstallDir;
         link.IconLocation = TargetExe + ",0";
-        link.Description = "Electron Taskbar \u2014 taskbar, live wallpapers, cursor & click sounds";
+        link.Description = "Liquid Metal Dock \u2014 dock, live wallpapers, cursor & click sounds";
         link.Save();
     }
 
     static void StopExisting()
     {
-        foreach (var p in Process.GetProcessesByName("Electron"))
+        foreach (var p in Process.GetProcessesByName("LiquidMetalDock"))
         {
             try
             {
@@ -147,12 +146,12 @@ static class SetupWizard
 
     static void PerformInstall(string style, bool autoStart, bool autoHide, bool startShortcut, bool desktopShortcut, string city, Action<int, string> report)
     {
-        report(10, "Closing any running Electron instance...");
+        report(10, "Closing any running Liquid Metal Dock instance...");
         StopExisting();
 
-        report(30, "Extracting Electron.exe...");
+        report(30, "Extracting LiquidMetalDock.exe...");
         Directory.CreateDirectory(InstallDir);
-        byte[] exeBytes = ResBytes("Electron.exe");
+        byte[] exeBytes = ResBytes("LiquidMetalDock.exe");
         Exception lastErr = null;
         for (int i = 0; i < 12; i++)
         {
@@ -176,17 +175,17 @@ static class SetupWizard
         report(70, "Creating shortcuts and registering app...");
         try
         {
-            if (startShortcut) { CreateShortcut(StartLink); if (File.Exists(OldStartLink)) File.Delete(OldStartLink); }
+            if (startShortcut) CreateShortcut(StartLink);
             if (desktopShortcut) CreateShortcut(DesktopLink);
         }
         catch { }
 
         using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
         {
-            k.SetValue("DisplayName", "Electron");
+            k.SetValue("DisplayName", "Liquid Metal Dock");
             k.SetValue("DisplayIcon", TargetExe);
             k.SetValue("DisplayVersion", "1.9.0");
-            k.SetValue("Publisher", "pattybex");
+            k.SetValue("Publisher", "Samar-019");
             k.SetValue("InstallLocation", InstallDir);
             k.SetValue("UninstallString", "\"" + TargetExe + "\" --uninstall");
             k.SetValue("NoModify", 1);
@@ -231,7 +230,7 @@ static class SetupWizard
 
         try
         {
-            var iconBytes = ResBytes("Electron.ico");
+            var iconBytes = ResBytes("LiquidMetalDock.ico");
             var bmp = new BitmapImage();
             bmp.BeginInit(); bmp.CacheOption = BitmapCacheOption.OnLoad; bmp.StreamSource = new MemoryStream(iconBytes); bmp.EndInit(); bmp.Freeze();
             ((Image)w.FindName("AppIcon")).Source = bmp;
@@ -282,12 +281,12 @@ static class SetupWizard
                 {
                     Process.Start(new ProcessStartInfo(TargetExe, "--after 0 new") { UseShellExecute = false });
                 }
-                MessageBox.Show("Electron Taskbar has been installed successfully!\n\nLocation: " + TargetExe, "Electron Taskbar Setup", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Liquid Metal Dock has been installed successfully!\n\nLocation: " + TargetExe, "Liquid Metal Dock Setup", MessageBoxButton.OK, MessageBoxImage.Information);
                 w.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Installation failed:\n" + ex.Message, "Electron Taskbar Setup", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Installation failed:\n" + ex.Message, "Liquid Metal Dock Setup", MessageBoxButton.OK, MessageBoxImage.Error);
                 installing = false;
                 installBtn.IsEnabled = cancelBtn.IsEnabled = true;
                 styles.IsEnabled = autoStart.IsEnabled = autoHide.IsEnabled = startShortcut.IsEnabled = desktopShortcut.IsEnabled = launchNow.IsEnabled = city.IsEnabled = true;

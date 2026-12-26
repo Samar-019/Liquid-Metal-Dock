@@ -161,7 +161,7 @@ public class TrayPanel : GlassPanel
     readonly TextBlock count = Dock.Text("", 13, false, "SubBrush");
     string shown;
 
-    public TrayPanel(Dock d, Settings s) : base(d, s, "Electron tray", 316, 130 + 58 * Math.Max(1, Math.Min(6, (Tray.Live().Count + 4) / 5)))
+    public TrayPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock tray", 316, 130 + 58 * Math.Max(1, Math.Min(6, (Tray.Live().Count + 4) / 5)))
     {
         var head = new DockPanel { Margin = new Thickness(4, 0, 4, 10) };
         DockPanel.SetDock(count, System.Windows.Controls.Dock.Right); head.Children.Add(count); head.Children.Add(Dock.Text("App tray", 16, true, "TextBrush"));

@@ -489,7 +489,7 @@ public class Sky : Surface
 public class WeatherPanel : GlassPanel
 {
     readonly StackPanel page = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };
-    public WeatherPanel(Dock d, Settings s) : base(d, s, "Electron weather", 430, 690)
+    public WeatherPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock weather", 430, 690)
     {
         UIElement view;
         var city = Input("Type a city, press Enter", 13, out view); city.Text = S.City; city.MaxLength = 80;

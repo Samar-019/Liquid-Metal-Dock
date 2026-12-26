@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Electron: a liquid taskbar, live wallpapers, cursors and click sounds</title>
-<meta name="claude:search" content="Website for Electron, a Windows app with a liquid taskbar, live wallpapers, animated cursors and click sounds. Visitors play with a working copy of the bar along the bottom of the page, switch between moving wallpapers, drag widgets onto it, restyle it and download the app. Black, white and liquid chrome, giant stretching letters, blob previews and transitions that open like a drop of water.">
+<title>Liquid Metal Dock: a liquid dock, live wallpapers, cursors and click sounds</title>
+<meta name="claude:search" content="Website for Liquid Metal Dock, a Windows app with a liquid dock, live wallpapers, animated cursors and click sounds. Visitors play with a working copy of the bar along the bottom of the page, switch between moving wallpapers, drag widgets onto it, restyle it and download the app. Black, white and liquid chrome, giant stretching letters, blob previews and transitions that open like a drop of water.">
 <meta name="description" content="A free app for Windows 11: a taskbar that moves like liquid, live wallpapers, animated cursors with trails, and click sounds. One small file.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.png">
@@ -195,10 +195,10 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
 <canvas id="sea" aria-hidden="true"></canvas>
 
 <main>
-<section id="top" data-name="Electron">
-  <h1 id="word" aria-label="Electron"></h1>
+<section id="top" data-name="Liquid Metal Dock">
+  <h1 id="word" aria-label="Liquid Metal Dock"></h1>
   <p>A liquid taskbar, live wallpapers, animated cursors and click sounds.<br>Try it: run your mouse along the bar below.</p>
-  <a class="get" href="https://github.com/pattybex/electron-taskbar/releases/latest/download/Electron.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+  <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
 </section>
 
 <section id="previews" data-name="Previews">
@@ -261,16 +261,16 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
   <svg class="edge top" fill="#fff" preserveAspectRatio="none"><path/></svg>
   <div class="in">
     <h2>Give your taskbar a pulse</h2>
-    <div class="row"><a class="get" href="https://github.com/pattybex/electron-taskbar/releases/latest/download/Electron.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
-    <p>Free, for 64-bit Windows 11, and it shows on every monitor. One small file, no account. It downloads straight from <a href="https://github.com/pattybex/electron-taskbar/releases/latest">its GitHub page</a>.</p></div>
+    <div class="row"><a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/dist/setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+    <p>Free, for 64-bit Windows 11, and it shows on every monitor. One small file, no account. It downloads straight from <a href="https://github.com/Samar-019/Liquid-Metal-Dock">its GitHub page</a>.</p></div>
     <p id="msg" role="status"></p>
     <ol>
-      <li><b>Download Electron.exe</b>Press the button above. It is the only file you need, and it lands in your Downloads folder.</li>
+      <li><b>Download setup.exe</b>Press the button above. It installs Liquid Metal Dock cleanly and lands in your Downloads folder.</li>
       <li><b>Open it</b>It's a new app without a paid signature, so Windows may show a blue warning. If you're happy to run it, choose More info, then Run anyway.</li>
-      <li><b>Press Install</b>Electron puts itself in place and becomes your taskbar. Turn on the cursor, the sounds and a live wallpaper under Home if you want them. It tells you when a new version is out.</li>
+      <li><b>Press Install</b>Liquid Metal Dock puts itself in place and becomes your dock. Turn on the cursor, the sounds and a live wallpaper under Home if you want them. It tells you when a new version is out.</li>
     </ol>
-    <p class="back">Changed your mind? Right-click the bar, open Electron settings, and choose Uninstall under General. The app and its files go, and your normal Windows taskbar comes back.</p>
-    <footer><span>Electron</span><a href="https://github.com/pattybex/electron-taskbar">Source code</a><span>The bar on this page is a web copy with sample apps. Not connected to Microsoft or the Electron framework.</span></footer>
+    <p class="back">Changed your mind? Right-click the bar, open Liquid Metal Dock settings, and choose Uninstall under General. The app and its files go, and your normal Windows taskbar comes back.</p>
+    <footer><span>Liquid Metal Dock</span><a href="https://github.com/Samar-019/Liquid-Metal-Dock">Source code</a><span>The bar on this page is a web copy with sample apps. Not connected to Microsoft.</span></footer>
   </div>
 </section>
 </main>
@@ -346,7 +346,7 @@ if (gl) {
 }
 
 /* ---------- the word ---------- */
-const word = $('#word'), letters = [...'Electron'].map(c => { const e = document.createElement('span'); e.textContent = c; e.ariaHidden = true; word.append(e); return { e, wide: spring(calm ? 100 : 75), heavy: spring(calm ? 600 : 200), up: spring(calm ? 0 : 140) }; });
+const word = $('#word'), letters = [...'LiquidMetal'].map(c => { const e = document.createElement('span'); e.textContent = c; e.ariaHidden = true; word.append(e); return { e, wide: spring(calm ? 100 : 75), heavy: spring(calm ? 600 : 200), up: spring(calm ? 0 : 140) }; });
 function stretch(t, dt) {
   const box = word.getBoundingClientRect(); if (box.bottom < -50) return;
   const near = mouse.in && mouse.y < innerHeight - 90;
@@ -490,7 +490,7 @@ const B = { w: spring(0), y: spring(calm ? 0 : 140), x: spring(0), a: spring(0),
 let hot = null, leaveAt = 0;
 
 const pics = {
-  top: 'linear-gradient(150deg,#3a3c41,#0f1012)|<b style="font-size:32px;font-weight:600;letter-spacing:-.05em;color:#fff">Electron</b>',
+  top: 'linear-gradient(150deg,#3a3c41,#0f1012)|<b style="font-size:20px;font-weight:600;letter-spacing:-.03em;color:#fff">Liquid Metal</b>',
   previews: '#f2f2f3|<div style="width:74px;height:46px;border-radius:12px;background:#0f1012;margin-bottom:26px"></div>',
   menus: 'linear-gradient(150deg,#3a3c41,#0f1012)|<div style="display:grid;grid-template-columns:repeat(4,24px);gap:8px">' + ['files', 'web', 'music', 'chat', 'game', 'photo', 'note', 'mail'].map(n => icon(n)).join('') + '</div>',
   widgets: '#e7e8ea|<div style="background:#0f1012;color:#fff;border-radius:14px;padding:10px 16px;font-weight:600;transform:rotate(-5deg)">18° Clear</div>',
@@ -716,8 +716,8 @@ $('#round').oninput = e => look.round = +e.target.value;
 
 /* ---------- download ---------- */
 const msg = $('#msg'), say = s => { msg.textContent = s; msg.style.display = 'block'; };
-if (!/Windows/.test(navigator.userAgent)) say('Electron only runs on Windows. Open this page on your PC to use it.');
-else for (const a of document.querySelectorAll('a.get')) a.addEventListener('click', () => { say('Your download is starting. When it is done, open Electron.exe and press Install.'); $('#download ol').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
+if (!/Windows/.test(navigator.userAgent)) say('Liquid Metal Dock only runs on Windows. Open this page on your PC to use it.');
+else for (const a of document.querySelectorAll('a.get')) a.addEventListener('click', () => { say('Your download is starting. When it is done, open setup.exe and press Install.'); $('#download ol').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
 
 /* ---------- one loop for everything ---------- */
 let last = 0, t0 = 0;

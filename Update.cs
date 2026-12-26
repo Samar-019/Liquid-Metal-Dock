@@ -21,9 +21,9 @@ using System.Windows.Threading;
 public static class Update
 {
     public class Release { public Version V; public string Url, Sha; }
-    public const string Page = "https://github.com/pattybex/electron-taskbar/releases/latest";
-    const string Files = "https://github.com/pattybex/electron-taskbar/releases/download/", Latest = "https://api.github.com/repos/pattybex/electron-taskbar/releases/latest";
-    static readonly string Exe = Assembly.GetExecutingAssembly().Location, Old = Path.Combine(Path.GetDirectoryName(Exe), "Electron.old.exe");
+    public const string Page = "https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest";
+    const string Files = "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/", Latest = "https://api.github.com/repos/Samar-019/Liquid-Metal-Dock/releases/latest";
+    static readonly string Exe = Assembly.GetExecutingAssembly().Location, Old = Path.Combine(Path.GetDirectoryName(Exe), "LiquidMetalDock.old.exe");
     public static readonly Version Mine = Assembly.GetExecutingAssembly().GetName().Version;
     public static string Name(Version v) { return v.Major + "." + v.Minor + (v.Build > 0 ? "." + v.Build : ""); }
 
@@ -35,16 +35,16 @@ public static class Update
         {
             Func<string, string> get = k => a.TryGetValue(k, out x) ? "" + x : "";
             string url = get("browser_download_url"), sha = get("digest");
-            if (get("name") == "Electron.exe" && url.StartsWith(Files, StringComparison.Ordinal) && sha.StartsWith("sha256:")) return new Release { V = v, Url = url, Sha = sha.Substring(7) };
+            if (get("name") == "LiquidMetalDock.exe" && url.StartsWith(Files, StringComparison.Ordinal) && sha.StartsWith("sha256:")) return new Release { V = v, Url = url, Sha = sha.Substring(7) };
         }
         return null;
     }
     public static bool Newer(Version a, Version b) { return new Version(a.Major, a.Minor, Math.Max(0, a.Build)) > new Version(b.Major, b.Minor, Math.Max(0, b.Build)); }
-    static WebClient Web() { var w = new WebClient(); w.Headers["User-Agent"] = "Electron-taskbar"; return w; }
+    static WebClient Web() { var w = new WebClient(); w.Headers["User-Agent"] = "Liquid-Metal-Dock"; return w; }
     public static Release Look() { using (var w = Web()) return Read(w.DownloadString(Latest)); }
     public static string Fetch(Release r) // where the new program is, once it is proven to be the one GitHub lists
     {
-        string to = Path.Combine(Settings.Dir, "Electron.new.exe");
+        string to = Path.Combine(Settings.Dir, "LiquidMetalDock.new.exe");
         using (var w = Web()) w.DownloadFile(r.Url, to);
         string sha; using (var s = SHA256.Create()) using (var f = File.OpenRead(to)) sha = BitConverter.ToString(s.ComputeHash(f)).Replace("-", "");
         if (string.Equals(sha, r.Sha, StringComparison.OrdinalIgnoreCase)) return to;
@@ -74,7 +74,7 @@ public class Notice : Window
 
     public Notice(Dock d, Settings s)
     {
-        Title = "Electron update"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent; ShowInTaskbar = false; Topmost = true; ShowActivated = false; UseLayoutRounding = true;
+        Title = "Liquid Metal Dock update"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; Background = Brushes.Transparent; ShowInTaskbar = false; Topmost = true; ShowActivated = false; UseLayoutRounding = true;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); Width = 330; SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.Manual;
         text.TextWrapping = TextWrapping.Wrap; text.Margin = new Thickness(0, 4, 0, 0); foreach (var e in new UIElement[] { title, text, buttons }) all.Children.Add(e); Content = all; all.Opacity = 0;
         Left = SystemParameters.PrimaryScreenWidth - Width - 14; Top = -5000;
@@ -144,7 +144,7 @@ public partial class Dock
     {
         if (found == null || (S.Bar ? away != 0 : Game()) || notice != null || panel != null || !S.AutoUpdate || Sliding || DateTime.Now < quiet) return;
         notice = new Notice(this, S);
-        notice.Say("Electron " + Update.Name(found.V) + " is out", "You have " + Update.Name(Update.Mine) + ". Updating takes a few seconds and keeps your settings.",
+        notice.Say("Liquid Metal Dock " + Update.Name(found.V) + " is out", "You have " + Update.Name(Update.Mine) + ". Updating takes a few seconds and keeps your settings.",
             new KeyValuePair<string, Action>("Update now", InstallUpdate), new KeyValuePair<string, Action>("Later", delegate { quiet = DateTime.Now.AddDays(1); HideNotice(); }));
         notice.Show();
     }
@@ -152,7 +152,7 @@ public partial class Dock
     async void InstallUpdate()
     {
         if (found == null || updating) return;
-        updating = true; UpdateNote("Downloading..."); if (notice != null) notice.Say("Updating Electron", "Downloading version " + Update.Name(found.V) + "...");
+        updating = true; UpdateNote("Downloading..."); if (notice != null) notice.Say("Updating Liquid Metal Dock", "Downloading version " + Update.Name(found.V) + "...");
         try
         {
             string fresh = await Task.Run(() => Update.Fetch(found));

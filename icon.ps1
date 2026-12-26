@@ -1,4 +1,4 @@
-# Draws the app icon with icon.cs: Electron.ico, and docs\icon.png for the website.
+# Draws the app icon with icon.cs: LiquidMetalDock.ico, and docs\icon.png for the website.
 Add-Type -AssemblyName PresentationCore, WindowsBase; Add-Type -Path "$PSScriptRoot\icon.cs"
 function Draw([int]$n) {
   $px = [Ico]::Draw($n)
@@ -17,4 +17,4 @@ $o = New-Object IO.MemoryStream; $b = New-Object IO.BinaryWriter $o
 $b.Write([uint16]0); $b.Write([uint16]1); $b.Write([uint16]$sizes.Count); $at = 6 + 16 * $sizes.Count
 for ($i = 0; $i -lt $sizes.Count; $i++) { $n = $sizes[$i] % 256; $b.Write([byte]$n); $b.Write([byte]$n); $b.Write([uint16]0); $b.Write([uint16]1); $b.Write([uint16]32); $b.Write([uint32]$pics[$i].Length); $b.Write([uint32]$at); $at += $pics[$i].Length }
 foreach ($p in $pics) { $b.Write([byte[]]$p) }
-[IO.File]::WriteAllBytes("$PSScriptRoot\Electron.ico", $o.ToArray()); [IO.File]::WriteAllBytes("$PSScriptRoot\docs\icon.png", $pics[8])
+[IO.File]::WriteAllBytes("$PSScriptRoot\LiquidMetalDock.ico", $o.ToArray()); [IO.File]::WriteAllBytes("$PSScriptRoot\docs\icon.png", $pics[8])

@@ -106,7 +106,7 @@ public static class Sparks
     static void Build()
     {
         if (stage != null) return;
-        stage = new HwndSource(new HwndSourceParameters("Electron effects") { WindowStyle = unchecked((int)0x80000000), ExtendedWindowStyle = 0x08080088, PositionX = 0, PositionY = 0, Width = 1, Height = 1 });
+        stage = new HwndSource(new HwndSourceParameters("Liquid Metal Dock effects") { WindowStyle = unchecked((int)0x80000000), ExtendedWindowStyle = 0x08080088, PositionX = 0, PositionY = 0, Width = 1, Height = 1 });
         hwnd = stage.Handle; stage.CompositionTarget.BackgroundColor = Colors.Transparent; Native.SeeThrough(hwnd, true); dpi = stage.CompositionTarget.TransformToDevice.M11; stage.RootVisual = paper = new Surface(); on = new Native.RECT();
     }
 

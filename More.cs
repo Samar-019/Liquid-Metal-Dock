@@ -330,7 +330,7 @@ public class MixerPanel : GlassPanel
 {
     class Line { public Mixer.One App; public Slider S; public TextBlock Num; public UIElement Pic; public Surface Loud; public double Shown; }
     readonly StackPanel list = new StackPanel(); readonly WrapPanel outs = new WrapPanel { Margin = new Thickness(-3, 8, -3, -3) }; readonly List<Line> lines = new List<Line>(); readonly Mixer mix; bool syncing;
-    public MixerPanel(Dock d, Settings s) : base(d, s, "Electron volume mixer", 390, 580)
+    public MixerPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock volume mixer", 390, 580)
     {
         Row(Body, Dock.Text("Volume mixer", 17, true, "TextBrush"), 0, Auto);
         var mute = IconBtn("\uE767", "Mute everything", null); var num = Number(); var vol = Bar("Volume of everything"); bool self = false;
@@ -395,7 +395,7 @@ public class Todo { public string Text { get; set; } public bool Done { get; set
 public class TodoPanel : GlassPanel
 {
     readonly StackPanel list = new StackPanel(); readonly TextBlock left = Dock.Text("", 12.5, false, "SubBrush"); readonly Button clear;
-    public TodoPanel(Dock d, Settings s) : base(d, s, "Electron to-do list", 350, 430)
+    public TodoPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock to-do list", 350, 430)
     {
         var head = new DockPanel(); left.VerticalAlignment = VerticalAlignment.Bottom; left.Margin = new Thickness(0, 0, 2, 1); DockPanel.SetDock(left, System.Windows.Controls.Dock.Right); head.Children.Add(left); head.Children.Add(Dock.Text("To-do", 17, true, "TextBrush")); Row(Body, head, 0, Auto);
         UIElement view; var t = Input("Add something to do", 14, out view); t.MaxLength = 200; var add = IconBtn("\uE710", "Add", null); var line = new DockPanel(); DockPanel.SetDock(add, System.Windows.Controls.Dock.Right); line.Children.Add(add); line.Children.Add(view);
@@ -448,7 +448,7 @@ public class Picker : Window
     }
     Picker(BitmapSource s, System.Drawing.Rectangle scr, double scale, Action<Color> done)
     {
-        shot = s; dpi = scale; took = done; Title = "Electron colour picker"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; ShowInTaskbar = false; Topmost = true; Cursor = Cursors.None; WindowStartupLocation = WindowStartupLocation.Manual;
+        shot = s; dpi = scale; took = done; Title = "Liquid Metal Dock colour picker"; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize; ShowInTaskbar = false; Topmost = true; Cursor = Cursors.None; WindowStartupLocation = WindowStartupLocation.Manual;
         Left = scr.Left / dpi; Top = scr.Top / dpi; Width = scr.Width / dpi; Height = scr.Height / dpi; Background = Goo.Ice(new ImageBrush(s) { Stretch = Stretch.Fill }); RenderOptions.SetBitmapScalingMode(lens, BitmapScalingMode.NearestNeighbor); Content = lens; FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         SourceInitialized += delegate { Native.SetWindowPos(new WindowInteropHelper(this).Handle, (IntPtr)(-1), scr.Left, scr.Top, scr.Width, scr.Height, 0x10); Native.POINT p; if (Native.GetCursorPos(out p)) Look(new Point((p.X - scr.Left) / dpi, (p.Y - scr.Top) / dpi)); Loop.Run(Grow); };
         MouseMove += delegate(object o, MouseEventArgs e) { if (!taken) { Look(e.GetPosition(this)); Draw(); } };

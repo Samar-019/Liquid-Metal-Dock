@@ -182,7 +182,7 @@ public partial class Fx
         if (stage != null) return;
         // A normal window with a see-through backing: the graphics card composes it. AllowsTransparency
         // would copy the whole screen through the CPU on every frame.
-        stage = new Window { WindowStyle = WindowStyle.None, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, Topmost = true, ShowActivated = false, IsHitTestVisible = false, Title = "Electron launch", Left = -32000, Top = 0, Width = SystemParameters.PrimaryScreenWidth, Height = SystemParameters.PrimaryScreenHeight };
+        stage = new Window { WindowStyle = WindowStyle.None, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, Topmost = true, ShowActivated = false, IsHitTestVisible = false, Title = "Liquid Metal Dock launch", Left = -32000, Top = 0, Width = SystemParameters.PrimaryScreenWidth, Height = SystemParameters.PrimaryScreenHeight };
         stage.SourceInitialized += delegate { var h = new WindowInteropHelper(stage).Handle; HwndSource.FromHwnd(h).CompositionTarget.BackgroundColor = Colors.Transparent; Native.SeeThrough(h, true); };
         stage.Show(); stage.Dispatcher.BeginInvoke((Action)delegate { if (current == null && swap == null && stage != null) stage.Hide(); }, DispatcherPriority.ApplicationIdle);
     }

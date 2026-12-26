@@ -451,7 +451,7 @@ public class StartMenu : GlassPanel
         { "Default apps", "defaultapps" }, { "Startup apps", "startupapps" }, { "Windows Update", "windowsupdate" }, { "Storage", "storagesense" },
         { "Power settings", "powersleep" }, { "Mouse settings", "mousetouchpad" }, { "Keyboard settings", "typing" }, { "Privacy settings", "privacy" }, { "Date and time", "dateandtime" }, { "Notifications", "notifications" } };
 
-    public StartMenu(Dock d, Settings s, bool compactMode) : base(d, s, compactMode ? "Electron search" : "Electron menu", compactMode ? 640 : 780, compactMode ? 470 : 720)
+    public StartMenu(Dock d, Settings s, bool compactMode) : base(d, s, compactMode ? "Liquid Metal Dock search" : "Liquid Metal Dock menu", compactMode ? 640 : 780, compactMode ? 470 : 720)
     {
         compact = compactMode;
         UIElement view;
@@ -739,7 +739,7 @@ public class StartMenu : GlassPanel
                 Dock.Entry("Restart", delegate { Process.Start(new ProcessStartInfo("shutdown", "/r /t 0") { CreateNoWindow = true, UseShellExecute = false }); }),
                 Dock.Entry("Shut down", delegate { Process.Start(new ProcessStartInfo("shutdown", "/s /t 0") { CreateNoWindow = true, UseShellExecute = false }); }) });
         };
-        foreach (var b in new[] { power, IconBtn("\uE771", "Electron settings", delegate { Close(); D.OpenSettings(); }), IconBtn("\uE713", "Windows settings", delegate { Open("ms-settings:", "Settings"); }),
+        foreach (var b in new[] { power, IconBtn("\uE771", "Liquid Metal Dock settings", delegate { Close(); D.OpenSettings(); }), IconBtn("\uE713", "Windows settings", delegate { Open("ms-settings:", "Settings"); }),
             IconBtn("\uE8B7", "Your files", delegate { Open(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "your files"); }) })
         { DockPanel.SetDock(b, System.Windows.Controls.Dock.Right); d.Children.Add(b); }
         return d;
@@ -753,7 +753,7 @@ public class CalendarPanel : GlassPanel
     readonly UniformGrid grid = new UniformGrid { Columns = 7, Margin = new Thickness(0, 8, 0, 12) };
     readonly StackPanel list = new StackPanel();
 
-    public CalendarPanel(Dock d, Settings s) : base(d, s, "Electron calendar", 390, 680)
+    public CalendarPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock calendar", 390, 680)
     {
         month = new DateTime(day.Year, day.Month, 1);
         var clock = Dock.Text("", 44, true, "TextBrush"); var date = Dock.Text("", 14, false, "SubBrush"); date.Margin = new Thickness(2, 0, 0, 14);
@@ -825,7 +825,7 @@ public class CalendarPanel : GlassPanel
 public class QuickPanel : GlassPanel
 {
     readonly UniformGrid tiles = new UniformGrid { Columns = 2, Margin = new Thickness(-4, 12, -4, 0) };
-    public QuickPanel(Dock d, Settings s) : base(d, s, "Electron quick settings", 390, 522)
+    public QuickPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock quick settings", 390, 522)
     {
         var music = new MusicView(d);
         Row(Body, Card(music, 12), 0, Auto);
@@ -1075,7 +1075,7 @@ public class QuickPanel : GlassPanel
 
 public class SystemPanel : GlassPanel
 {
-    public SystemPanel(Dock d, Settings s) : base(d, s, "Electron system", 370, 484)
+    public SystemPanel(Dock d, Settings s) : base(d, s, "Liquid Metal Dock system", 370, 484)
     {
         var top = new StackPanel();
         var bars = new Dictionary<string, Tuple<ProgressBar, TextBlock>>();

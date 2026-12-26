@@ -26,8 +26,8 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using Path = System.IO.Path;
-[assembly: AssemblyTitle("Electron")]
-[assembly: AssemblyProduct("Electron taskbar")]
+[assembly: AssemblyTitle("Liquid Metal Dock")]
+[assembly: AssemblyProduct("Liquid Metal Dock")]
 [assembly: AssemblyVersion("1.9.0.0")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
@@ -82,7 +82,7 @@ public class Settings : INotifyPropertyChanged
     public bool AutoHide { get; set; } // out of the way while an app is in use
     public double EdgeWait { get; set; } // seconds the mouse has to rest on the edge of the screen before the bar comes back
 
-    public bool Bar { get; set; } // the three things Electron can do, each with its own switch
+    public bool Bar { get; set; } // the three things Liquid Metal Dock can do, each with its own switch
     public bool Cursor { get; set; }
     public bool Sounds { get; set; }
     public string CursorStyle { get; set; } // one of Pointer.Styles, or Windows
@@ -106,12 +106,12 @@ public class Settings : INotifyPropertyChanged
     public Dictionary<string, List<string>> Events { get; set; } // yyyy-MM-dd to texts
 
     public event PropertyChangedEventHandler PropertyChanged;
-    public static readonly bool Testing = Environment.GetEnvironmentVariable("ELECTRON_DATA") != null; // a trial copy with its own settings
+    public static readonly bool Testing = Environment.GetEnvironmentVariable("LIQUIDMETALDOCK_DATA") != null; // a trial copy with its own settings
     public static readonly string Dir = Home();
     // In the user's own data folder: always writable, and a newer download anywhere else finds the same settings.
     static string Home()
     {
-        string to = Environment.GetEnvironmentVariable("ELECTRON_DATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Electron taskbar"), from = AppDomain.CurrentDomain.BaseDirectory;
+        string to = Environment.GetEnvironmentVariable("LIQUIDMETALDOCK_DATA") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Liquid Metal Dock"), from = AppDomain.CurrentDomain.BaseDirectory;
         Directory.CreateDirectory(to); Bring(from, to);
         return to;
     }
@@ -276,7 +276,7 @@ public partial class Dock : Window
     public Dock(Settings s, Dock first = null, string on = null)
     {
         S = s; main = first; screen = on; All.Add(this); preview = new Preview(this, s);
-        Title = "Electron"; WindowStyle = WindowStyle.None; Background = Brushes.Transparent; // see-through by way of Native.SeeThrough
+        Title = "Liquid Metal Dock"; WindowStyle = WindowStyle.None; Background = Brushes.Transparent; // see-through by way of Native.SeeThrough
         ShowInTaskbar = false; Topmost = true; ResizeMode = ResizeMode.NoResize; ShowActivated = false; UseLayoutRounding = true;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 12;
         var row = new DockPanel { LastChildFill = false };
@@ -304,7 +304,7 @@ public partial class Dock : Window
         bar.SizeChanged += delegate { if (hwnd != IntPtr.Zero && stripBottom > 0) Room(bar.IsMouseOver || slide.X != slide.To || moves.Count > 0); };
         CarrySetup(); if (main == null) UpdateSetup();
         SourceInitialized += OnReady; Closed += delegate { Ended(); };
-        Closing += delegate(object o, System.ComponentModel.CancelEventArgs e) { e.Cancel = !gone; }; // other programs and Alt+F4 cannot close the bar; when Electron itself ends this is not asked
+        Closing += delegate(object o, System.ComponentModel.CancelEventArgs e) { e.Cancel = !gone; }; // other programs and Alt+F4 cannot close the bar; when Liquid Metal Dock itself ends this is not asked
         settled.Tick += delegate { settled.Stop(); if (main == null && Replaces && !peeking) Taskbar.Hide(); signature = null; Apps.Refresh(); };
         warm.Tick += delegate { WarmMenu(); };
         retry.Tick += delegate { Save(); }; noted.Tick += delegate { noted.Stop(); Note("Changes save by themselves"); };
@@ -321,7 +321,7 @@ public partial class Dock : Window
         hwnd = new WindowInteropHelper(this).Handle;
         Native.SeeThrough(hwnd, false);
         taskbarCreated = Native.RegisterWindowMessage("TaskbarCreated");
-        appbarMsg = Native.RegisterWindowMessage("ElectronAppbar");
+        appbarMsg = Native.RegisterWindowMessage("LiquidMetalDockAppbar");
         var src = HwndSource.FromHwnd(hwnd); src.AddHook(Hook);
         src.CompositionTarget.BackgroundColor = Colors.Transparent;
         Apply();
@@ -543,14 +543,14 @@ public partial class Dock : Window
         if (!Tucked) return;
         Go(0); linger.Start(); // goes away again once the mouse has left
     }
-    public void Uninstall() { if (main != null) { main.Uninstall(); return; } if (!Setup.Confirm()) return; try { Setup.Leave(); } catch (Exception e) { App.Log(e); MessageBox.Show("Could not uninstall.\n" + e.Message, "Electron"); return; } Quit(); }
+    public void Uninstall() { if (main != null) { main.Uninstall(); return; } if (!Setup.Confirm()) return; try { Setup.Leave(); } catch (Exception e) { App.Log(e); MessageBox.Show("Could not uninstall.\n" + e.Message, "Liquid Metal Dock"); return; } Quit(); }
     public void Hello() // the first time after installing
     {
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
         t.Tick += delegate
         {
             t.Stop(); if (notice != null || away == 2) return; notice = new Notice(this, S);
-            notice.Say("Electron is installed", "This is your new taskbar. " + (S.AutoHide ? "It slides away while you use an app: rest the mouse on the very bottom of the screen for a second to bring it back. " : "") + "Press the Windows key for your apps, or right-click the bar for settings.", new KeyValuePair<string, Action>("Got it", HideNotice));
+            notice.Say("Liquid Metal Dock is installed", "This is your new dock. " + (S.AutoHide ? "It slides away while you use an app: rest the mouse on the very bottom of the screen for a second to bring it back. " : "") + "Press the Windows key for your apps, or right-click the bar for settings.", new KeyValuePair<string, Action>("Got it", HideNotice));
             notice.Show();
         };
         t.Start();
@@ -867,7 +867,7 @@ public partial class Dock : Window
     List<MenuItem> SettingsEntries()
     {
         return new List<MenuItem> {
-            Entry("Electron settings", OpenSettings),
+            Entry("Liquid Metal Dock settings", OpenSettings),
             Entry("Task Manager", delegate { Native.Keys(0x11, 0x10, 0x1B); }),
             Entry("Quit and restore Windows taskbar", Quit) };
     }
@@ -1018,7 +1018,7 @@ public partial class Dock : Window
     }
 
     // ---------- settings window ----------
-    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", Task1 = "Electron taskbar";
+    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", Task1 = "Liquid Metal Dock";
     static dynamic Tasks { get { dynamic t = Activator.CreateInstance(Type.GetTypeFromProgID("Schedule.Service")); t.Connect(); return t.GetFolder("\\"); } }
     // A task at sign-in, as Windows holds everything in the Run key back for a minute or so. Where tasks are not allowed, the Run key.
     public static bool StartsWithWindows
@@ -1027,8 +1027,8 @@ public partial class Dock : Window
         {
             if (Settings.Testing) return false;
             try { if (Tasks.GetTask(Task1).Enabled) return true; } catch (Exception) { } // there is none
-            using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) if (k == null || k.GetValue("Electron") == null) return false;
-            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run")) { var off = k == null ? null : k.GetValue("Electron") as byte[]; return off == null || off.Length == 0 || off[0] % 2 == 0; } // odd: turned off in Task Manager
+            using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) if (k == null || k.GetValue("LiquidMetalDock") == null) return false;
+            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run")) { var off = k == null ? null : k.GetValue("LiquidMetalDock") as byte[]; return off == null || off.Length == 0 || off[0] % 2 == 0; } // odd: turned off in Task Manager
         }
         set
         {
@@ -1037,7 +1037,7 @@ public partial class Dock : Window
             try { if (value) { Tasks.RegisterTask(Task1, SignIn(Assembly.GetExecutingAssembly().Location, System.Security.Principal.WindowsIdentity.GetCurrent().Name), 6, null, null, 3, null); task = true; } else Tasks.DeleteTask(Task1, 0); }
             catch (Exception e) { if (value) App.Log(e); }
             using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
-                if (value && !task) k.SetValue("Electron", "\"" + Assembly.GetExecutingAssembly().Location + "\" --boot"); else k.DeleteValue("Electron", false);
+                if (value && !task) k.SetValue("LiquidMetalDock", "\"" + Assembly.GetExecutingAssembly().Location + "\" --boot"); else k.DeleteValue("LiquidMetalDock", false);
         }
     }
     public static string SignIn(string exe, string user) // the defaults would be: low priority, not on battery, stopped after three days
@@ -1088,7 +1088,7 @@ public partial class Dock : Window
         w.Closed += delegate { settingsWin = null; foreach (var d in All) if (d.kept == null) d.warm.Start(); };
         w.MaxHeight = All.Min(d => d.Area.Height) - BarHeight * 2; // centred, so clear of the bar
 
-        ((TextBlock)w.FindName("Version")).Text = "Electron " + Update.Name(Update.Mine);
+        ((TextBlock)w.FindName("Version")).Text = "Liquid Metal Dock " + Update.Name(Update.Mine);
         // Filled before the settings are connected, so that each list finds its choice.
         var accents = (ListBox)w.FindName("AccentList");
         foreach (var c in new[] { "#34C759 Green", "#0A84FF Blue", "#BF5AF2 Purple", "#FF375F Pink", "#FF9F0A Orange", "#64D2FF Cyan", "#FFFFFF White" })
@@ -1177,7 +1177,7 @@ public partial class Dock : Window
             if (f.ShowDialog(w) != true) return;
             pick.IsEnabled = false; says.Text = "Getting your photo ready...";
             try { await Wear(f.FileName); says.Text = about; }
-            catch (Exception e) { App.Log(e); says.Text = "Electron can't open that picture. Try a JPG or PNG."; }
+            catch (Exception e) { App.Log(e); says.Text = "Liquid Metal Dock can't open that picture. Try a JPG or PNG."; }
             pick.IsEnabled = true; wear();
         };
         off.Click += delegate { Bare(); says.Text = about; wear(); };
@@ -1223,20 +1223,20 @@ public static class App
 
     public static void Log(Exception e) { lock (Settings.Dir) File.AppendAllText(Path.Combine(Settings.Dir, "error.log"), DateTime.Now + "\n" + e + "\n\n"); }
 
-    static readonly string Single = "Electron.Single" + (Settings.Testing ? ".Test" : "");
+    static readonly string Single = "LiquidMetalDock.Single" + (Settings.Testing ? ".Test" : "");
     public static bool Crashed(int code) { return code < -1; } // Windows' own error codes; not 0 (quit), 1 or -1 (ended by hand)
     class Hand : IDisposable { public Mutex M; public void Dispose() { M.ReleaseMutex(); M.Dispose(); } }
     public static IDisposable Turn() // one copy at a time may hide or restore the Windows taskbar
     {
-        var m = new Mutex(false, "Electron.Taskbar"); try { m.WaitOne(); } catch (AbandonedMutexException) { }
+        var m = new Mutex(false, "LiquidMetalDock.Taskbar"); try { m.WaitOne(); } catch (AbandonedMutexException) { }
         return new Hand { M = m };
     }
     static bool Replaces() // is a copy from another place running, an older version most likely? Then this one takes over.
     {
         IntPtr h = IntPtr.Zero; uint pid; string me = Assembly.GetExecutingAssembly().Location;
-        while ((h = Native.FindWindowEx(IntPtr.Zero, h, null, "Electron")) != IntPtr.Zero)
+        while ((h = Native.FindWindowEx(IntPtr.Zero, h, null, "Liquid Metal Dock")) != IntPtr.Zero)
         {
-            if (!Native.Class(h).StartsWith("HwndWrapper[Electron")) continue;
+            if (!Native.Class(h).StartsWith("HwndWrapper[LiquidMetalDock")) continue;
             Native.GetWindowThreadProcessId(h, out pid); string exe = Native.ExeOf((int)pid);
             if (exe == "" || string.Equals(exe, me, StringComparison.OrdinalIgnoreCase)) return false;
             var all = Process.GetProcesses().Where(p => string.Equals(Native.ExeOf(p.Id), exe, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -1273,8 +1273,8 @@ public static class App
         var single = new Mutex(true, Single, out first);
         if (!first && Replaces()) for (int i = 0; i < 50 && !first; i++) { single.Dispose(); Thread.Sleep(100); single = new Mutex(true, Single, out first); }
         using (single)
-        using (var open = new EventWaitHandle(false, EventResetMode.AutoReset, "Electron.OpenSettings" + (Settings.Testing ? ".Test" : ""), out dummy))
-        using (var remove = new EventWaitHandle(false, EventResetMode.AutoReset, "Electron.Uninstall" + (Settings.Testing ? ".Test" : ""), out dummy))
+        using (var open = new EventWaitHandle(false, EventResetMode.AutoReset, "LiquidMetalDock.OpenSettings" + (Settings.Testing ? ".Test" : ""), out dummy))
+        using (var remove = new EventWaitHandle(false, EventResetMode.AutoReset, "LiquidMetalDock.Uninstall" + (Settings.Testing ? ".Test" : ""), out dummy))
         {
             if (!first) { (bye ? remove : open).Set(); return 0; } // already running: just open its settings
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; Native.Ahead();
@@ -1362,10 +1362,10 @@ public static class App
         ok(aid == "msg_1" && use.Fresh == 32 && use.Out == 50 && use.Cached == 400 && AiUsage.Name(use.Model) == "Opus 5.6" && AiUsage.Read("{\"type\":\"user\"}", out aid) == null);
         var lims = AiUsage.ParseLimits("{\"rate-limits\":{\"fiveHour\":{\"percentUsed\":56,\"resetsAt\":\"2026-01-02T10:00:00.000Z\"},\"week\":{\"percentUsed\":47.5,\"resetsAt\":\"2026-01-09T10:00:00.000Z\"}}}", new DateTime(2026, 1, 5));
         ok(lims[0].Used == 0 && lims[0].Reset == null && lims[1].Used == 47.5 && AiUsage.ParseLimits("{\"rate-limits\":{\"fiveHour\":null,\"week\":null}}", DateTime.Now) == null && AiUsage.ParseLimits("{}", DateTime.Now) == null);
-        // updates: only a newer Electron.exe from our own releases, with a checksum
-        Func<string, string, string> rel = (tag, url) => "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"notes.txt\"},{\"name\":\"Electron.exe\",\"digest\":\"sha256:ab\",\"browser_download_url\":\"" + url + "\"}]}";
-        var up = Update.Read(rel("v1.10", "https://github.com/pattybex/electron-taskbar/releases/download/v1.10/Electron.exe"));
-        ok(up.Sha == "ab" && Update.Newer(up.V, new Version(1, 9, 0, 0)) && !Update.Newer(up.V, new Version(1, 10, 0, 0)) && Update.Name(new Version(1, 4, 0, 0)) == "1.4" && Update.Read(rel("v2.0", "https://example.com/Electron.exe")) == null && Update.Read(rel("next", "x")) == null && Update.Read("{\"message\":\"Not Found\"}") == null);
+        // updates: only a newer LiquidMetalDock.exe from our own releases, with a checksum
+        Func<string, string, string> rel = (tag, url) => "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"notes.txt\"},{\"name\":\"LiquidMetalDock.exe\",\"digest\":\"sha256:ab\",\"browser_download_url\":\"" + url + "\"}]}";
+        var up = Update.Read(rel("v1.10", "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v1.10/LiquidMetalDock.exe"));
+        ok(up.Sha == "ab" && Update.Newer(up.V, new Version(1, 9, 0, 0)) && !Update.Newer(up.V, new Version(1, 10, 0, 0)) && Update.Name(new Version(1, 4, 0, 0)) == "1.4" && Update.Read(rel("v2.0", "https://example.com/LiquidMetalDock.exe")) == null && Update.Read(rel("next", "x")) == null && Update.Read("{\"message\":\"Not Found\"}") == null);
         ok(AppVolume.Matches("Spotify.exe", "Spotify") && AppVolume.Matches("Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic", "Microsoft.Media.Player") && AppVolume.Matches("308046B0AF4A39CB", "firefox") && AppVolume.Matches("MSEdge", "msedge") && !AppVolume.Matches("Spotify.exe", "") && !AppVolume.Matches("Chrome", "Discord"));
         // a preview keeps the shape of its window
         ok(Photo.Cover(4000, 3000, 1500, 150) == new Size(1500, 1125) && Photo.Cover(8000, 100, 1500, 150) == new Size(12000, 150)); // fills the bar, keeps its shape

@@ -250,7 +250,7 @@ public static class Apps
             if (id.StartsWith("shell:")) Process.Start("explorer.exe", "\"" + id + "\"");
             else Process.Start(new ProcessStartInfo(id) { UseShellExecute = true, WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) });
         }
-        catch (Exception ex) { MessageBox.Show("Could not open " + name + ".\n" + ex.Message, "Electron"); }
+        catch (Exception ex) { MessageBox.Show("Could not open " + name + ".\n" + ex.Message, "Liquid Metal Dock"); }
     }
 
     // Best match first: whole start, then start of any word, then anywhere.

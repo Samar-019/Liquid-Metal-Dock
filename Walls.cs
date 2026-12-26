@@ -126,7 +126,7 @@ public partial class Dock
         pick.Click += async delegate
         {
             var f = new Microsoft.Win32.OpenFileDialog { Title = "Choose a photo for your wallpaper", Filter = "Photos|*.jpg;*.jpeg;*.png;*.webp;*.heic;*.bmp;*.gif;*.tif;*.tiff|All files|*.*" }; if (f.ShowDialog(w) != true) return; var p = S.Paper; pick.IsEnabled = false; says.Text = "Getting your photo ready...";
-            try { string name = await System.Threading.Tasks.Task.Run(() => Photo.Keep(f.FileName, "wall-")); change(() => p.Photo = name); Unused(); says.Text = about; } catch (Exception e) { App.Log(e); says.Text = "Electron can't open that picture. Try a JPG or PNG."; } pick.IsEnabled = true;
+            try { string name = await System.Threading.Tasks.Task.Run(() => Photo.Keep(f.FileName, "wall-")); change(() => p.Photo = name); Unused(); says.Text = about; } catch (Exception e) { App.Log(e); says.Text = "Liquid Metal Dock can't open that picture. Try a JPG or PNG."; } pick.IsEnabled = true;
         };
         off.Click += delegate { S.Paper.Photo = ""; says.Text = about; apply(); Unused(); };
         System.ComponentModel.PropertyChangedEventHandler told = delegate { string now = S.WallStyle + S.Live; if (now == worn) return; worn = now; show(); }; S.PropertyChanged += told; w.Closed += delegate { S.PropertyChanged -= told; };
