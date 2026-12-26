@@ -39,14 +39,21 @@
   --bi:#f5f7ff;
   --bl:rgba(255,255,255,.28);
 }
-body[data-lmd-theme="neon"]{--lmd-grad:linear-gradient(135deg,#00f6ff,#ff2ab9,#9842ff,#00f6ff);--lmd-glow:rgba(0,246,255,.42);--lmd-glow2:rgba(255,42,185,.38);--accent:#00f6ff}
-body[data-lmd-theme="rgb"]{--lmd-grad:linear-gradient(135deg,#ff1f4b,#00f06a,#2196ff,#ff1f4b);--lmd-glow:rgba(0,240,106,.38);--lmd-glow2:rgba(33,150,255,.36);--accent:#00f06a}
-body[data-lmd-theme="aurora"]{--lmd-grad:linear-gradient(135deg,#20eea8,#30d2fa,#8a60ff,#ff5cc6,#20eea8);--lmd-glow:rgba(32,238,168,.40);--lmd-glow2:rgba(138,96,255,.34);--accent:#20eea8}
-body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#96a3b8,#e5ecf7,#465063,#ffffff);--lmd-glow:rgba(224,236,255,.34);--lmd-glow2:rgba(130,148,178,.28);--accent:#e5ecf7}
+body[data-lmd-theme="neon"]{--bg:#050712;--lmd-grad:linear-gradient(135deg,#00f6ff,#ff2ab9,#9842ff,#00f6ff);--lmd-glow:rgba(0,246,255,.42);--lmd-glow2:rgba(255,42,185,.38);--accent:#00f6ff}
+body[data-lmd-theme="rgb"]{--bg:#06060b;--lmd-grad:linear-gradient(135deg,#ff1f4b,#00f06a,#2196ff,#ff1f4b);--lmd-glow:rgba(0,240,106,.38);--lmd-glow2:rgba(33,150,255,.36);--accent:#00f06a}
+body[data-lmd-theme="aurora"]{--bg:#040910;--lmd-grad:linear-gradient(135deg,#20eea8,#30d2fa,#8a60ff,#ff5cc6,#20eea8);--lmd-glow:rgba(32,238,168,.40);--lmd-glow2:rgba(138,96,255,.34);--accent:#20eea8}
+body[data-lmd-theme="metal"]{--bg:#07080c;--lmd-grad:linear-gradient(135deg,#ffffff,#96a3b8,#e5ecf7,#465063,#ffffff);--lmd-glow:rgba(224,236,255,.34);--lmd-glow2:rgba(130,148,178,.28);--accent:#e5ecf7}
+body[data-lmd-theme="sunset"]{--bg:#0b060d;--lmd-grad:linear-gradient(135deg,#ff512f,#ff8c42,#ffbe0b,#dd2476,#ff512f);--lmd-glow:rgba(255,140,66,.40);--lmd-glow2:rgba(221,36,118,.34);--accent:#ff8c42}
+body[data-lmd-theme="ocean"]{--bg:#030912;--lmd-grad:linear-gradient(135deg,#0077b6,#00b4d8,#48cae4,#2ec4b6,#0077b6);--lmd-glow:rgba(0,180,216,.40);--lmd-glow2:rgba(46,196,182,.32);--accent:#48cae4}
+body[data-lmd-theme="emerald"]{--bg:#030b08;--lmd-grad:linear-gradient(135deg,#00ff87,#00c978,#60efff,#16a34a,#00ff87);--lmd-glow:rgba(0,255,135,.36);--lmd-glow2:rgba(96,239,255,.26);--accent:#00ff87}
+body[data-lmd-theme="sakura"]{--bg:#0b060e;--lmd-grad:linear-gradient(135deg,#ff758f,#ff9ebb,#c084fc,#fde2e4,#ff758f);--lmd-glow:rgba(255,158,187,.38);--lmd-glow2:rgba(192,132,252,.30);--accent:#ff9ebb}
+body[data-lmd-theme="gold"]{--bg:#0a0804;--lmd-grad:linear-gradient(135deg,#ffd700,#ffb703,#fff3b0,#c98a1c,#ffd700);--lmd-glow:rgba(255,209,102,.38);--lmd-glow2:rgba(201,138,28,.30);--accent:#ffd166}
+body[data-lmd-theme="ice"]{--bg:#050a14;--lmd-grad:linear-gradient(135deg,#e0f7ff,#7dd3fc,#818cf8,#ffffff,#e0f7ff);--lmd-glow:rgba(125,211,252,.38);--lmd-glow2:rgba(129,140,248,.30);--accent:#7dd3fc}
+body[data-lmd-theme="crimson"]{--bg:#0c0407;--lmd-grad:linear-gradient(135deg,#ff003c,#ff4d00,#ff9e00,#9b002c,#ff003c);--lmd-glow:rgba(255,0,60,.40);--lmd-glow2:rgba(255,77,0,.32);--accent:#ff3355}
 
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--text);font:400 16px/1.6 'Inter','Mona Sans',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:var(--bg)}
+body{margin:0;color:var(--text);font:400 16px/1.6 'Inter','Mona Sans',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:var(--bg);transition:background-color .45s ease}
 h1,h2,h3,p{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -111,6 +118,9 @@ svg{display:block}
 .lmd-fx-opt{padding:8px 6px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f2f6ff;font-size:12px;font-weight:600;transition:background .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lmd-fx-opt:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
 .lmd-fx-opt[aria-pressed="true"]{background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 3.5s linear infinite;color:#060810;border-color:transparent;font-weight:700;box-shadow:0 0 18px var(--lmd-glow)}
+.lmd-theme-menu{right:max(14px,calc(50vw - 290px));width:min(360px,calc(100vw - 24px))}
+.lmd-theme-opt{display:flex;align-items:center;gap:8px;text-align:left}
+.lmd-sw{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 
 /* Common layout */
 .wrap{width:min(1240px,calc(100% - 36px));margin-inline:auto}
@@ -136,10 +146,12 @@ h2{font:800 clamp(32px,4.4vw,54px)/1.08 'Mona Sans','Inter',system-ui,sans-serif
 .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 46px var(--lmd-glow),0 0 38px var(--lmd-glow2)}
 .btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:600;color:#f5f7ff;background:rgba(255,255,255,.07);border:1px solid var(--border-hi);backdrop-filter:blur(16px);transition:transform .3s var(--ease),background .25s}
 .btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
-.theme-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:26px}
-.lmd-pill{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#edf2ff;background:rgba(14,18,32,.76);border:1.5px solid transparent;background-image:linear-gradient(rgba(14,18,32,.86),rgba(14,18,32,.86)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 5s linear infinite;transition:transform .25s var(--ease),box-shadow .25s}
+.theme-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:860px;margin:26px auto 0}
+.lmd-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#edf2ff;background:rgba(14,18,32,.76);border:1.5px solid transparent;background-image:linear-gradient(rgba(14,18,32,.86),rgba(14,18,32,.86)),var(--pill-grad,var(--lmd-grad));background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,260% 260%;animation:lmdRgbFlow 5s linear infinite;transition:transform .25s var(--ease),box-shadow .25s}
+.lmd-pill i{width:10px;height:10px;border-radius:50%;background:var(--pill-grad,var(--lmd-grad));box-shadow:0 0 8px rgba(255,255,255,.28);flex:none}
 .lmd-pill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 20px var(--lmd-glow)}
-.lmd-pill[aria-pressed="true"]{background-image:var(--lmd-grad),var(--lmd-grad);color:#060810;font-weight:700;box-shadow:0 0 24px var(--lmd-glow)}
+.lmd-pill[aria-pressed="true"]{background-image:var(--pill-grad,var(--lmd-grad)),var(--pill-grad,var(--lmd-grad));color:#060810;font-weight:700;box-shadow:0 0 24px var(--lmd-glow)}
+.lmd-pill[aria-pressed="true"] i{background:#060810;box-shadow:none}
 .stats-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:960px;margin:46px auto 0;padding:10px;border-radius:26px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .stat{padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.03);transition:background .25s,transform .25s}
 .stat:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
@@ -311,7 +323,7 @@ footer a:hover{color:var(--accent)}
 #lmd-toast{position:fixed;left:50%;bottom:92px;z-index:115;transform:translate(-50%,16px);padding:10px 18px;border-radius:999px;background:rgba(10,14,26,.94);color:#fff;font-size:13px;font-weight:600;border:1px solid var(--border-hi);box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 22px var(--lmd-glow);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
 #lmd-toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:1240px){
+@media(max-width:1260px){
   .nav-links{display:none}
 }
 @media(max-width:1020px){
@@ -337,7 +349,8 @@ footer a:hover{color:var(--accent)}
   .brand .brand-name{display:none}
   .brand .brand-short{display:inline}
   .brand img{width:28px;height:28px}
-  #lmd-fx-label{max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lmd-mode-label{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lmd-fx-label{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(max-width:520px){
   .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -366,12 +379,17 @@ footer a:hover{color:var(--accent)}
     <a href="#download">Download</a>
   </nav>
   <div class="nav-ctl">
-    <button type="button" class="ctl" id="lmd-mode-btn" title="Cycle colour theme"><span class="dot"></span><span id="lmd-mode-label">Rainbow</span></button>
+    <button type="button" class="ctl" id="lmd-mode-btn" aria-expanded="false" aria-controls="lmd-theme-menu" title="Choose colour theme"><span class="dot"></span><span id="lmd-mode-label">Rainbow</span> &#x25BE;</button>
     <button type="button" class="ctl" id="lmd-fx-btn" aria-expanded="false" aria-controls="lmd-fx-menu"><span id="lmd-fx-label">FX: All Combo</span> &#x25BE;</button>
     <button type="button" class="ctl ctl-hide" id="lmd-sfx-btn" aria-pressed="true">Sound: On</button>
     <a class="ctl ctl-hide" href="https://github.com/Samar-019/Liquid-Metal-Dock" target="_blank" rel="noopener">GitHub &#x2605;</a>
   </div>
 </header>
+
+<div id="lmd-theme-menu" class="lmd-fx-menu lmd-theme-menu" role="dialog" aria-label="12 Website Colour Themes">
+  <p>Choose Theme (12 Styles)</p>
+  <div class="lmd-fx-opts" id="lmd-theme-opts"></div>
+</div>
 
 <div id="lmd-fx-menu" class="lmd-fx-menu" role="dialog" aria-label="All 12 Cursor Effects">
   <p>Choose Cursor Effect (Everywhere)</p>
@@ -393,13 +411,7 @@ footer a:hover{color:var(--accent)}
       </a>
       <a class="btn-ghost" href="#cursor-studio">Try All 12 Cursor FX &darr;</a>
     </div>
-    <div class="theme-pills" role="group" aria-label="Site colour theme">
-      <button type="button" class="lmd-pill" data-theme="rainbow" aria-pressed="true">Rainbow</button>
-      <button type="button" class="lmd-pill" data-theme="neon" aria-pressed="false">Neon</button>
-      <button type="button" class="lmd-pill" data-theme="rgb" aria-pressed="false">RGB</button>
-      <button type="button" class="lmd-pill" data-theme="aurora" aria-pressed="false">Aurora</button>
-      <button type="button" class="lmd-pill" data-theme="metal" aria-pressed="false">Liquid Metal</button>
-    </div>
+    <div class="theme-pills" id="theme-pills" role="group" aria-label="12 site colour themes"></div>
     <div class="stats-strip">
       <div class="stat"><b>v2.2.0</b><span>Latest Release</span></div>
       <div class="stat"><b data-count="12">12</b><span>Live Cursor FX</span></div>
@@ -661,14 +673,29 @@ const G = {
 const icon = n => `<svg viewBox="0 0 32 32"><rect x=".5" y=".5" width="31" height="31" rx="9" fill="#182036" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>${G[n] || G.drop}</svg>`;
 const line = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
-/* ---------- Themes, Sound & Toast ---------- */
+/* ---------- 12 Themes, Sound & Toast ---------- */
 const themes = [
   ['rainbow', 'Rainbow', ['#ff3b8d','#ffbe0b','#2be3a2','#00e5ff','#8b5cf6']],
   ['neon', 'Neon', ['#00f6ff','#ff2ab9','#9842ff','#46e6ff']],
   ['rgb', 'RGB', ['#ff1f4b','#00f06a','#2196ff']],
   ['aurora', 'Aurora', ['#20eea8','#30d2fa','#8a60ff','#ff5cc6']],
-  ['metal', 'Liquid Metal', ['#ffffff','#c2cde0','#7d8aa0']]
+  ['metal', 'Liquid Metal', ['#ffffff','#c2cde0','#7d8aa0']],
+  ['sunset', 'Sunset', ['#ff512f','#ff8c42','#ffbe0b','#dd2476']],
+  ['ocean', 'Ocean', ['#0077b6','#00b4d8','#48cae4','#2ec4b6']],
+  ['emerald', 'Emerald', ['#00ff87','#00c978','#60efff','#16a34a']],
+  ['sakura', 'Sakura', ['#ff758f','#ff9ebb','#c084fc','#fde2e4']],
+  ['gold', 'Gold', ['#ffd700','#ffb703','#fff3b0','#c98a1c']],
+  ['ice', 'Ice', ['#e0f7ff','#7dd3fc','#818cf8','#ffffff']],
+  ['crimson', 'Crimson', ['#ff003c','#ff4d00','#ff9e00','#9b002c']]
 ];
+const themeGrad = cols => `linear-gradient(135deg,${cols.join(',')})`;
+const themeMenu = $('#lmd-theme-menu'), themeBtn = $('#lmd-mode-btn');
+$('#theme-pills').innerHTML = themes.map(([id, name, cols]) =>
+  `<button type="button" class="lmd-pill" data-theme="${id}" aria-pressed="${id === 'rainbow'}" style="--pill-grad:${themeGrad(cols)}"><i></i>${name}</button>`
+).join('');
+$('#lmd-theme-opts').innerHTML = themes.map(([id, name, cols]) =>
+  `<button type="button" class="lmd-fx-opt lmd-theme-opt" data-theme="${id}" aria-pressed="${id === 'rainbow'}"><span class="lmd-sw" style="background:${themeGrad(cols)}"></span><span>${name}</span></button>`
+).join('');
 let themeIdx = 0, sfxOn = true, audioCtx = null;
 const toastEl = $('#lmd-toast');
 let toastT = null;
@@ -689,11 +716,11 @@ const applyTheme = (id, quiet) => {
   themeIdx = i; document.body.dataset.lmdTheme = id;
   $('#lmd-mode-label').textContent = themes[i][1];
   $('#fx-theme-tag').textContent = 'Theme: ' + themes[i][1];
-  $$('.lmd-pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === id ? 'true' : 'false'));
-  if (!quiet) { playChime(440 + i * 60); showToast('Theme: ' + themes[i][1]); }
+  $$('[data-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === id ? 'true' : 'false'));
+  try { localStorage.setItem('lmd_theme', id); } catch {}
+  if (!quiet) { playChime(420 + i * 32); showToast('Theme: ' + themes[i][1]); }
 };
-$$('.lmd-pill').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
-$('#lmd-mode-btn').addEventListener('click', () => applyTheme(themes[(themeIdx + 1) % themes.length][0]));
+try { const saved = localStorage.getItem('lmd_theme'); if (saved) applyTheme(saved, true); } catch {}
 $('#lmd-icon-cycle').addEventListener('click', () => applyTheme(themes[(themeIdx + 1) % themes.length][0]));
 $('#lmd-sfx-btn').addEventListener('click', e => {
   sfxOn = !sfxOn; e.currentTarget.setAttribute('aria-pressed', sfxOn); e.currentTarget.textContent = sfxOn ? 'Sound: On' : 'Sound: Off';
@@ -784,11 +811,20 @@ const setFx = (id, quiet) => {
 applyCursorPointer(curFx);
 
 document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-theme]'); if (tb) { applyTheme(tb.dataset.theme); return; }
   const b = e.target.closest('[data-fx]'); if (b) { setFx(b.dataset.fx); return; }
-  if (e.target.closest('#lmd-fx-btn')) { const o = fxMenu.classList.toggle('open'); fxBtn.setAttribute('aria-expanded', o); return; }
+  if (e.target.closest('#lmd-mode-btn')) {
+    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
+    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o); return;
+  }
+  if (e.target.closest('#lmd-fx-btn')) {
+    themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false');
+    const o = fxMenu.classList.toggle('open'); fxBtn.setAttribute('aria-expanded', o); return;
+  }
+  if (!e.target.closest('#lmd-theme-menu')) { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); }
   if (!e.target.closest('#lmd-fx-menu')) { fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); }
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') { fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); $('#lmd-lightbox').classList.remove('open'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); $('#lmd-lightbox').classList.remove('open'); } });
 
 if (finePtr) {
   const cv = $('#lmd-fx-canvas'), cx = cv.getContext('2d');
