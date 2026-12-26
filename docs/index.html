@@ -204,6 +204,17 @@ body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#8c99ad,#
 .lmd-hud button,.lmd-hud a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#f4f7ff;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .25s,transform .25s}
 .lmd-hud button:hover,.lmd-hud a:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
 .lmd-hud .dot{width:8px;height:8px;border-radius:50%;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 3s linear infinite;box-shadow:0 0 10px var(--lmd-glow)}
+.lmd-fx-menu{position:fixed;top:64px;right:18px;z-index:66;width:min(330px,calc(100vw - 24px));padding:12px;border-radius:22px;background:rgba(12,15,28,.86);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1.5px solid transparent;background-image:linear-gradient(rgba(12,15,28,.90),rgba(12,15,28,.90)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 5s linear infinite;box-shadow:0 20px 52px rgba(0,0,0,.55),0 0 32px var(--lmd-glow);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.lmd-fx-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+.lmd-fx-menu p{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a9b8d8;margin:2px 4px 10px}
+.lmd-fx-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.lmd-fx-opt{padding:8px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f2f6ff;font-size:12px;font-weight:600;transition:background .2s,transform .2s,border-color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lmd-fx-opt:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.lmd-fx-opt[aria-pressed="true"]{background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 3.5s linear infinite;color:#080b12;border-color:transparent;font-weight:700;box-shadow:0 0 18px var(--lmd-glow)}
+.lmd-fx-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.lmd-fx-chip{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,25,40,.72);color:#eef3ff;font-size:12.5px;font-weight:600;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.lmd-fx-chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.lmd-fx-chip[aria-pressed="true"]{background:var(--lmd-grad);background-size:280% 280%;animation:lmdRgbFlow 4s linear infinite;color:#080b12;border-color:transparent;font-weight:700;box-shadow:0 0 20px var(--lmd-glow)}
 .lmd-hero-icon{position:relative;width:104px;height:104px;margin:0 auto 18px;border-radius:30px;padding:3px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.6s ease-in-out infinite;box-shadow:0 16px 46px var(--lmd-glow),0 0 36px var(--lmd-glow2);cursor:pointer;transition:transform .35s var(--ease)}
 .lmd-hero-icon:hover{transform:scale(1.08) rotate(-2deg)}
 .lmd-hero-icon::before{content:"";position:absolute;inset:-9px;border-radius:36px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
@@ -258,8 +269,13 @@ body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#8c99ad,#
 <canvas id="lmd-fx-canvas" aria-hidden="true"></canvas>
 <div class="lmd-hud" role="toolbar" aria-label="Quick site controls">
   <button type="button" id="lmd-mode-btn" title="Switch live colour theme"><span class="dot"></span><span id="lmd-mode-label">Rainbow</span></button>
+  <button type="button" id="lmd-fx-btn" aria-expanded="false" aria-controls="lmd-fx-menu" title="Choose cursor effect"><span id="lmd-fx-label">FX: All Combo</span> ▾</button>
   <button type="button" id="lmd-sfx-btn" aria-pressed="true" title="Toggle liquid click sounds">Sound: On</button>
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock" target="_blank" rel="noopener">GitHub ★</a>
+</div>
+<div id="lmd-fx-menu" class="lmd-fx-menu" role="dialog" aria-label="Cursor effects">
+  <p>Cursor Effects (Everywhere)</p>
+  <div class="lmd-fx-opts" id="lmd-fx-opts"></div>
 </div>
 <canvas id="sea" aria-hidden="true"></canvas>
 
@@ -300,6 +316,7 @@ body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#8c99ad,#
       <div class="lmd-stat"><b data-count="24">24</b><span>Click Sounds</span></div>
     </div>
     <div class="lmd-divider"></div>
+    <div class="lmd-fx-bar" id="lmd-fx-bar" role="group" aria-label="Try live cursor effects"></div>
     <div class="lmd-grid">
       <div class="lmd-card wide"><div class="lmd-card-in"><img src="screenshots/hero-banner.gif" alt="Liquid Metal Dock animated banner"><b>Animated Banner &amp; Effect Pills</b><span>Floating rounded Liquid Metal icon with Rainbow, Neon, RGB &amp; Aurora spectral halo.</span></div></div>
       <div class="lmd-card"><div class="lmd-card-in"><img src="screenshots/effects-live.gif" alt="Rainbow Neon RGB Aurora effect showcase"><b>Effects Showcase Short</b><span>Cycles smoothly through Rainbow, Neon Glow, RGB Spectrum, and Aurora Lights modes.</span></div></div>
@@ -976,11 +993,61 @@ requestAnimationFrame(frame);
     });
   });
 
-  // Lightweight Rainbow / Neon / RGB / Aurora cursor droplets & click ripples
+  // All 12 live cursor effects across the entire website
+  const fxList = [
+    ['all', 'All Combo'],
+    ['comet', 'Comet'],
+    ['neon', 'Neon'],
+    ['aurora', 'Aurora'],
+    ['rgb', 'RGB'],
+    ['metal', 'Liquid Metal'],
+    ['ripple', 'Ripple'],
+    ['sparkle', 'Sparkle'],
+    ['burst', 'Fireworks'],
+    ['halo', 'Halo Ring'],
+    ['glitch', 'Glitch'],
+    ['off', 'Off']
+  ];
+  let curFx = 'all';
+  const fxMenu = document.getElementById('lmd-fx-menu');
+  const fxBtn = document.getElementById('lmd-fx-btn');
+  const fxLabel = document.getElementById('lmd-fx-label');
+  const fxOpts = document.getElementById('lmd-fx-opts');
+  const fxBar = document.getElementById('lmd-fx-bar');
+  const renderFxButtons = (container, cls) => {
+    container.innerHTML = fxList.map(([id, name]) =>
+      `<button type="button" class="${cls}" data-fx="${id}" aria-pressed="${id === curFx}">${name}</button>`
+    ).join('');
+  };
+  renderFxButtons(fxOpts, 'lmd-fx-opt');
+  renderFxButtons(fxBar, 'lmd-fx-chip');
+  const setFx = (id, quiet) => {
+    const found = fxList.find(x => x[0] === id);
+    if (!found) return;
+    curFx = id;
+    fxLabel.textContent = 'FX: ' + found[1];
+    document.querySelectorAll('[data-fx]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fx === id ? 'true' : 'false'));
+    if (!quiet) { playChime(520 + fxList.indexOf(found) * 28); showToast('Cursor FX: ' + found[1]); }
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fx]');
+    if (b) { setFx(b.dataset.fx); return; }
+    if (e.target.closest('#lmd-fx-btn')) {
+      const open = fxMenu.classList.toggle('open');
+      fxBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (!e.target.closest('#lmd-fx-menu')) {
+      fxMenu.classList.remove('open');
+      fxBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); } });
+
   if (!calmFx) {
     const cv = document.getElementById('lmd-fx-canvas'), cx = cv.getContext('2d');
-    const drops = [], ripples = [];
-    let W = 0, H = 0, running = false, hue = 0;
+    const trail = [], particles = [], ripples = [], glitches = [], orbs = [];
+    let W = 0, H = 0, running = false, hue = 0, mx = -200, my = -200, hx = -200, hy = -200, mvTick = 0;
     const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight;
@@ -988,43 +1055,208 @@ requestAnimationFrame(frame);
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     fit(); addEventListener('resize', fit);
-    const pickColor = () => {
+    const palColor = (offset = 0) => {
       const pal = themes[themeIdx][2];
-      return pal[Math.floor((hue += 0.35) % pal.length)];
+      return pal[Math.floor((hue + offset) % pal.length)];
+    };
+    const hsl = (h, a = 1) => `hsla(${((h % 360) + 360) % 360},100%,62%,${a})`;
+    const activeColor = (offset = 0, a = 1) => {
+      if (curFx === 'rgb') return hsl(hue * 22 + offset * 48, a);
+      if (curFx === 'neon') return offset % 2 === 0 ? `rgba(0,246,255,${a})` : `rgba(255,42,185,${a})`;
+      if (curFx === 'aurora') return ['#20eea8','#30d2fa','#8a60ff','#ff5cc6'][Math.floor((hue + offset) % 4)];
+      if (curFx === 'metal') return ['#ffffff','#dce6f5','#9aa9bf','#e9f0fb'][Math.floor((hue + offset) % 4)];
+      return palColor(offset);
+    };
+    const spawnStar = (x, y, speed = 2.6, count = 1, col) => {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2, sp = (0.35 + Math.random() * 0.9) * speed;
+        particles.push({
+          x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+          r: 2.2 + Math.random() * 3.8, a: 1, g: 0.04,
+          star: true, rot: Math.random() * Math.PI,
+          c: col || activeColor(i)
+        });
+      }
+    };
+    const spawnBurst = (x, y, n = 16) => {
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2 + (Math.random() - .5) * .25;
+        const sp = 2.0 + Math.random() * 4.4;
+        particles.push({
+          x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+          r: 2.4 + Math.random() * 3.2, a: 1, g: 0.075,
+          star: i % 2 === 0, rot: ang, c: activeColor(i)
+        });
+      }
+      ripples.push({ x, y, r: 4, dr: 3.8, a: 0.95, w: 2.6, c: activeColor(0) });
+      ripples.push({ x, y, r: 1, dr: 2.4, a: 0.72, w: 1.6, c: activeColor(2) });
     };
     const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+
     addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      drops.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * .8, vy: (Math.random() - .5) * .8 - .3, r: 3.2 + Math.random() * 2.8, a: .72, c: pickColor() });
-      if (drops.length > 42) drops.shift();
+      if (e.pointerType === 'touch' || curFx === 'off') return;
+      mx = e.clientX; my = e.clientY;
+      if (hx < -100) { hx = mx; hy = my; }
+      hue += 0.45; mvTick++;
+      if (['all','comet','neon','aurora','rgb','halo'].includes(curFx)) {
+        trail.push({ x: mx, y: my, a: 1, c: activeColor(0), w: curFx === 'aurora' ? 16 : (curFx === 'comet' ? 11 : 7) });
+        if (trail.length > (curFx === 'aurora' ? 32 : 24)) trail.shift();
+      }
+      if (curFx === 'all' || curFx === 'metal') {
+        orbs.push({ x: mx, y: my, vx: (Math.random() - .5) * .7, vy: (Math.random() - .5) * .7 - .2, r: curFx === 'metal' ? (6 + Math.random() * 6) : (3.5 + Math.random() * 3.5), a: .88, c: curFx === 'metal' ? '#e8f0fc' : activeColor(1) });
+        if (orbs.length > 26) orbs.shift();
+      }
+      if (curFx === 'all' || curFx === 'sparkle' || curFx === 'rgb') {
+        if (mvTick % 2 === 0) spawnStar(mx, my, curFx === 'sparkle' ? 2.2 : 1.4, curFx === 'sparkle' ? 2 : 1);
+      }
+      if (curFx === 'ripple' && mvTick % 5 === 0) {
+        ripples.push({ x: mx, y: my, r: 3, dr: 2.2, a: .72, w: 1.8, c: activeColor(mvTick) });
+      }
+      if (curFx === 'burst' && mvTick % 4 === 0) {
+        spawnStar(mx, my, 1.8, 1);
+      }
+      if (curFx === 'glitch' || (curFx === 'all' && mvTick % 6 === 0)) {
+        const chars = '01◆◇⚡✦*';
+        glitches.push({
+          x: mx + (Math.random() - .5) * 18, y: my + (Math.random() - .5) * 18,
+          vx: (Math.random() - .5) * 1.2, vy: 0.4 + Math.random() * 1.8,
+          sz: 5 + Math.random() * 7, ch: Math.random() > .45 ? chars[Math.floor(Math.random() * chars.length)] : null,
+          a: .92, c: activeColor(mvTick)
+        });
+        if (glitches.length > 34) glitches.shift();
+      }
       kick();
     }, { passive: true });
+
     addEventListener('pointerdown', (e) => {
-      ripples.push({ x: e.clientX, y: e.clientY, r: 4, a: .82, c: pickColor() });
+      if (curFx === 'off') return;
+      hue += 1.2;
+      if (curFx === 'burst' || curFx === 'all' || curFx === 'sparkle' || curFx === 'rgb') spawnBurst(e.clientX, e.clientY, curFx === 'burst' ? 22 : 14);
+      else if (curFx === 'neon') {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, dr: 4.5, a: 1, w: 3, c: '#00f6ff' });
+        ripples.push({ x: e.clientX, y: e.clientY, r: 2, dr: 2.8, a: .9, w: 2, c: '#ff2ab9' });
+      } else if (curFx === 'metal') {
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2, sp = 1.6 + Math.random() * 2.8;
+          orbs.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 5 + Math.random() * 5, a: 1, c: '#eef4ff' });
+        }
+      } else {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, dr: 3.4, a: .95, w: 2.4, c: activeColor(0) });
+      }
       kick();
     }, { passive: true });
+
+    const drawStarShape = (x, y, r, rot) => {
+      cx.save();
+      cx.translate(x, y); cx.rotate(rot);
+      cx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.34;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) cx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else cx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      cx.closePath(); cx.fill();
+      cx.restore();
+    };
+
     const loop = () => {
       cx.clearRect(0, 0, W, H);
-      for (let i = drops.length - 1; i >= 0; i--) {
-        const d = drops[i];
-        d.x += d.vx; d.y += d.vy; d.r *= 0.965; d.a -= 0.024;
-        if (d.a <= 0.01) { drops.splice(i, 1); continue; }
-        cx.globalAlpha = d.a;
-        cx.fillStyle = d.c;
-        cx.shadowBlur = 14; cx.shadowColor = d.c;
-        cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, Math.PI * 2); cx.fill();
+      // Tapered luminous ribbon (Comet / Neon / Aurora / RGB / All Combo)
+      if (trail.length > 1) {
+        for (let i = 1; i < trail.length; i++) {
+          const p0 = trail[i - 1], p1 = trail[i], frac = i / trail.length;
+          cx.globalAlpha = p1.a * frac * (curFx === 'aurora' ? 0.55 : 0.85);
+          cx.strokeStyle = p1.c;
+          cx.lineWidth = Math.max(1, p1.w * frac);
+          cx.lineCap = 'round';
+          cx.shadowBlur = curFx === 'aurora' ? 24 : 16;
+          cx.shadowColor = p1.c;
+          cx.beginPath(); cx.moveTo(p0.x, p0.y); cx.lineTo(p1.x, p1.y); cx.stroke();
+        }
+        // Bright molten comet head
+        const head = trail[trail.length - 1];
+        if (curFx === 'comet' || curFx === 'all' || curFx === 'neon') {
+          cx.globalAlpha = head.a;
+          cx.fillStyle = '#fff';
+          cx.shadowBlur = 22; cx.shadowColor = head.c;
+          cx.beginPath(); cx.arc(head.x, head.y, curFx === 'comet' ? 5.5 : 4, 0, Math.PI * 2); cx.fill();
+        }
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].a -= curFx === 'aurora' ? 0.032 : 0.052;
+          if (trail[i].a <= 0.02) trail.splice(i, 1);
+        }
       }
+
+      // Glossy Liquid Metal mercury orbs
+      for (let i = orbs.length - 1; i >= 0; i--) {
+        const o = orbs[i];
+        o.x += o.vx; o.y += o.vy; o.r *= 0.965; o.a -= 0.024;
+        if (o.a <= 0.02 || o.r < 0.8) { orbs.splice(i, 1); continue; }
+        cx.globalAlpha = o.a;
+        const g = cx.createRadialGradient(o.x - o.r * 0.35, o.y - o.r * 0.35, o.r * 0.1, o.x, o.y, o.r);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.55, o.c);
+        g.addColorStop(1, 'rgba(30,40,62,0.55)');
+        cx.fillStyle = g;
+        cx.shadowBlur = 14; cx.shadowColor = o.c;
+        cx.beginPath(); cx.arc(o.x, o.y, o.r, 0, Math.PI * 2); cx.fill();
+      }
+
+      // Twinkling sparkles & firework burst particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.rot += 0.08; p.a -= 0.022;
+        if (p.a <= 0.02) { particles.splice(i, 1); continue; }
+        cx.globalAlpha = p.a;
+        cx.fillStyle = p.c;
+        cx.shadowBlur = 14; cx.shadowColor = p.c;
+        if (p.star) drawStarShape(p.x, p.y, p.r * 1.35, p.rot);
+        else { cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill(); }
+      }
+
+      // Expanding concentric ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const p = ripples[i];
-        p.r += 2.8; p.a -= 0.028;
-        if (p.a <= 0.01) { ripples.splice(i, 1); continue; }
+        p.r += (p.dr || 3.0); p.a -= 0.026;
+        if (p.a <= 0.02) { ripples.splice(i, 1); continue; }
         cx.globalAlpha = p.a;
-        cx.strokeStyle = p.c; cx.lineWidth = 2;
-        cx.shadowBlur = 16; cx.shadowColor = p.c;
+        cx.strokeStyle = p.c; cx.lineWidth = p.w || 2.2;
+        cx.shadowBlur = 18; cx.shadowColor = p.c;
         cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.stroke();
       }
+
+      // Digital Glitch / Matrix neon trails
+      for (let i = glitches.length - 1; i >= 0; i--) {
+        const g = glitches[i];
+        g.x += g.vx; g.y += g.vy; g.a -= 0.036;
+        if (g.a <= 0.02) { glitches.splice(i, 1); continue; }
+        cx.globalAlpha = g.a;
+        cx.fillStyle = g.c;
+        cx.shadowBlur = 12; cx.shadowColor = g.c;
+        if (g.ch) { cx.font = 'bold ' + Math.round(g.sz + 5) + 'px ui-monospace,monospace'; cx.fillText(g.ch, g.x, g.y); }
+        else cx.fillRect(g.x, g.y, g.sz, g.sz * 0.65);
+      }
+
+      // Spring-lagged magnetic Halo Ring / Neon Crosshair
+      if (mx > -50 && ['halo','neon','all'].includes(curFx)) {
+        hx += (mx - hx) * 0.16; hy += (my - hy) * 0.16;
+        const rad = curFx === 'halo' ? 24 : (curFx === 'neon' ? 18 : 15);
+        const col = activeColor(1);
+        cx.globalAlpha = curFx === 'halo' ? 0.78 : 0.45;
+        cx.strokeStyle = col; cx.lineWidth = curFx === 'halo' ? 2.4 : 1.6;
+        cx.shadowBlur = 20; cx.shadowColor = col;
+        cx.beginPath(); cx.arc(hx, hy, rad, 0, Math.PI * 2); cx.stroke();
+        if (curFx === 'halo') {
+          cx.globalAlpha = 0.2;
+          cx.fillStyle = col;
+          cx.beginPath(); cx.arc(hx, hy, rad * 0.6, 0, Math.PI * 2); cx.fill();
+        }
+      }
+
       cx.globalAlpha = 1; cx.shadowBlur = 0;
-      if (drops.length || ripples.length) requestAnimationFrame(loop);
+      const haloMoving = mx > -50 && ['halo','neon','all'].includes(curFx) && (Math.abs(mx - hx) > 0.4 || Math.abs(my - hy) > 0.4);
+      if (trail.length || orbs.length || particles.length || ripples.length || glitches.length || haloMoving) requestAnimationFrame(loop);
       else running = false;
     };
   }
