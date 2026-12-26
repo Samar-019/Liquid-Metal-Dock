@@ -189,40 +189,93 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}#previews{height:auto}}
 /* Rounded Liquid Metal Icon + Multi-colour Rainbow, Neon, RGB & Aurora animations */
+:root{--lmd-grad:linear-gradient(135deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);--lmd-glow:rgba(0,229,255,.32);--lmd-glow2:rgba(255,59,141,.28)}
+body[data-lmd-theme="neon"]{--lmd-grad:linear-gradient(135deg,#00f6ff,#ff2ab9,#9842ff,#00f6ff);--lmd-glow:rgba(0,246,255,.42);--lmd-glow2:rgba(255,42,185,.36)}
+body[data-lmd-theme="rgb"]{--lmd-grad:linear-gradient(135deg,#ff1f4b,#00f06a,#2196ff,#ff1f4b);--lmd-glow:rgba(0,240,106,.38);--lmd-glow2:rgba(33,150,255,.36)}
+body[data-lmd-theme="aurora"]{--lmd-grad:linear-gradient(135deg,#20eea8,#30d2fa,#8a60ff,#ff5cc6,#20eea8);--lmd-glow:rgba(32,238,168,.38);--lmd-glow2:rgba(138,96,255,.34)}
+body[data-lmd-theme="metal"]{--lmd-grad:linear-gradient(135deg,#ffffff,#8c99ad,#e5ecf7,#465063,#ffffff);--lmd-glow:rgba(220,235,255,.32);--lmd-glow2:rgba(140,158,190,.28)}
 @keyframes lmdRgbFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes lmdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes lmdAura{0%,100%{opacity:.55;filter:hue-rotate(0deg) blur(18px)}50%{opacity:.95;filter:hue-rotate(180deg) blur(22px)}}
-.lmd-hero-icon{position:relative;width:104px;height:104px;margin:0 auto 18px;border-radius:30px;padding:3px;background:linear-gradient(135deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.6s ease-in-out infinite;box-shadow:0 16px 46px rgba(0,229,255,.32),0 0 36px rgba(255,59,141,.28)}
-.lmd-hero-icon::before{content:"";position:absolute;inset:-8px;border-radius:36px;background:linear-gradient(135deg,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d,#ffbe0b);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
+@keyframes lmdAura{0%,100%{opacity:.55;filter:hue-rotate(0deg) blur(18px)}50%{opacity:.95;filter:hue-rotate(140deg) blur(22px)}}
+@keyframes lmdFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#lmd-scroll-bar{position:fixed;top:0;left:0;height:3.5px;width:0%;z-index:80;pointer-events:none;background:var(--lmd-grad);background-size:300% 100%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 14px var(--lmd-glow),0 0 24px var(--lmd-glow2);transition:width .08s linear}
+#lmd-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+.lmd-hud{position:fixed;top:16px;right:18px;z-index:65;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:rgba(12,15,26,.68);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 24px var(--lmd-glow)}
+.lmd-hud button,.lmd-hud a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#f4f7ff;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .25s,transform .25s}
+.lmd-hud button:hover,.lmd-hud a:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.lmd-hud .dot{width:8px;height:8px;border-radius:50%;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 3s linear infinite;box-shadow:0 0 10px var(--lmd-glow)}
+.lmd-hero-icon{position:relative;width:104px;height:104px;margin:0 auto 18px;border-radius:30px;padding:3px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.6s ease-in-out infinite;box-shadow:0 16px 46px var(--lmd-glow),0 0 36px var(--lmd-glow2);cursor:pointer;transition:transform .35s var(--ease)}
+.lmd-hero-icon:hover{transform:scale(1.08) rotate(-2deg)}
+.lmd-hero-icon::before{content:"";position:absolute;inset:-9px;border-radius:36px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
 .lmd-hero-icon img{width:100%;height:100%;display:block;border-radius:27px;object-fit:cover}
 .lmd-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;padding:0 16px}
-.lmd-pill{padding:6px 15px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(16,20,34,.72);border:1.5px solid transparent;background-image:linear-gradient(rgba(16,20,34,.82),rgba(16,20,34,.82)),linear-gradient(120deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 4.5s linear infinite;box-shadow:0 4px 18px rgba(0,229,255,.18)}
+.lmd-pill{padding:7px 17px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(16,20,34,.72);border:1.5px solid transparent;background-image:linear-gradient(rgba(16,20,34,.84),rgba(16,20,34,.84)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 4.5s linear infinite;box-shadow:0 4px 18px var(--lmd-glow);transition:transform .3s var(--ease),box-shadow .3s}
+.lmd-pill:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 26px var(--lmd-glow),0 0 22px var(--lmd-glow2)}
+.lmd-pill[aria-pressed="true"]{background-image:var(--lmd-grad),var(--lmd-grad);color:#080b12;font-weight:700;box-shadow:0 0 26px var(--lmd-glow),0 0 36px var(--lmd-glow2)}
 #lmd-effects{padding:150px 0 130px;background:radial-gradient(ellipse at 20% 20%,rgba(43,227,162,.16),transparent 46%),radial-gradient(ellipse at 82% 28%,rgba(139,92,246,.22),transparent 48%),radial-gradient(ellipse at 50% 85%,rgba(255,59,141,.16),transparent 52%),var(--ink);overflow:clip}
 #lmd-effects .lmd-sub{margin-top:18px;font-size:19px;color:#d6dced}
-.lmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
-.lmd-card{position:relative;border-radius:26px;padding:3px;background:linear-gradient(135deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:320% 320%;animation:lmdRgbFlow 6s linear infinite;transition:transform .45s var(--ease),box-shadow .45s var(--ease);box-shadow:0 18px 46px rgba(0,0,0,.45)}
-.lmd-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 62px rgba(0,229,255,.26),0 0 40px rgba(255,59,141,.22)}
+.lmd-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:34px 0 0}
+.lmd-stat{border-radius:20px;padding:18px 14px;text-align:center;background:rgba(20,24,38,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);transition:transform .35s var(--ease),border-color .3s}
+.lmd-stat:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.36)}
+.lmd-stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.03em;background:var(--lmd-grad);background-size:280% 280%;animation:lmdRgbFlow 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lmd-stat span{font-size:12.5px;color:#c0cae2;font-weight:500}
+.lmd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;perspective:1200px}
+.lmd-card{position:relative;border-radius:26px;padding:3px;background:var(--lmd-grad);background-size:320% 320%;animation:lmdRgbFlow 6s linear infinite;transition:transform .28s ease-out,box-shadow .35s var(--ease);box-shadow:0 18px 46px rgba(0,0,0,.45);cursor:zoom-in;transform-style:preserve-3d;will-change:transform}
+.lmd-card:hover{box-shadow:0 26px 68px var(--lmd-glow),0 0 44px var(--lmd-glow2)}
 .lmd-card-in{border-radius:23px;overflow:hidden;background:rgba(14,18,30,.94);padding:16px;height:100%;display:flex;flex-direction:column;gap:12px}
-.lmd-card img{width:100%;height:auto;display:block;border-radius:16px;object-fit:cover}
-.lmd-card b{font-size:17px;font-weight:600;color:#f6f8ff}
+.lmd-card img{width:100%;height:auto;display:block;border-radius:16px;object-fit:cover;transition:transform .5s var(--ease)}
+.lmd-card:hover img{transform:scale(1.02)}
+.lmd-card b{font-size:17px;font-weight:600;color:#f6f8ff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lmd-card b::after{content:"↗";font-size:13px;opacity:.65}
 .lmd-card span{font-size:14px;color:#b8c4de}
 .lmd-card.wide{grid-column:span 2}
-.lmd-divider{height:4px;border-radius:99px;margin:28px auto 0;max-width:720px;background:linear-gradient(90deg,#ff3b8d,#ffbe0b,#2be3a2,#00e5ff,#8b5cf6,#ff3b8d);background-size:300% 100%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 20px rgba(0,229,255,.35)}
-#top .get{background:linear-gradient(135deg,#fff,#e8f4ff);box-shadow:0 0 0 2px rgba(255,255,255,.2),0 10px 36px rgba(43,227,162,.28),0 0 28px rgba(139,92,246,.28)}
-@media(max-width:860px){.lmd-grid{grid-template-columns:minmax(0,1fr)}.lmd-card.wide{grid-column:auto}}
+.lmd-divider{height:4px;border-radius:99px;margin:28px auto 0;max-width:720px;background:var(--lmd-grad);background-size:300% 100%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 20px var(--lmd-glow)}
+.lmd-dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.lmd-dl-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:20px;background:#f4f6fa;border:1.5px solid #e1e5ee;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.lmd-dl-card:hover{transform:translateY(-3px);border-color:#93c5fd;box-shadow:0 12px 30px rgba(10,20,40,.08)}
+.lmd-dl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lmd-dl-top a{font-weight:700;font-size:16px;color:#0a0a0b;text-decoration:none}
+.lmd-dl-top a:hover{text-decoration:underline}
+.lmd-dl-meta{font-size:13px;color:#525866}
+.lmd-copy-btn{padding:5px 11px;border-radius:999px;border:1px solid #cbd2e1;background:#fff;color:#111;font-size:12px;font-weight:600;transition:background .2s,color .2s}
+.lmd-copy-btn:hover{background:#0a0a0b;color:#fff}
+.lmd-sha{font:11.5px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:#475063;word-break:break-all;background:#e9edf5;padding:7px 9px;border-radius:10px}
+#lmd-lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,8,16,.86);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s;cursor:zoom-out}
+#lmd-lightbox.open{opacity:1;visibility:visible;transition:opacity .28s}
+#lmd-lightbox .lmd-lb-frame{max-width:min(1040px,94vw);max-height:88vh;padding:3px;border-radius:24px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 60px var(--lmd-glow);cursor:default}
+#lmd-lightbox img{display:block;max-width:100%;max-height:calc(88vh - 56px);border-radius:21px;background:#0b0e18}
+#lmd-lightbox p{padding:10px 14px 8px;color:#edf2ff;font-size:14px;font-weight:600;text-align:center;background:#0b0e18;border-radius:0 0 21px 21px;margin-top:-4px}
+#lmd-toast{position:fixed;left:50%;bottom:96px;z-index:110;transform:translate(-50%,16px);padding:10px 18px;border-radius:999px;background:rgba(12,16,28,.92);color:#fff;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px var(--lmd-glow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#lmd-toast.show{opacity:1;transform:translate(-50%,0)}
+#top .get{background:linear-gradient(135deg,#fff,#e8f4ff);box-shadow:0 0 0 2px rgba(255,255,255,.22),0 12px 38px var(--lmd-glow),0 0 28px var(--lmd-glow2)}
+@media(max-width:860px){.lmd-grid,.lmd-dl-grid{grid-template-columns:minmax(0,1fr)}.lmd-card.wide{grid-column:auto}.lmd-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.lmd-hud{top:10px;right:10px;padding:4px}.lmd-hud button,.lmd-hud a{height:30px;padding:0 10px;font-size:11.5px}.lmd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-<body>
+<body data-lmd-theme="rainbow">
 <a id="skip" href="#download">Skip to the download</a>
+<div id="lmd-scroll-bar" aria-hidden="true"></div>
+<canvas id="lmd-fx-canvas" aria-hidden="true"></canvas>
+<div class="lmd-hud" role="toolbar" aria-label="Quick site controls">
+  <button type="button" id="lmd-mode-btn" title="Switch live colour theme"><span class="dot"></span><span id="lmd-mode-label">Rainbow</span></button>
+  <button type="button" id="lmd-sfx-btn" aria-pressed="true" title="Toggle liquid click sounds">Sound: On</button>
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock" target="_blank" rel="noopener">GitHub ★</a>
+</div>
 <canvas id="sea" aria-hidden="true"></canvas>
 
 <main>
 <section id="top" data-name="Liquid Metal Dock">
-  <div class="lmd-hero-icon"><img src="icon.png" alt="Liquid Metal Dock rounded icon"></div>
+  <div class="lmd-hero-icon" id="lmd-icon-cycle" title="Click to cycle effect mode"><img src="icon.png" alt="Liquid Metal Dock rounded icon"></div>
   <h1 id="word" aria-label="Liquid Metal Dock"></h1>
-  <p>A liquid taskbar, live wallpapers, animated cursors and click sounds.<br>Try it: run your mouse along the bar below.</p>
-  <div class="lmd-pills"><span class="lmd-pill">Rainbow</span><span class="lmd-pill">Neon</span><span class="lmd-pill">RGB</span><span class="lmd-pill">Aurora</span><span class="lmd-pill">Liquid Metal</span></div>
-  <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+  <p>A liquid taskbar, live wallpapers, animated cursors and click sounds.<br>Click a colour mode below or run your mouse across the screen.</p>
+  <div class="lmd-pills" role="group" aria-label="Choose live colour effect">
+    <button type="button" class="lmd-pill" data-theme="rainbow" aria-pressed="true">Rainbow</button>
+    <button type="button" class="lmd-pill" data-theme="neon" aria-pressed="false">Neon</button>
+    <button type="button" class="lmd-pill" data-theme="rgb" aria-pressed="false">RGB</button>
+    <button type="button" class="lmd-pill" data-theme="aurora" aria-pressed="false">Aurora</button>
+    <button type="button" class="lmd-pill" data-theme="metal" aria-pressed="false">Liquid Metal</button>
+  </div>
+  <a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download v2.0.0</a>
 </section>
 
 <section id="previews" data-name="Previews">
@@ -238,7 +291,14 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
 <section id="lmd-effects" aria-label="Animated effects and live previews">
   <div class="in">
     <h2>Rainbow, Neon, RGB and Aurora</h2>
-    <p class="lmd-sub">Every preview, short, and icon wraps rounded liquid metal glass inside living multi-colour spectral glow.</p>
+    <p class="lmd-sub">Every preview, short, and icon wraps rounded liquid metal glass inside living multi-colour spectral glow. Click any card to view full-screen.</p>
+    <div class="lmd-stats">
+      <div class="lmd-stat"><b>v2.0.0</b><span>Latest Release</span></div>
+      <div class="lmd-stat"><b data-count="30" data-suf="+">30+</b><span>Dock Widgets</span></div>
+      <div class="lmd-stat"><b data-count="17">17</b><span>Live Wallpapers</span></div>
+      <div class="lmd-stat"><b data-count="27">27</b><span>Animated Cursors</span></div>
+      <div class="lmd-stat"><b data-count="24">24</b><span>Click Sounds</span></div>
+    </div>
     <div class="lmd-divider"></div>
     <div class="lmd-grid">
       <div class="lmd-card wide"><div class="lmd-card-in"><img src="screenshots/hero-banner.gif" alt="Liquid Metal Dock animated banner"><b>Animated Banner &amp; Effect Pills</b><span>Floating rounded Liquid Metal icon with Rainbow, Neon, RGB &amp; Aurora spectral halo.</span></div></div>
@@ -305,6 +365,28 @@ footer{margin-top:90px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;j
     <div class="row"><a class="get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>Download for Windows</a>
     <p>Free, for 64-bit Windows 11, and it shows on every monitor. One small file, no account. It downloads straight from <a href="https://github.com/Samar-019/Liquid-Metal-Dock">its GitHub page</a>.</p></div>
     <p id="msg" role="status"></p>
+    <div class="lmd-dl-grid">
+      <div class="lmd-dl-card">
+        <div class="lmd-dl-top"><a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe">LiquidMetalDock-Setup.exe</a><button type="button" class="lmd-copy-btn" data-copy="2531FF498A67744CF53863D2408BB7E7050AABC0E77E964590BBC7FDB50CEF05">Copy SHA-256</button></div>
+        <div class="lmd-dl-meta">Recommended installer wizard &bull; 1.71 MB &bull; Per-user, no admin needed</div>
+        <div class="lmd-sha">2531FF498A67744CF53863D2408BB7E7050AABC0E77E964590BBC7FDB50CEF05</div>
+      </div>
+      <div class="lmd-dl-card">
+        <div class="lmd-dl-top"><a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe">LiquidMetalDock-Portable.exe</a><button type="button" class="lmd-copy-btn" data-copy="36F1DB28A956115794B53E35FBCAFA2DBF6B9C87B88418E9BE755C64D2C98A3B">Copy SHA-256</button></div>
+        <div class="lmd-dl-meta">Portable single-file executable &bull; 1.35 MB &bull; Run anywhere</div>
+        <div class="lmd-sha">36F1DB28A956115794B53E35FBCAFA2DBF6B9C87B88418E9BE755C64D2C98A3B</div>
+      </div>
+      <div class="lmd-dl-card">
+        <div class="lmd-dl-top"><a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip">LiquidMetalDock-Installer.zip</a><button type="button" class="lmd-copy-btn" data-copy="D4E7048BC140C884C160BA9B29CA884C3F077EF55437C4146F3CBD9520FE2E99">Copy SHA-256</button></div>
+        <div class="lmd-dl-meta">Zipped installer bundle &bull; 1.21 MB &bull; Setup + Portable + README</div>
+        <div class="lmd-sha">D4E7048BC140C884C160BA9B29CA884C3F077EF55437C4146F3CBD9520FE2E99</div>
+      </div>
+      <div class="lmd-dl-card">
+        <div class="lmd-dl-top"><a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip">LiquidMetalDock-Source.zip</a><button type="button" class="lmd-copy-btn" data-copy="02E691334DFF895A459329814D6B25149B38F95BC642876C7E5E3FE843173D9A">Copy SHA-256</button></div>
+        <div class="lmd-dl-meta">Clean source code archive &bull; 508 KB &bull; Build with build.ps1</div>
+        <div class="lmd-sha">02E691334DFF895A459329814D6B25149B38F95BC642876C7E5E3FE843173D9A</div>
+      </div>
+    </div>
     <ol>
       <li><b>Download LiquidMetalDock-Setup.exe</b>Press the button above. It installs Liquid Metal Dock cleanly and lands in your Downloads folder.</li>
       <li><b>Open it</b>It's a new app without a paid signature, so Windows may show a blue warning. If you're happy to run it, choose More info, then Run anyway.</li>
@@ -772,6 +854,180 @@ function frame(ms) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+}
+</script>
+<div id="lmd-lightbox" role="dialog" aria-modal="true" aria-label="Preview viewer"><div class="lmd-lb-frame"><img alt=""><p></p></div></div>
+<div id="lmd-toast" role="status" aria-live="polite"></div>
+<script>
+{
+  const calmFx = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const themes = [
+    ['rainbow', 'Rainbow', ['#ff3b8d','#ffbe0b','#2be3a2','#00e5ff','#8b5cf6']],
+    ['neon', 'Neon', ['#00f6ff','#ff2ab9','#9842ff','#46e6ff']],
+    ['rgb', 'RGB', ['#ff1f4b','#00f06a','#2196ff']],
+    ['aurora', 'Aurora', ['#20eea8','#30d2fa','#8a60ff','#ff5cc6']],
+    ['metal', 'Liquid Metal', ['#ffffff','#c2cde0','#7d8aa0']]
+  ];
+  let themeIdx = 0, sfxOn = true, audioCtx = null;
+  const toastEl = document.getElementById('lmd-toast');
+  let toastTimer = null;
+  const showToast = (msg) => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+  };
+  const playChime = (freq = 540) => {
+    if (!sfxOn || calmFx) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), now = audioCtx.currentTime;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, now);
+      o.frequency.exponentialRampToValueAtTime(freq * 1.48, now + 0.085);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.055, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.16);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.17);
+    } catch {}
+  };
+  const applyTheme = (id, quiet) => {
+    const idx = themes.findIndex(x => x[0] === id);
+    if (idx < 0) return;
+    themeIdx = idx;
+    document.body.dataset.lmdTheme = id;
+    document.getElementById('lmd-mode-label').textContent = themes[idx][1];
+    document.querySelectorAll('.lmd-pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === id ? 'true' : 'false'));
+    if (!quiet) { playChime(440 + idx * 65); showToast('Effect mode: ' + themes[idx][1]); }
+  };
+  document.querySelectorAll('.lmd-pill').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+  document.getElementById('lmd-mode-btn').addEventListener('click', () => applyTheme(themes[(themeIdx + 1) % themes.length][0]));
+  document.getElementById('lmd-icon-cycle').addEventListener('click', () => applyTheme(themes[(themeIdx + 1) % themes.length][0]));
+  document.getElementById('lmd-sfx-btn').addEventListener('click', (e) => {
+    sfxOn = !sfxOn;
+    e.currentTarget.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
+    e.currentTarget.textContent = sfxOn ? 'Sound: On' : 'Sound: Off';
+    if (sfxOn) playChime(620);
+  });
+
+  // Scroll progress neon bar
+  const sbar = document.getElementById('lmd-scroll-bar');
+  const updBar = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    sbar.style.width = Math.min(100, (scrollY / max) * 100).toFixed(2) + '%';
+  };
+  addEventListener('scroll', updBar, { passive: true }); updBar();
+
+  // Animated stats count-up
+  const stats = document.querySelectorAll('.lmd-stat b[data-count]');
+  if (!calmFx && stats.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, end = +el.dataset.count, suf = el.dataset.suf || '', tStart = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - tStart) / 900);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.4 });
+    stats.forEach(s => io.observe(s));
+  }
+
+  // 3D tilt hover & fullscreen lightbox on preview cards
+  const lb = document.getElementById('lmd-lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+  const closeLb = () => lb.classList.remove('open');
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  document.querySelectorAll('.lmd-card').forEach(card => {
+    if (!calmFx) {
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-5px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    }
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img'), title = card.querySelector('b');
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbCap.textContent = title ? title.textContent : img.alt;
+      lb.classList.add('open');
+      playChime(580);
+    });
+  });
+
+  // One-click SHA-256 copy buttons
+  document.querySelectorAll('.lmd-copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        playChime(690);
+        showToast('SHA-256 checksum copied');
+        setTimeout(() => btn.textContent = orig, 1400);
+      } catch {
+        showToast('Copy failed — select checksum manually');
+      }
+    });
+  });
+
+  // Lightweight Rainbow / Neon / RGB / Aurora cursor droplets & click ripples
+  if (!calmFx) {
+    const cv = document.getElementById('lmd-fx-canvas'), cx = cv.getContext('2d');
+    const drops = [], ripples = [];
+    let W = 0, H = 0, running = false, hue = 0;
+    const fit = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    fit(); addEventListener('resize', fit);
+    const pickColor = () => {
+      const pal = themes[themeIdx][2];
+      return pal[Math.floor((hue += 0.35) % pal.length)];
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      drops.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * .8, vy: (Math.random() - .5) * .8 - .3, r: 3.2 + Math.random() * 2.8, a: .72, c: pickColor() });
+      if (drops.length > 42) drops.shift();
+      kick();
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+      ripples.push({ x: e.clientX, y: e.clientY, r: 4, a: .82, c: pickColor() });
+      kick();
+    }, { passive: true });
+    const loop = () => {
+      cx.clearRect(0, 0, W, H);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.x += d.vx; d.y += d.vy; d.r *= 0.965; d.a -= 0.024;
+        if (d.a <= 0.01) { drops.splice(i, 1); continue; }
+        cx.globalAlpha = d.a;
+        cx.fillStyle = d.c;
+        cx.shadowBlur = 14; cx.shadowColor = d.c;
+        cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, Math.PI * 2); cx.fill();
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i];
+        p.r += 2.8; p.a -= 0.028;
+        if (p.a <= 0.01) { ripples.splice(i, 1); continue; }
+        cx.globalAlpha = p.a;
+        cx.strokeStyle = p.c; cx.lineWidth = 2;
+        cx.shadowBlur = 16; cx.shadowColor = p.c;
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.stroke();
+      }
+      cx.globalAlpha = 1; cx.shadowBlur = 0;
+      if (drops.length || ripples.length) requestAnimationFrame(loop);
+      else running = false;
+    };
+  }
 }
 </script>
 </body>
