@@ -181,14 +181,16 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 ## Checksums (SHA-256)
 
-Verify your `v2.4.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
+Verify your `v2.4.1` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`), `SHA256SUMS.txt`, or `gh attestation verify <file> -R Samar-019/Liquid-Metal-Dock`:
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-Setup.exe` | 1,743,360 bytes | `CB6823F6418F2224D4DD578338D58A0554E3F3C696F1022059796CBBE2D42863` |
-| `LiquidMetalDock-Portable.exe` | 1,380,352 bytes | `C44511912D549DB84D2C67808204D80B7360E0405600B348687BB5A66F25EDFF` |
-| `LiquidMetalDock-Installer.zip` | 1,233,674 bytes | `DCCAB8F1B61F3F28EE651B2EF7F393E04D5347AC9114D8ED72B5137778EFE2C2` |
-| `LiquidMetalDock-Source.zip` | 512,670 bytes | `E8853EA7FE701967EFD8A15152E08630EC27D1DF18ED1ECA0B4F608E1F27770A` |
+| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | 2,667,788 bytes | `765FD621DA3BB542576BCABCDDD81D269D4575D623FA59C4D69E27151B6ACE4A` |
+| `LiquidMetalDock-Setup.exe` | 1,745,408 bytes | `C012246ADD2910138376C380366D77EE376F2F95AEAEA76BAFCDDFD306499FD0` |
+| `LiquidMetalDock-Portable.exe` | 1,381,888 bytes | `A13F118BA42075B7DBDB03F767ED56F8911EB2CD0F62FADA5EC39788D11210CD` |
+| `LiquidMetalDock-Installer.zip` | 3,333,464 bytes | `F81F1E4AB465A923301EB393D7F21B25BEDAABE7D0CC69FED8EC74D4BAF6A842` |
+| `LiquidMetalDock-Source.zip` | 1,114,293 bytes | `D7C8EC62A9C693FB5CBFEA91D30693BEDFD823ACA0FC03C5CB282C264236956F` |
+| `SHA256SUMS.txt` | 477 bytes | `676BEA2A06B1D7EC8E4E318BC7B3AAC53C35724824E0E28203BF615EA397A9E7` |
 
 ## Project Docs
 

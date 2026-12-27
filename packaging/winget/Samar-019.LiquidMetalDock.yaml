@@ -28,7 +28,7 @@ Scope: user
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.1/LiquidMetalDock-Setup.exe
-    InstallerSha256: CB6823F6418F2224D4DD578338D58A0554E3F3C696F1022059796CBBE2D42863
+    InstallerSha256: C012246ADD2910138376C380366D77EE376F2F95AEAEA76BAFCDDFD306499FD0
     InstallerSwitches:
       Silent: /S
       SilentWithProgress: /S
