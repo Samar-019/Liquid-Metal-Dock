@@ -12,7 +12,7 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
   - Upgraded `Uninstall.xaml`, `Setup.Confirm`, and `Setup.Remove` to replace `MessageBox` dialogs with a full in-window confirm → 4-step live progress → completion flow (with optional `--keep` settings preservation).
   - Added `Uninstall Liquid Metal Dock…` to the dock right-click menu and updated `Settings > General > Uninstall` description.
   - Embedded `LiquidMetalDock.ico` into `LiquidMetalDock.exe` (`build.ps1`) for crisp high-DPI icons in `Portable.exe` and the main app.
-- **Removed Inno Setup (`LiquidMetalDock-InnoSetup.exe`, `packaging/inno/`):** Completely removed the Inno Setup installer and build steps in favor of the unified modern `LiquidMetalDock-Setup.exe` installer &amp; uninstaller.
+- **Removed Legacy Secondary Installer Assets:** Removed the legacy secondary installer build and related workflow/doc references in favor of the unified modern `LiquidMetalDock-Setup.exe` installer &amp; uninstaller.
 - **Repo Maintenance:** Updated `.github/workflows/release.yml` default `workflow_dispatch` tag, `README.md` install step instructions, and `docs/sitemap.xml` `<lastmod>`.
 
 ## [v2.4.2] — 2026-12-27
@@ -27,7 +27,6 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
   - Replaced `MessageBox` dialogs with in-window 4-step live progress tracking, inline error banner with Retry, and a clean completion card (`Open folder` / `Launch` / `Close`).
   - Dynamic `ScrollViewer` height clamping keeps the action footer visible above the taskbar on all screen heights.
   - Preserved silent `/S` / `--silent` installation support.
-- **Modern Dynamic Dark/Light Inno Setup Wizard (`packaging/inno/LiquidMetalDock.iss`):** Updated Inno Setup build with dynamic Windows 11 Dark/Light artwork, custom personalization page, and `[Code]` array parsing fix.
 - **Updated Setup Screenshot (`docs/screenshots/setup-wizard.png`):** Refreshed README preview to showcase the new MSIX App Installer-style setup wizard.
 
 ## [v2.4.1] — 2026-12-27
@@ -35,7 +34,6 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 ### Security &amp; Installer Hardening
 - **Complete PE Assembly Metadata (`LiquidMetalDock.cs`, `SetupWizard.cs`):** Added `AssemblyDescription`, `AssemblyCompany`, `AssemblyCopyright`, `AssemblyFileVersion`, and `AssemblyInformationalVersion` to reduce heuristic false positives on Windows.
 - **Removed `cmd.exe` Self-Delete Ping Loop (`Setup.cs`):** Replaced the hidden `cmd.exe /c for /l ... ping ... & del` uninstall cleanup with native Windows `MoveFileEx(..., MOVEFILE_DELAY_UNTIL_REBOOT)`.
-- **Standard Inno Setup Installer (`packaging/inno/LiquidMetalDock.iss`):** Added a clean standard `LiquidMetalDock-InnoSetup.exe` build alongside `Setup.exe` and `Portable.exe` to avoid embedded-EXE resource extraction.
 - **Reproducible CI Releases &amp; SLSA Provenance (`.github/workflows/release.yml`, `.github/workflows/ci.yml`):** Release assets are now compiled directly from public source on GitHub Actions `windows-latest` with `SHA256SUMS.txt` and cryptographic **GitHub Artifact Attestations** (`gh attestation verify`).
 
 ## [v2.4.0] — 2026-12-27
