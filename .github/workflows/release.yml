@@ -37,21 +37,11 @@ jobs:
         shell: powershell
         run: .\build.ps1
 
-      - name: Compile standard Inno Setup installer
-        shell: powershell
-        run: |
-          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup --no-progress -y
-          }
-          & $iscc "packaging\inno\LiquidMetalDock.iss"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
       - name: Package zip archives and SHA256SUMS.txt
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          Compress-Archive -Path dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, dist\LiquidMetalDock-InnoSetup.exe, README.md -DestinationPath dist\LiquidMetalDock-Installer.zip -Force
+          Compress-Archive -Path dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, README.md -DestinationPath dist\LiquidMetalDock-Installer.zip -Force
           $stage = Join-Path $env:TEMP "lmd-src-stage"
           if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
@@ -63,7 +53,6 @@ jobs:
           $assets = @(
             "dist\LiquidMetalDock-Setup.exe",
             "dist\LiquidMetalDock-Portable.exe",
-            "dist\LiquidMetalDock-InnoSetup.exe",
             "dist\LiquidMetalDock-Installer.zip",
             "dist\LiquidMetalDock-Source.zip"
           )
@@ -80,7 +69,6 @@ jobs:
           subject-path: |
             dist/LiquidMetalDock-Setup.exe
             dist/LiquidMetalDock-Portable.exe
-            dist/LiquidMetalDock-InnoSetup.exe
             dist/LiquidMetalDock-Installer.zip
             dist/LiquidMetalDock-Source.zip
             dist/SHA256SUMS.txt
@@ -101,7 +89,6 @@ jobs:
           gh release upload $tag `
             dist/LiquidMetalDock-Setup.exe `
             dist/LiquidMetalDock-Portable.exe `
-            dist/LiquidMetalDock-InnoSetup.exe `
             dist/LiquidMetalDock-Installer.zip `
             dist/LiquidMetalDock-Source.zip `
             dist/SHA256SUMS.txt `

@@ -2,7 +2,6 @@
 
 This folder ships ready-to-submit package manifests for **Liquid Metal Dock v2.4.3**:
 
-- **Inno Setup:** `packaging/inno/LiquidMetalDock.iss` (builds standard `LiquidMetalDock-InnoSetup.exe` in CI)
 - **Scoop:** `packaging/scoop/liquid-metal-dock.json` (uses `LiquidMetalDock-Portable.exe` with `autoupdate`)
 - **WinGet:** `packaging/winget/Samar-019.LiquidMetalDock.yaml` (singleton manifest v1.6.0 using `LiquidMetalDock-Setup.exe` with silent `/S`)
 

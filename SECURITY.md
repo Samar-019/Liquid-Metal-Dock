@@ -18,7 +18,7 @@ Get-FileHash .\LiquidMetalDock-Setup.exe -Algorithm SHA256
 Compare the output against `SHA256SUMS.txt` in the release assets and [`README.md`](README.md#checksums-sha-256). You can also cryptographically verify build provenance via GitHub Artifact Attestations:
 
 ```powershell
-gh attestation verify .\LiquidMetalDock-InnoSetup.exe -R Samar-019/Liquid-Metal-Dock
+gh attestation verify .\LiquidMetalDock-Setup.exe -R Samar-019/Liquid-Metal-Dock
 ```
 
 ### SmartScreen &amp; Antivirus False Positives

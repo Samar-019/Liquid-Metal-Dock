@@ -12,6 +12,7 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
   - Upgraded `Uninstall.xaml`, `Setup.Confirm`, and `Setup.Remove` to replace `MessageBox` dialogs with a full in-window confirm → 4-step live progress → completion flow (with optional `--keep` settings preservation).
   - Added `Uninstall Liquid Metal Dock…` to the dock right-click menu and updated `Settings > General > Uninstall` description.
   - Embedded `LiquidMetalDock.ico` into `LiquidMetalDock.exe` (`build.ps1`) for crisp high-DPI icons in `Portable.exe` and the main app.
+- **Removed Inno Setup (`LiquidMetalDock-InnoSetup.exe`, `packaging/inno/`):** Completely removed the Inno Setup installer and build steps in favor of the unified modern `LiquidMetalDock-Setup.exe` installer &amp; uninstaller.
 - **Repo Maintenance:** Updated `.github/workflows/release.yml` default `workflow_dispatch` tag, `README.md` install step instructions, and `docs/sitemap.xml` `<lastmod>`.
 
 ## [v2.4.2] — 2026-12-27
