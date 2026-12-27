@@ -75,13 +75,13 @@
 
 <table>
   <tr>
-    <td align="center" width="44%">
-      <img src="docs/screenshots/quick-settings.png" width="320" alt="Quick Settings Control Center"><br>
-      <sub><b>Quick Settings &amp; Volume Controls</b></sub>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock v2.4.3 Modern Windows 11 Installer"><br>
+      <sub><b>Modern Installer (v2.4.3) — Mica, Auto Dark/Light &amp; Customize</b></sub>
     </td>
-    <td align="center" width="56%">
-      <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.4.3)</b></sub>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/uninstaller.png" width="420" alt="Liquid Metal Dock v2.4.3 Modern Windows 11 Uninstaller"><br>
+      <sub><b>Modern Uninstaller (v2.4.3) — Clean Restore &amp; Keep Settings</b></sub>
     </td>
   </tr>
   <tr>
@@ -101,8 +101,12 @@
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="docs/screenshots/settings-general.png" width="520" alt="Settings - General"><br>
+    <td align="center" width="44%">
+      <img src="docs/screenshots/quick-settings.png" width="320" alt="Quick Settings Control Center"><br>
+      <sub><b>Quick Settings &amp; Volume Controls</b></sub>
+    </td>
+    <td align="center" width="56%">
+      <img src="docs/screenshots/settings-general.png" width="460" alt="Settings - General"><br>
       <sub><b>Settings — General &amp; Updates</b></sub>
     </td>
   </tr>
