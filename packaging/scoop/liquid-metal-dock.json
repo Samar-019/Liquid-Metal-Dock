@@ -1,12 +1,12 @@
 {
-    "version": "2.4.1",
+    "version": "2.4.2",
     "description": "Free open-source Windows 11 molten-chrome dock with 12 animated themes, Auto/Dark/Light & 6 tones, 18 live GPU wallpapers, 13 cursor FX presets, and 24 click sounds.",
     "homepage": "https://samar-019.github.io/Liquid-Metal-Dock/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.1/LiquidMetalDock-Portable.exe",
-            "hash": "A13F118BA42075B7DBDB03F767ED56F8911EB2CD0F62FADA5EC39788D11210CD",
+            "url": "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.2/LiquidMetalDock-Portable.exe",
+            "hash": "3103C10BCBF6A3C67BDE1C34C44404EE70320C3E1CB894017CC9538159B907F6",
             "bin": [
                 [
                     "LiquidMetalDock-Portable.exe",
