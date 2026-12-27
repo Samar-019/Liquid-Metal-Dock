@@ -200,35 +200,74 @@ h2{font:800 clamp(32px,4.4vw,54px)/1.08 'Mona Sans','Inter',system-ui,sans-serif
 .sec-head p{margin-top:14px;font-size:17px;color:var(--muted);line-height:1.6;text-shadow:var(--sub-shadow)}
 .divider{height:2px;max-width:1240px;margin:0 auto;border-radius:99px;background:var(--lmd-grad);background-size:300% 100%;animation:lmdRgbFlow 5s linear infinite;opacity:.45}
 
-/* Hero */
-#top{min-height:100svh;display:flex;align-items:center;padding:120px 0 116px;text-align:center}
-.hero-icon{position:relative;isolation:isolate;width:112px;height:112px;margin:0 auto 24px;border-radius:32px;padding:3px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.8s ease-in-out infinite;box-shadow:0 20px 56px var(--lmd-glow),0 0 42px var(--lmd-glow2);transition:transform .35s var(--ease)}
+/* Hero — Clean Luxury Apple / Linear Layout */
+#top{min-height:100svh;display:flex;align-items:center;padding:112px 0 104px;text-align:center}
+.hero-icon{position:relative;isolation:isolate;width:104px;height:104px;margin:0 auto 22px;border-radius:30px;padding:3px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdFloat 3.8s ease-in-out infinite;box-shadow:0 20px 56px var(--lmd-glow),0 0 42px var(--lmd-glow2);transition:transform .35s var(--ease);cursor:pointer}
 .hero-icon:hover{transform:scale(1.08) rotate(-2deg)}
-.hero-icon::before{content:"";position:absolute;inset:-10px;border-radius:40px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
-.hero-icon img{width:100%;height:100%;border-radius:29px;display:block;object-fit:cover}
-#top h1{font:800 clamp(44px,7.2vw,92px)/.98 'Mona Sans','Inter',system-ui,sans-serif;letter-spacing:-.05em;text-wrap:balance;margin-bottom:18px;filter:var(--head-shadow)}
-.hero-sub{max-width:650px;margin:0 auto;font-size:clamp(16px,1.5vw,20px);color:var(--text);opacity:.92;line-height:1.6;text-shadow:var(--sub-shadow)}
-.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
+.hero-icon::before{content:"";position:absolute;inset:-10px;border-radius:38px;background:var(--lmd-grad);background-size:300% 300%;animation:lmdRgbFlow 5s linear infinite,lmdAura 6s ease-in-out infinite;z-index:-1}
+.hero-icon img{width:100%;height:100%;border-radius:27px;display:block;object-fit:cover}
+#top h1{font:800 clamp(46px,7.6vw,96px)/.96 'Mona Sans','Inter',system-ui,sans-serif;letter-spacing:-.052em;text-wrap:balance;margin-bottom:18px;filter:var(--head-shadow)}
+.hero-sub{max-width:600px;margin:0 auto;font-size:clamp(16px,1.5vw,19.5px);color:var(--text);opacity:.9;line-height:1.62;text-shadow:var(--sub-shadow)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
 .btn-primary{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;text-decoration:none;font-size:16px;font-weight:700;color:#060810;background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 4.5s linear infinite;box-shadow:0 12px 36px var(--lmd-glow),0 0 26px var(--lmd-glow2);transition:transform .3s var(--ease),box-shadow .3s}
 .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 46px var(--lmd-glow),0 0 38px var(--lmd-glow2)}
 .btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:600;color:var(--text);background:var(--chip-bg);border:1px solid var(--border-hi);backdrop-filter:blur(16px);transition:transform .3s var(--ease),background .25s}
 .btn-ghost:hover{transform:translateY(-3px);background:var(--chip-hover)}
-.mode-tone-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:960px;margin:22px auto 0}
-.seg-group{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--panel-bg);border:1px solid var(--border-hi);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 8px 26px rgba(0,0,0,.18)}
-.seg-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;transition:background .2s,color .2s,transform .2s}
-.seg-btn:hover{color:var(--text);background:var(--chip-hover)}
-.seg-btn[aria-pressed="true"]{background:var(--lmd-grad);background-size:240% 240%;animation:lmdRgbFlow 4s linear infinite;color:#060810;font-weight:700;box-shadow:0 0 16px var(--lmd-glow)}
-.theme-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:860px;margin:14px auto 0}
-.lmd-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--pill-text);background:var(--pill-fill);border:1.5px solid transparent;background-image:linear-gradient(var(--pill-fill),var(--pill-fill)),var(--pill-grad,var(--lmd-grad));background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,260% 260%;animation:lmdRgbFlow 5s linear infinite;transition:transform .25s var(--ease),box-shadow .25s}
-.lmd-pill i{width:10px;height:10px;border-radius:50%;background:var(--pill-grad,var(--lmd-grad));box-shadow:0 0 8px rgba(128,128,160,.35);flex:none}
-.lmd-pill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 20px var(--lmd-glow)}
-.lmd-pill[aria-pressed="true"]{background-image:var(--pill-grad,var(--lmd-grad)),var(--pill-grad,var(--lmd-grad));color:#060810;font-weight:700;box-shadow:0 0 24px var(--lmd-glow)}
-.lmd-pill[aria-pressed="true"] i{background:#060810;box-shadow:none}
-.stats-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:960px;margin:40px auto 0;padding:10px;border-radius:26px;border:1.5px solid transparent;background-image:linear-gradient(var(--panel-bg),var(--panel-bg)),var(--lmd-grad);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 300%;animation:lmdRgbFlow 6s linear infinite;backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 18px 46px rgba(0,0,0,.28),0 0 32px var(--lmd-glow)}
-.stat{padding:14px 10px;border-radius:18px;background:var(--surface-soft);transition:background .25s,transform .25s}
+.hero-cmd-hint{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:24px auto 0;padding:7px 14px 7px 10px;border-radius:999px;background:var(--panel-bg);border:1px solid var(--border-hi);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hero-cmd-hint .dot-live{width:11px;height:11px;border-radius:50%;background:var(--lmd-grad);background-size:240% 240%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 12px var(--lmd-glow);flex:none}
+.hero-cmd-hint button{border:0;background:transparent;color:var(--text);font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;transition:background .2s}
+.hero-cmd-hint button:hover{background:var(--chip-hover)}
+.hero-cmd-hint .hsep{width:1px;height:14px;background:var(--border-hi)}
+.hero-cmd-hint .sw-row{display:inline-flex;align-items:center;gap:5px}
+.hero-cmd-hint .sw-dot{width:13px;height:13px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.hero-cmd-hint .sw-dot:hover{transform:scale(1.22)}
+.hero-cmd-hint .sw-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--text);transform:scale(1.12)}
+.stats-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:880px;margin:40px auto 0;padding:8px;border-radius:24px;border:1px solid var(--border-hi);background:var(--panel-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:0 18px 46px rgba(0,0,0,.22)}
+.stat{padding:13px 10px;border-radius:16px;background:var(--surface-soft);transition:background .25s,transform .25s}
 .stat:hover{background:var(--chip-hover);transform:translateY(-2px)}
-.stat b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{display:block;font-size:clamp(21px,2.3vw,28px);font-weight:800;letter-spacing:-.03em;background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;color:var(--muted);font-weight:500}
+
+/* #6 Liquid-Chrome Specular Sheen on Cards */
+.sheen-target{position:relative;overflow:hidden;isolation:isolate}
+.sheen-target::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .32s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),rgba(190,225,255,.06) 36%,transparent 68%)}
+body[data-lmd-mode="light"] .sheen-target::before{
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.65),rgba(140,200,255,.18) 38%,transparent 68%)}
+.sheen-target:hover::before{opacity:1}
+.lmd-card-in{position:relative;overflow:hidden}
+.lmd-card-in::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .32s ease;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),rgba(200,228,255,.06) 36%,transparent 66%)}
+.lmd-card:hover .lmd-card-in::before{opacity:1}
+.fx-tile{overflow:hidden}
+
+/* Floating Command Dock Theme Orb */
+#dock-theme-orb{width:40px;margin-left:2px}#dock-theme-orb::after{display:none}
+#dock-theme-orb i{display:block;width:24px;height:24px;border-radius:50%;background:var(--lmd-grad);background-size:240% 240%;animation:lmdRgbFlow 4s linear infinite;box-shadow:0 0 14px var(--lmd-glow),inset 0 2px 5px rgba(255,255,255,.55);transition:transform .25s var(--ease)}
+#dock-theme-orb:hover i{transform:scale(1.18) rotate(18deg)}
+
+/* #7 Shader Explorer Controls */
+.wall-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.wall-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.wall-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--border-hi);background:var(--chip-bg);color:var(--text);font-size:12.5px;font-weight:600;transition:background .2s,transform .2s}
+.wall-btn:hover{background:var(--chip-hover);transform:translateY(-1px)}
+.wall-btn[aria-pressed="true"]{background:var(--lmd-grad);background-size:240% 240%;animation:lmdRgbFlow 4s linear infinite;color:#060810;border-color:transparent;font-weight:700}
+
+/* #8 Download Hub CLI Tabs & Live GitHub Stats */
+.gh-live-row{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+.gh-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--panel-bg);border:1px solid var(--border-hi);backdrop-filter:blur(12px);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
+.gh-badge:hover{transform:translateY(-1px);border-color:var(--accent)}
+.gh-badge b{color:var(--accent);font-weight:700}
+.cli-hub{margin-top:18px;padding:20px;border-radius:24px;background:var(--surface);border:1px solid var(--border-hi);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+.cli-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cli-tab{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--chip-bg);color:var(--muted);font-size:12.5px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.cli-tab:hover{background:var(--chip-hover);color:var(--text)}
+.cli-tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+.cli-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:14px;background:var(--code-bg);border:1px solid var(--border)}
+.cli-box code{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text);word-break:break-all;flex:1}
+.cli-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.cli-note code{padding:1px 6px;border-radius:5px;background:var(--code-bg);color:var(--text);font-size:12px}
+@media(max-width:600px){.wall-controls{grid-template-columns:1fr}.hero-cmd-hint{border-radius:22px;padding:9px 12px}.hero-cmd-hint .hsep{display:none}}
 
 /* Cursor Studio — All 12 Effects */
 .fx-studio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -488,36 +527,25 @@ footer a:hover{color:var(--accent)}
 </div>
 
 <main>
-<!-- HERO -->
+<!-- HERO (Clean Luxury Layout) -->
 <section id="top" data-name="Home">
   <div class="wrap">
-    <div class="hero-icon" id="lmd-icon-cycle" title="Click to switch theme"><img src="icon.png" alt="Liquid Metal Dock rounded chrome icon"></div>
-    <div class="eyebrow"><i></i><span style="white-space:nowrap">Windows 11</span><span class="sep">&bull;</span><span style="white-space:nowrap">Free &amp; Open Source</span><span class="sep">&bull;</span><span style="white-space:nowrap">v2.4.3</span></div>
+    <div class="hero-icon" id="lmd-icon-cycle" title="Click to cycle 12 themes"><img src="icon.png" alt="Liquid Metal Dock rounded chrome icon"></div>
+    <div class="eyebrow"><i></i><span style="white-space:nowrap">Windows 11</span><span class="sep">&bull;</span><span style="white-space:nowrap">MIT Open Source</span><span class="sep">&bull;</span><span style="white-space:nowrap">v2.4.3</span></div>
     <h1><span class="grad-text">Liquid Metal</span> Dock</h1>
-    <p class="hero-sub">A fluid molten-chrome desktop dock, 18 live GPU wallpapers, <b>13 interactive cursor effects</b>, Auto/Dark/Light &amp; 6 tones, 12 glowing themes, and synthesized click sounds — built for Windows 11.</p>
+    <p class="hero-sub">A fluid molten-chrome desktop dock, 18 live GPU wallpapers, <b>13 zero-lag cursor FX</b>, and a modern Mica installer &amp; uninstaller — all in ~1.6 MB.</p>
     <div class="cta-row">
       <a class="btn-primary get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>
         Download Setup v2.4.3
       </a>
-      <a class="btn-ghost" href="#cursor-studio">Try All 13 Cursor FX &darr;</a>
+      <a class="btn-ghost" href="#cursor-studio">Explore Live Demo &darr;</a>
     </div>
-    <div class="mode-tone-bar">
-      <div class="seg-group" role="group" aria-label="Appearance mode">
-        <button type="button" class="seg-btn" data-appearance="auto" aria-pressed="true">&#x25D0; Auto</button>
-        <button type="button" class="seg-btn" data-appearance="dark" aria-pressed="false">&#x263E; Dark</button>
-        <button type="button" class="seg-btn" data-appearance="light" aria-pressed="false">&#x2600; Light</button>
-      </div>
-      <div class="seg-group" role="group" aria-label="Site tone">
-        <button type="button" class="seg-btn" data-tone="vivid" aria-pressed="true">Vivid</button>
-        <button type="button" class="seg-btn" data-tone="deep" aria-pressed="false">Deep</button>
-        <button type="button" class="seg-btn" data-tone="soft" aria-pressed="false">Soft</button>
-        <button type="button" class="seg-btn" data-tone="frost" aria-pressed="false">Frost</button>
-        <button type="button" class="seg-btn" data-tone="warm" aria-pressed="false">Warm</button>
-        <button type="button" class="seg-btn" data-tone="cool" aria-pressed="false">Cool</button>
-      </div>
+    <div class="hero-cmd-hint" role="group" aria-label="Quick theme switcher">
+      <span class="sw-row" id="hero-swatches"></span>
+      <span class="hsep" aria-hidden="true"></span>
+      <button type="button" id="hero-theme-open" title="Open Appearance, Tone & 12 Themes menu">Mode &amp; Tone &#x25BE;</button>
     </div>
-    <div class="theme-pills" id="theme-pills" role="group" aria-label="12 site colour themes"></div>
     <div class="stats-strip">
       <div class="stat"><b>v2.4.3</b><span>Latest Release</span></div>
       <div class="stat"><b data-count="13">13</b><span>Live Cursor FX</span></div>
@@ -625,16 +653,30 @@ footer a:hover{color:var(--accent)}
 
 <div class="divider"></div>
 
-<!-- LIVE WEBGL WALLPAPERS -->
+<!-- LIVE WEBGL WALLPAPERS (SHADER EXPLORER) -->
 <section id="wallpapers" data-name="Wallpapers">
   <canvas id="wall" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="wall-overlay">
-      <div class="eyebrow"><i></i>GPU Shaders</div>
+    <div class="wall-overlay sheen-target">
+      <div class="eyebrow"><i></i>Shader Explorer</div>
       <h2>Live <span class="grad-text">WebGL wallpapers</span></h2>
-      <p>Preview 5 real shaders from the Windows app right behind this card. Move your mouse to bend the light, switch themes, and blend colour palettes — zero lag.</p>
+      <p>Preview 6 real GPU shaders from the Windows app (including <b>Prism</b>) right behind this card. Move your mouse to bend the light, dial speed &amp; brightness, and swap colour palettes.</p>
       <fieldset><legend>Wallpaper Shader</legend><div class="seg" id="f-wall"></div></fieldset>
       <fieldset style="margin-bottom:0"><legend>Colour Palette</legend><div class="seg" id="f-tone"></div></fieldset>
+      <div class="wall-controls">
+        <div>
+          <label class="lab" for="w-speed">Speed <span id="w-speed-val">1.0&times;</span></label>
+          <input type="range" id="w-speed" min="0.2" max="2.5" step="0.1" value="1.0">
+        </div>
+        <div>
+          <label class="lab" for="w-bright">Brightness <span id="w-bright-val">100%</span></label>
+          <input type="range" id="w-bright" min="0.5" max="1.6" step="0.05" value="1.0">
+        </div>
+      </div>
+      <div class="wall-actions">
+        <button type="button" class="wall-btn" id="w-pause" aria-pressed="false">&#x23F8; Pause</button>
+        <button type="button" class="wall-btn" id="w-sync-bg" title="Sync wallpaper palette vibe to the whole page">Sync Mood to Site</button>
+      </div>
     </div>
   </div>
 </section>
@@ -687,13 +729,33 @@ footer a:hover{color:var(--accent)}
       <div class="eyebrow"><i></i>Official Release</div>
       <h2>Download <span class="grad-text">Liquid Metal Dock</span></h2>
       <p>Free for 64-bit Windows 11. Per-user installation with zero administrator rights required and verified SHA-256 checksums.</p>
+      <div class="gh-live-row" id="gh-live-row" aria-label="Live GitHub repository stats">
+        <a class="gh-badge" href="https://github.com/Samar-019/Liquid-Metal-Dock/stargazers" target="_blank" rel="noopener">&#x2605; Stars: <b id="gh-stars">—</b></a>
+        <a class="gh-badge" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases" target="_blank" rel="noopener">&#x2B07; Downloads: <b id="gh-downloads">—</b></a>
+        <a class="gh-badge" href="https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/LICENSE" target="_blank" rel="noopener">License: <b>MIT</b></a>
+        <span class="gh-badge">Provenance: <b>SLSA Attested</b></span>
+      </div>
     </div>
-    <div class="dl-hero">
+    <div class="dl-hero sheen-target">
       <div>
         <h3 style="font-size:26px;font-weight:800;letter-spacing:-.03em">Liquid Metal Dock v2.4.3</h3>
-        <p>Includes the rounded molten-chrome dock, fixed volume &amp; media controls, Quick Settings, Volume Mixer, live wallpapers, animated cursors, and clean uninstall.</p>
+        <p>Includes the rounded molten-chrome dock, modern Mica Installer &amp; Uninstaller, Quick Settings, Volume Mixer, 18 live wallpapers, and 13 cursor FX.</p>
       </div>
       <a class="btn-primary get" href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe">Download LiquidMetalDock-Setup.exe</a>
+    </div>
+    <div class="cli-hub sheen-target" aria-label="Install and verification commands">
+      <div class="cli-tabs" role="tablist">
+        <button type="button" class="cli-tab" role="tab" data-cli="direct" aria-selected="true">Direct EXE</button>
+        <button type="button" class="cli-tab" role="tab" data-cli="scoop" aria-selected="false">Scoop</button>
+        <button type="button" class="cli-tab" role="tab" data-cli="winget" aria-selected="false">WinGet Manifest</button>
+        <button type="button" class="cli-tab" role="tab" data-cli="sha" aria-selected="false">Verify SHA-256</button>
+        <button type="button" class="cli-tab" role="tab" data-cli="slsa" aria-selected="false">SLSA Attest</button>
+      </div>
+      <div class="cli-box">
+        <code id="cli-code">.\LiquidMetalDock-Setup.exe /S</code>
+        <button type="button" class="copy-btn" id="cli-copy">Copy</button>
+      </div>
+      <p class="cli-note" id="cli-note">Silent per-user install (no admin required). Use <code>/U</code> for the modern Uninstaller or <code>/U /S</code> for silent uninstall.</p>
     </div>
     <p id="msg" role="status"></p>
     <div class="dl-grid">
@@ -803,9 +865,20 @@ const themes = [
 ];
 const themeGrad = cols => `linear-gradient(135deg,${cols.join(',')})`;
 const themeMenu = $('#lmd-theme-menu'), themeBtn = $('#lmd-mode-btn');
-$('#theme-pills').innerHTML = themes.map(([id, name, cols]) =>
-  `<button type="button" class="lmd-pill" data-theme="${id}" aria-pressed="${id === 'rainbow'}" style="--pill-grad:${themeGrad(cols)}"><i></i>${name}</button>`
-).join('');
+const heroSwatches = $('#hero-swatches');
+if (heroSwatches) {
+  heroSwatches.innerHTML = themes.slice(0, 6).map(([id, name, cols]) =>
+    `<button type="button" class="sw-dot" data-theme="${id}" aria-pressed="${id === 'rainbow'}" title="${name}" aria-label="${name} theme" style="background:${themeGrad(cols)}"></button>`
+  ).join('');
+}
+const heroThemeOpen = $('#hero-theme-open');
+if (heroThemeOpen) {
+  heroThemeOpen.addEventListener('click', e => {
+    e.stopPropagation();
+    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
+    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o);
+  });
+}
 $('#lmd-theme-opts').innerHTML = themes.map(([id, name, cols]) =>
   `<button type="button" class="lmd-fx-opt lmd-theme-opt" data-theme="${id}" aria-pressed="${id === 'rainbow'}"><span class="lmd-sw" style="background:${themeGrad(cols)}"></span><span>${name}</span></button>`
 ).join('');
@@ -1245,7 +1318,17 @@ const bar = $('#bar'), skin = $('#skin'), lineP = $('#lines path'), peek = $('#p
 const look = { hover: 'Bouncy', size: 30, round: 22 };
 const spots = [['top','drop'],['cursor-studio','spark'],['showcase','window'],['experience','grid'],['widgets','puzzle'],['wallpapers','photo'],['download','down']];
 bar.insertAdjacentHTML('beforeend', `<button class="tile" id="go" type="button" aria-label="Start menu" aria-expanded="false"><i>${line('<rect x="4" y="4" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="4" y="14" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor"/>')}</i></button>`
-  + spots.map(([id, ic]) => `<a class="tile" href="#${id}" aria-label="${$('#' + id).dataset.name}">${icon(ic)}</a>`).join('') + '<div id="slots"></div>');
+  + spots.map(([id, ic]) => `<a class="tile" href="#${id}" aria-label="${$('#' + id).dataset.name}">${icon(ic)}</a>`).join('')
+  + `<button class="tile" id="dock-theme-orb" type="button" aria-label="Theme switcher (click to cycle, right-click for menu)" title="Cycle 12 themes (right-click for Mode &amp; Tone)"><i></i></button><div id="slots"></div>`);
+const dockOrb = $('#dock-theme-orb');
+if (dockOrb) {
+  dockOrb.onclick = () => applyTheme(themes[(themeIdx + 1) % themes.length][0]);
+  dockOrb.oncontextmenu = e => {
+    e.preventDefault();
+    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
+    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o);
+  };
+}
 const tiles = $$('.tile', bar).map(e => ({ e, pic: e.firstElementChild, k: spring(0) })), go = $('#go'), slots = $('#slots');
 const B = { w: spring(0), y: spring(calm ? 0 : 120), x: spring(0), a: spring(0), out: spring(0), px: spring(0), nx: spring(0) };
 let hot = null, leaveAt = 0, hold = false, carrying = null;
@@ -1386,20 +1469,21 @@ vec4 Mercury(vec4 pos){vec2 p=At(pos),q=p*1.05-(p-Mouse)*Near(p,.5)*.3;float t=T
   Aurora: `float Curt(vec2 q,float t){float w=.75*sin(q.x*.85+t*.22+1.4*Noise(q*.45-t*.06))+.4*sin(q.x*1.9-t*.17);float y=q.y+w,a=abs(y-2.2)*2.4,b=abs(y-3.8)*1.8;return (exp(-a*a*2.2)+.7*exp(-b*b*2.))*(.4+.9*Noise(vec2(q.x*6.+y,y*.6+t*.5)));}
 vec4 Aurora(vec4 pos){vec2 p=At(pos);vec3 c=mix(A*1.3,A*.3,sat(p.y*.8+.25)),ray=normalize(vec3(p.x,p.y*.75+.42,1.25));vec3 s=vec3(0.);for(float i=0.;i<12.;i++){float h=i/12.;vec2 q=ray.xz/max(ray.y,.06)*(1.+h*1.1);s+=mix(B,C,ss(.1,.75,h))*Curt(q*.8,T*.55)*exp(-h*2.5);}return vec4(sat(c+s*.45*(1.+.7*Near(p,.7))),Fade);}`,
   Neon: `vec4 Neon(vec4 pos){vec2 p=At(pos),m=Mouse*Push;float y=p.y+.14;vec3 c=mix(B*.55,A*.38,ss(0.,.75,abs(y)))+C*.22*exp(-abs(y)*5.);if(y>0.){float d=length(p-vec2(m.x*.02,.32+m.y*.02));c+=mix(B,vec3(1.,.82,.42),.65)*ss(.42,.39,d)+B*.45*exp(-max(0.,d-.4)*4.);}else{float far=.5/max(-y,.002);vec2 g=vec2(p.x*far*1.1+m.x*.1,far*1.1+T*.6)*1.5;vec2 a=abs(fract(g)-.5),l=ss(.47,.495,a);c=A*.22+mix(B,C,.45)*max(l.x,l.y)*exp(-far*.09)*1.3;}return vec4(sat(c+C*.45*exp(-abs(y)*55.)),Fade);}`,
-  Lava: `vec4 Lava(vec4 pos){vec2 p=At(pos);float t=T*.55,f=0.;for(float i=0.;i<10.;i++){float r=.16+.14*Hash(vec2(i,3.)),sw=Hash(vec2(i,9.))*6.28;vec2 o=i==9.?Mouse:vec2((Hash(vec2(i,1.))-.5)*3.2+.2*sin(t*.5+sw),sin(t*(.22+.2*Hash(vec2(i,5.)))+sw)*1.05),d=p-o;f+=r*r/(dot(d,d)+.004);}return vec4(sat(mix(A*.5,mix(B,C,sat(.5-p.y*.4)),ss(.92,1.15,f))),Fade);}`
+  Lava: `vec4 Lava(vec4 pos){vec2 p=At(pos);float t=T*.55,f=0.;for(float i=0.;i<10.;i++){float r=.16+.14*Hash(vec2(i,3.)),sw=Hash(vec2(i,9.))*6.28;vec2 o=i==9.?Mouse:vec2((Hash(vec2(i,1.))-.5)*3.2+.2*sin(t*.5+sw),sin(t*(.22+.2*Hash(vec2(i,5.)))+sw)*1.05),d=p-o;f+=r*r/(dot(d,d)+.004);}return vec4(sat(mix(A*.5,mix(B,C,sat(.5-p.y*.4)),ss(.92,1.15,f))),Fade);}`,
+  Prism: `vec4 Prism(vec4 pos){vec2 p=At(pos),q=p+(p-Mouse)*Near(p,.6)*.36;float t=T*.42;float a=sin(q.x*3.4+t+sin(q.y*2.6-t*.7)),b=cos(q.y*3.2-t*.8+cos(q.x*2.8+t*.6)),ca=pow(sat(.5+.5*sin((a+b)*2.2)),2.6);vec3 ir=0.5+0.5*cos(6.2831*(vec3(0.,.33,.67)+ca*.55+q.x*.18-t*.12));vec3 col=mix(A*.65,mix(B,C,.5),ss(.1,.9,ca))+ir*ca*.75+vec3(1.)*pow(ca,5.)*.55;return vec4(sat(col),Fade);}`
 };
-const papers = { Silk:['Silk','#0b0f2a,#3b4fd8,#bfd0ff'], 'Liquid metal':['Mercury','#08090c,#6e7788,#f4f7ff'], Aurora:['Aurora','#0a1230,#2be3a2,#9b6bff'], 'Neon drive':['Neon','#1a0b3a,#f0309e,#4fe6ff'], Lava:['Lava','#2a0618,#ff3d2e,#ffc24b'] };
+const papers = { Prism:['Prism','#0d0826,#ff3b8d,#00e5ff'], Silk:['Silk','#0b0f2a,#3b4fd8,#bfd0ff'], 'Liquid metal':['Mercury','#08090c,#6e7788,#f4f7ff'], Aurora:['Aurora','#0a1230,#2be3a2,#9b6bff'], 'Neon drive':['Neon','#1a0b3a,#f0309e,#4fe6ff'], Lava:['Lava','#2a0618,#ff3d2e,#ffc24b'] };
 const tones = { Midnight:'#0b0f2a,#3b4fd8,#bfd0ff', Ocean:'#04202e,#0e7fa8,#9ff0e6', Forest:'#0c1a14,#2f7d55,#d8f2b0', Sunset:'#2a1040,#f2496b,#ffc06a', Violet:'#1b1147,#5b3fe0,#ff9bd2' };
 const wall = $('#wall'), wg = wall.getContext('webgl2', { antialias: false, alpha: false }), made = {}, over = [spring(0), spring(0), spring(0)];
-let paper = 'Aurora', tone = '';
+let paper = 'Prism', tone = '', wallSpeed = 1.0, wallBright = 1.0, wallPaused = false, wallTime = 12;
 const three = s => s.split(',').flatMap(c => [1,3,5].map(i => parseInt(c.slice(i, i + 2), 16) / 255));
 const makeW = n => {
   if (made[n]) return made[n];
   const p = wg.createProgram(), part = (t, s) => { const o = wg.createShader(t); wg.shaderSource(o, s); wg.compileShader(o); wg.attachShader(p, o); };
   part(wg.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}');
-  part(wg.FRAGMENT_SHADER, shared + drawn[n] + `void main(){o=${n}(vec4(gl_FragCoord.x,Size.y-gl_FragCoord.y,0.,1.));}`);
+  part(wg.FRAGMENT_SHADER, shared + drawn[n] + `uniform float Bright;void main(){vec4 cc=${n}(vec4(gl_FragCoord.x,Size.y-gl_FragCoord.y,0.,1.));o=vec4(clamp(cc.rgb*Bright,0.,1.),cc.a);}`);
   wg.linkProgram(p);
-  const at = {}; for (const u of ['Size','Mouse','A','B','C','T','Push','Fade']) at[u] = wg.getUniformLocation(p, u);
+  const at = {}; for (const u of ['Size','Mouse','A','B','C','T','Push','Fade','Bright']) at[u] = wg.getUniformLocation(p, u);
   return made[n] = { p, at };
 };
 function hang(t, dt) {
@@ -1408,14 +1492,82 @@ function hang(t, dt) {
   if (wall.width !== w || wall.height !== h) { wall.width = w; wall.height = h; wg.viewport(0, 0, w, h); }
   const on = mouse.in && mouse.y > r.top && mouse.y < r.bottom;
   if (on) { over[0].to = ((mouse.x - r.left) * 2 - r.width) / r.height; over[1].to = 1 - (mouse.y - r.top) * 2 / r.height; }
-  over[2].to = on ? .7 : 0; over.forEach(s => step(s, dt, 60, 15));
+  over[2].to = on ? .75 : 0; over.forEach(s => step(s, dt, 60, 15));
+  if (!wallPaused) wallTime += dt * wallSpeed;
   const c = three(tone || papers[paper][1]), { p, at } = makeW(papers[paper][0]);
   wg.useProgram(p); wg.uniform2f(at.Size, w, h); wg.uniform2f(at.Mouse, over[0].x, over[1].x);
   wg.uniform3fv(at.A, c.slice(0,3)); wg.uniform3fv(at.B, c.slice(3,6)); wg.uniform3fv(at.C, c.slice(6));
-  wg.uniform1f(at.T, t + 12); wg.uniform1f(at.Push, over[2].x); wg.uniform1f(at.Fade, 1); wg.drawArrays(wg.TRIANGLES, 0, 3);
+  wg.uniform1f(at.T, wallTime); wg.uniform1f(at.Push, over[2].x); wg.uniform1f(at.Fade, 1); wg.uniform1f(at.Bright, wallBright); wg.drawArrays(wg.TRIANGLES, 0, 3);
 }
-radios('#f-wall', 'wall', Object.keys(papers).map(n => [n]), 'Aurora', n => { paper = n; });
+radios('#f-wall', 'wall', Object.keys(papers).map(n => [n]), 'Prism', n => { paper = n; });
 radios('#f-tone', 'tone', [['Own','Its own','conic-gradient(#ff5c8a,#ffc93c,#38f0a8,#5ac8ff,#8a5cff,#ff5c8a)'], ...Object.entries(tones).map(([n,c]) => [n, n, `linear-gradient(45deg,${c})`])], 'Own', n => { tone = tones[n] || ''; });
+const wSpeed = $('#w-speed'), wBright = $('#w-bright'), wPause = $('#w-pause'), wSync = $('#w-sync-bg');
+if (wSpeed) wSpeed.oninput = e => { wallSpeed = +e.target.value; $('#w-speed-val').textContent = wallSpeed.toFixed(1) + '\u00D7'; };
+if (wBright) wBright.oninput = e => { wallBright = +e.target.value; $('#w-bright-val').textContent = Math.round(wallBright * 100) + '%'; };
+if (wPause) wPause.onclick = () => { wallPaused = !wallPaused; wPause.setAttribute('aria-pressed', wallPaused); wPause.innerHTML = wallPaused ? '&#x25B6; Resume' : '&#x23F8; Pause'; };
+if (wSync) wSync.onclick = () => {
+  const map = { Prism: 'rainbow', Silk: 'ocean', 'Liquid metal': 'metal', Aurora: 'aurora', 'Neon drive': 'neon', Lava: 'crimson' };
+  applyTheme(map[paper] || 'rainbow');
+};
+
+/* ---------- #6 Liquid-Chrome Specular Sheen Tracker ---------- */
+if (finePtr) {
+  $$('.fx-tile,.dl-card,.stat,.step,.faq-item,.glass').forEach(el => el.classList.add('sheen-target'));
+  addEventListener('pointermove', e => {
+    const t = e.target && e.target.closest ? e.target.closest('.sheen-target,.lmd-card') : null;
+    if (!t) return;
+    const host = t.classList.contains('lmd-card') ? $('.lmd-card-in', t) : t;
+    if (!host) return;
+    const r = host.getBoundingClientRect();
+    host.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+    host.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+  }, { passive: true });
+}
+
+/* ---------- #8 CLI Install Hub Tabs & Live GitHub Stats ---------- */
+const cliSpecs = {
+  direct: { code: '.\\LiquidMetalDock-Setup.exe /S', note: 'Silent per-user install (no admin required). Use <code>/U</code> for the modern Uninstaller or <code>/U /S</code> for silent uninstall.' },
+  scoop: { code: 'scoop install https://raw.githubusercontent.com/Samar-019/Liquid-Metal-Dock/main/packaging/scoop/liquid-metal-dock.json', note: 'Installs <code>LiquidMetalDock-Portable.exe</code> cleanly via Scoop with autoupdate support.' },
+  winget: { code: 'winget validate .\\packaging\\winget\\Samar-019.LiquidMetalDock.yaml', note: 'Ready-to-submit singleton manifest (v1.6.0) lives in <code>packaging/winget/</code> — not yet merged into <code>microsoft/winget-pkgs</code>.' },
+  sha: { code: 'Get-FileHash .\\LiquidMetalDock-Setup.exe -Algorithm SHA256', note: 'Expected v2.4.3 hash: <code>395EC8EBFCF005148399D7C25A26AAC7774E2314E7D22BD144FAAE2C78D007A6</code>' },
+  slsa: { code: 'gh attestation verify .\\LiquidMetalDock-Setup.exe -R Samar-019/Liquid-Metal-Dock', note: 'Cryptographically verifies the binary was built by GitHub Actions directly from this public repo.' }
+};
+const cliCode = $('#cli-code'), cliNote = $('#cli-note'), cliCopy = $('#cli-copy');
+$$('.cli-tab').forEach(tab => tab.addEventListener('click', () => {
+  const spec = cliSpecs[tab.dataset.cli]; if (!spec) return;
+  $$('.cli-tab').forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+  cliCode.textContent = spec.code; cliNote.innerHTML = spec.note;
+  playChime(560);
+}));
+if (cliCopy) cliCopy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(cliCode.textContent);
+    const o = cliCopy.textContent; cliCopy.textContent = 'Copied!'; playChime(690); showToast('Command copied');
+    setTimeout(() => cliCopy.textContent = o, 1400);
+  } catch { showToast('Copy failed — select manually'); }
+});
+
+/* Fail-safe live GitHub stats */
+(async () => {
+  try {
+    const [repoRes, relRes] = await Promise.all([
+      fetch('https://api.github.com/repos/Samar-019/Liquid-Metal-Dock'),
+      fetch('https://api.github.com/repos/Samar-019/Liquid-Metal-Dock/releases?per_page=100')
+    ]);
+    if (repoRes.ok) {
+      const repo = await repoRes.json();
+      const s = $('#gh-stars');
+      if (s && typeof repo.stargazers_count === 'number') s.textContent = repo.stargazers_count.toLocaleString();
+    }
+    if (relRes.ok) {
+      const rels = await relRes.json();
+      let total = 0;
+      if (Array.isArray(rels)) rels.forEach(r => (r.assets || []).forEach(a => total += a.download_count || 0));
+      const d = $('#gh-downloads');
+      if (d && total > 0) d.textContent = total.toLocaleString();
+    }
+  } catch {}
+})();
 
 /* ---------- Download notice ---------- */
 const msg = $('#msg'), say = s => { msg.textContent = s; msg.style.display = 'block'; };
