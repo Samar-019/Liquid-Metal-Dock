@@ -865,6 +865,38 @@ const themes = [
 ];
 const themeGrad = cols => `linear-gradient(135deg,${cols.join(',')})`;
 const themeMenu = $('#lmd-theme-menu'), themeBtn = $('#lmd-mode-btn');
+let themeAnchor = null;
+const positionThemeMenu = (anchor, preferAbove) => {
+  if (!anchor || anchor === themeBtn) {
+    themeMenu.style.left = ''; themeMenu.style.right = ''; themeMenu.style.top = ''; themeMenu.style.bottom = '';
+    return;
+  }
+  const r = anchor.getBoundingClientRect();
+  const mw = Math.min(368, innerWidth - 24);
+  const mh = themeMenu.offsetHeight || 340;
+  let left = r.left + r.width / 2 - mw / 2;
+  left = Math.max(12, Math.min(innerWidth - mw - 12, left));
+  let top = preferAbove ? (r.top - mh - 14) : (r.bottom + 10);
+  if (!preferAbove && top + mh > innerHeight - 16 && r.top - mh - 12 > 64) top = r.top - mh - 12;
+  if (preferAbove && top < 64) top = Math.max(64, Math.min(innerHeight - mh - 16, r.bottom + 10));
+  themeMenu.style.right = 'auto';
+  themeMenu.style.bottom = 'auto';
+  themeMenu.style.left = Math.round(left) + 'px';
+  themeMenu.style.top = Math.round(Math.max(12, Math.min(innerHeight - mh - 12, top))) + 'px';
+};
+const toggleThemeMenu = (anchor, preferAbove) => {
+  fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
+  const alreadyOpen = themeMenu.classList.contains('open');
+  if (alreadyOpen && themeAnchor === anchor) {
+    themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); themeAnchor = null;
+    return;
+  }
+  themeAnchor = anchor;
+  themeMenu.classList.add('open'); themeBtn.setAttribute('aria-expanded', anchor === themeBtn ? 'true' : 'false');
+  positionThemeMenu(anchor, preferAbove);
+};
+addEventListener('resize', () => { if (themeMenu.classList.contains('open')) positionThemeMenu(themeAnchor, themeAnchor === dockOrb); });
+addEventListener('scroll', () => { if (themeMenu.classList.contains('open') && themeAnchor && themeAnchor !== themeBtn && themeAnchor !== dockOrb) positionThemeMenu(themeAnchor, false); }, { passive: true });
 const heroSwatches = $('#hero-swatches');
 if (heroSwatches) {
   heroSwatches.innerHTML = themes.slice(0, 6).map(([id, name, cols]) =>
@@ -875,8 +907,7 @@ const heroThemeOpen = $('#hero-theme-open');
 if (heroThemeOpen) {
   heroThemeOpen.addEventListener('click', e => {
     e.stopPropagation();
-    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
-    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o);
+    toggleThemeMenu(heroThemeOpen.closest('.hero-cmd-hint') || heroThemeOpen, false);
   });
 }
 $('#lmd-theme-opts').innerHTML = themes.map(([id, name, cols]) =>
@@ -1045,14 +1076,13 @@ document.addEventListener('click', e => {
   const tb = e.target.closest('[data-theme]'); if (tb) { applyTheme(tb.dataset.theme); if (tb.closest('#lmd-theme-menu')) { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); } return; }
   const b = e.target.closest('[data-fx]'); if (b) { setFx(b.dataset.fx); return; }
   if (e.target.closest('#lmd-mode-btn')) {
-    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
-    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o); return;
+    toggleThemeMenu(themeBtn, false); return;
   }
   if (e.target.closest('#lmd-fx-btn')) {
-    themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false');
+    themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); themeAnchor = null;
     const o = fxMenu.classList.toggle('open'); fxBtn.setAttribute('aria-expanded', o); return;
   }
-  if (!e.target.closest('#lmd-theme-menu')) { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); }
+  if (!e.target.closest('#lmd-theme-menu')) { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); themeAnchor = null; }
   if (!e.target.closest('#lmd-fx-menu')) { fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); }
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false'); $('#lmd-lightbox').classList.remove('open'); } });
@@ -1325,8 +1355,7 @@ if (dockOrb) {
   dockOrb.onclick = () => applyTheme(themes[(themeIdx + 1) % themes.length][0]);
   dockOrb.oncontextmenu = e => {
     e.preventDefault();
-    fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
-    const o = themeMenu.classList.toggle('open'); themeBtn.setAttribute('aria-expanded', o);
+    toggleThemeMenu(dockOrb, true);
   };
 }
 const tiles = $$('.tile', bar).map(e => ({ e, pic: e.firstElementChild, k: spring(0) })), go = $('#go'), slots = $('#slots');
