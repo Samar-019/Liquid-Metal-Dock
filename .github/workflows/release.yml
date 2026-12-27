@@ -24,7 +24,7 @@ jobs:
   build-attest-and-publish:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Determine release tag
         id: meta
@@ -64,7 +64,7 @@ jobs:
           Get-Content dist\SHA256SUMS.txt
 
       - name: Generate GitHub Artifact Attestations (SLSA provenance)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             dist/LiquidMetalDock-Setup.exe
