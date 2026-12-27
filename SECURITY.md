@@ -17,6 +17,10 @@ Get-FileHash .\LiquidMetalDock-Setup.exe -Algorithm SHA256
 
 Compare the output against the checksum table listed in the release notes and [`README.md`](README.md#checksums-sha-256).
 
+### SmartScreen &amp; Antivirus False Positives
+
+**Liquid Metal Dock** is an unsigned indie `.NET` app compiled directly from this public repository (with automated checks in [Build &amp; Self-Test CI](https://github.com/Samar-019/Liquid-Metal-Dock/actions/workflows/ci.yml)). Because it uses global mouse/keyboard hooks, Windows startup registration, and self-update/uninstall helpers, Windows SmartScreen or Defender heuristics can occasionally flag a fresh build as a false positive. Verify the SHA-256 checksum first, or build locally from source with `build.ps1`. If you hit a Defender false positive, you can report it directly to [Microsoft Security Intelligence](https://www.microsoft.com/en-us/wdsi/filesubmission).
+
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, **please do not open a public issue**.
