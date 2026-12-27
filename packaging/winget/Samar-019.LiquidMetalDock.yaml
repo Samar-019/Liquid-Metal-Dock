@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
+
+PackageIdentifier: Samar-019.LiquidMetalDock
+PackageVersion: 2.4.0
+PackageLocale: en-US
+Publisher: Samar-019
+PublisherUrl: https://github.com/Samar-019
+PublisherSupportUrl: https://github.com/Samar-019/Liquid-Metal-Dock/issues
+PackageName: Liquid Metal Dock
+PackageUrl: https://samar-019.github.io/Liquid-Metal-Dock/
+License: MIT
+LicenseUrl: https://github.com/Samar-019/Liquid-Metal-Dock/blob/main/LICENSE
+ShortDescription: Free open-source Windows 11 molten-chrome dock with 12 themes, 18 live GPU wallpapers, and 13 cursor effects.
+Description: >-
+  Liquid Metal Dock replaces or floats above the Windows 11 taskbar with a rounded molten-chrome dock,
+  Auto/Dark/Light modes, 6 surface tones, 12 animated border glow themes, 18 GPU live wallpapers (incl. Prism),
+  13 one-click animated cursor presets, 30+ draggable widgets, Quick Settings, Volume Mixer, and 24 synthesized click sounds.
+Tags:
+  - dock
+  - taskbar
+  - windows-11
+  - live-wallpaper
+  - cursor
+  - customization
+  - liquid-metal
+InstallerType: exe
+Scope: user
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.0/LiquidMetalDock-Setup.exe
+    InstallerSha256: CB6823F6418F2224D4DD578338D58A0554E3F3C696F1022059796CBBE2D42863
+    InstallerSwitches:
+      Silent: /S
+      SilentWithProgress: /S
+ManifestType: singleton
+ManifestVersion: 1.6.0

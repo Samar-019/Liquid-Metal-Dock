@@ -161,7 +161,7 @@ public partial class Dock
             case "zone": return "World clock"; case "timer": return "Timer"; case "stopwatch": return "Stopwatch"; case "note": return "Note"; case "graph": return "CPU graph"; case "net": return "Internet speed"; case "disk": return "Drive space"; case "battery": return "Battery";
             case "volume": return "Volume"; case "mic": return "Microphone"; case "awake": return "Keep awake"; case "bin": return "Recycle Bin"; case "shot": return "Screenshot"; case "desktop": return "Show desktop";
             case "waves": return "Sound waves"; case "mixer": return "Volume mixer"; case "output": return "Sound output"; case "gpu": return "Graphics card"; case "ping": return "Ping"; case "todo": return "To-do list"; case "pick": return "Colour picker";
-            case "count": return "Countdown"; case "water": return "Water tracker"; case "sun": return "Sunrise and sunset"; case "busy": return "Busiest app"; case "bright": return "Screen brightness";
+            case "count": return "Countdown"; case "water": return "Water tracker"; case "sun": return "Sunrise and sunset"; case "busy": return "Busiest app"; case "bright": return "Screen brightness"; case "theme": return "Theme switcher";
         }
         return id;
     }

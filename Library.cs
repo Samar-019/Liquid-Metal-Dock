@@ -88,6 +88,7 @@ public partial class Dock
         new FxPreset { Name = "Fireworks", Pointer = "Ember", Trail = "Fire", Click = "Firework" },
         new FxPreset { Name = "Halo Ring", Pointer = "Halo", Trail = "Halo Ring", Click = "Pulse" },
         new FxPreset { Name = "Glitch", Pointer = "Pixel", Trail = "Glitch", Click = "Glitch" },
+        new FxPreset { Name = "Prism", Pointer = "Opal", Trail = "Prism", Click = "Prism Burst" },
         new FxPreset { Name = "Off", Pointer = "Windows", Trail = "Off", Click = "Off" }
     };
     public static FxPreset FxPresetOf(string name) { return FxPresets.FirstOrDefault(p => p.Name == name).Name != null ? FxPresets.First(p => p.Name == name) : FxPresets[0]; }

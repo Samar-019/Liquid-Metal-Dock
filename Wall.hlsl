@@ -318,3 +318,23 @@ float4 Picture(float4 pos : SV_Position) : SV_Target // the user's own photo as 
     if (Has <= 0) { float3 e = lerp(A, B, saturate(q.y * .5 + .5)) + C * .3 * exp(-dot(q - .4, q - .4) * 2); return Done(e + saturate(r.x + r.y) * .3, p, pos); }
     float2 uv = Cover(q) * .94 / (1 + .03 * sin(T * .06)); float3 c = Blurred(uv + .5, Soft * 6 + saturate(length(r) * 1.5)); c += saturate(dot(r, float2(-.5, .8))) * .55; return Done(c * (1 + .12 * Low), p, pos);
 }
+
+float4 Prism(float4 pos : SV_Position) : SV_Target // iridescent liquid-prism caustic ribbons
+{
+    float2 p = At(pos), q = p / Zoom; float t = T * .42; float2 m = Mouse * Push;
+    q += (q - m) * Near(p, .55) * .28 + Rings(p) * .08;
+    float f = 0, g = 0;
+    [unroll] for (int i = 1; i < 6; i++)
+    {
+        float fi = (float)i;
+        q += float2(sin(q.y * (1.2 + fi * .35) + t + fi * 1.4), cos(q.x * (1.1 + fi * .32) - t * .85 + fi * 2.1)) * (.28 / fi);
+        f += abs(sin(q.x * 2.4 + q.y * 1.9 + t * .6));
+        g += cos(q.x * 1.7 - q.y * 2.6 - t * .5);
+    }
+    float caust = pow(saturate(1 - abs(f * .22 - .55) * 2.2), 3.0);
+    float spec = pow(saturate(g * .22 + .5), 4.0);
+    float3 pal = lerp(A, B, saturate(sin(q.x * .9 + t * .3) * .5 + .5));
+    float3 rainbow = .5 + .5 * cos(6.28318 * (f * .16 + t * .08 + float3(0, .33, .67)));
+    float3 c = lerp(pal * .42, lerp(B, C, spec), .48) + rainbow * caust * .85 + C * spec * .45;
+    return Done(c * (1 + .15 * Low), p, pos);
+}

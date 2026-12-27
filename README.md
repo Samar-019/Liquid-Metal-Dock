@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.3.0 — 12 Animated Themes, Rainbow, Neon, RGB & Aurora Banner">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.0 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
 </p>
 
-<h1 align="center">Liquid Metal Dock <code>v2.3.0</code></h1>
+<h1 align="center">Liquid Metal Dock <code>v2.4.0</code></h1>
 
 <p align="center">
   A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.3.0)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.0)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Download LiquidMetalDock-Setup.exe</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip"><b>Installer ZIP</b></a> &bull;
@@ -34,8 +34,8 @@
 ## Live Previews &amp; Animated Shorts
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.3.0 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
-  <sub><b>Liquid Metal Dock v2.3.0 — Floating Molten Chrome Dock with 12 Animated Themes &amp; Glow Modes</b></sub>
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.0 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
+  <sub><b>Liquid Metal Dock v2.4.0 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
 </p>
 
 <table>
@@ -81,7 +81,7 @@
     </td>
     <td align="center" width="56%">
       <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.3.0)</b></sub>
+      <sub><b>Setup Wizard (v2.4.0)</b></sub>
     </td>
   </tr>
   <tr>
@@ -92,12 +92,12 @@
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/settings-border-glow.png" width="420" alt="Settings - Look & 12 Border Glow Themes"><br>
-      <sub><b>Settings — Look &amp; All 12 Border Glow Themes</b></sub>
+      <img src="docs/screenshots/settings-border-glow.png" width="420" alt="Settings - Look, Appearance, Tones & 12 Border Glow Themes"><br>
+      <sub><b>Settings — Look, Auto/Dark/Light, 6 Tones &amp; 12 Glow Themes</b></sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/settings-cursor-fx.png" width="420" alt="Settings - Cursor 12 Effect Presets"><br>
-      <sub><b>Settings — Cursor &amp; All 12 Effect Presets</b></sub>
+      <img src="docs/screenshots/settings-cursor-fx.png" width="420" alt="Settings - Cursor 13 Effect Presets"><br>
+      <sub><b>Settings — Cursor &amp; All 13 Effect Presets (incl. Prism)</b></sub>
     </td>
   </tr>
   <tr>
@@ -122,20 +122,20 @@
 - Live previews that come out of the icon you point at as a drop of water, stay tied to the bar and splash back into it, or fall after it when the bar goes down. Also while the menu is open
 - Its own Start menu, search, calendar, weather, volume and app tray, which pour out of the bar and back into it
 - A bar on every monitor, each hiding only for the apps on its own screen
-- Over 30 widgets you drag onto the bar: music, sound waves, a volume mixer for each app, sound output, screen brightness, graphics card, the app that uses your PC the most, ping, to-do list, countdown, water tracker, colour picker, weather, sunrise and sunset, timer, notes, internet speed, Claude usage, your apps and more
+- Over 30 widgets you drag onto the bar: music, sound waves, a volume mixer for each app, sound output, screen brightness, graphics card, theme switcher (cycles 12 themes & Auto/Dark/Light), the app that uses your PC the most, ping, to-do list, countdown, water tracker, colour picker, weather, sunrise and sunset, timer, notes, internet speed, Claude usage, your apps and more
 - Styles, accent colours and your own photo as the background. **Liquid metal** makes the bar, the previews and the menus molten chrome that flows when something moves and lies still when nothing does
 - A choice of animations: apps can open out of a water drop, a drop of liquid metal, a portal, a black hole or like a genie, burn their way through the screen or shatter it like glass, an app that is already open can grow out of its preview, icons can wobble like jelly, flip like a coin or light up like neon, and all of it can be turned off
 
 ## Live wallpapers
 
-- 17 moving wallpapers behind your desktop icons: silk, liquid metal, liquid glass, lava, aurora, a black hole, deep space, neon drive, rain on a window and more. Two of them take your own photo
+- 18 moving wallpapers behind your desktop icons: silk, liquid metal, liquid glass, lava, aurora, prism, a black hole, deep space, neon drive, rain on a window and more. Two of them take your own photo
 - Each one keeps its own set-up: ready-made colours or your own, speed, size, brightness, film grain and how much it follows your mouse. They can move with your music, and Horizon follows the time of day
 - Light: the graphics card draws them, and they stop by themselves while a game or an app covers the desktop. The glass of the bar shows the wallpaper moving behind it
 - Your own Windows wallpaper stays as it is, and is back the moment you turn this off
 
 ## Cursor
 
-- A library of 27 animated pointers, 12 trails and 11 click effects. Pick one and it is on; change its size and colour
+- A library of 27 animated pointers, 20 trails and 16 click effects (plus 13 one-click presets including **Prism**). Pick one and it is on; change its size and colour
 - No added delay: the pointers are ordinary Windows cursors, which Windows itself draws and moves. Trails and click effects are drawn separately and rest while a game fills the screen
 
 ## Click sounds
@@ -184,14 +184,14 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 ## Checksums (SHA-256)
 
-Verify your `v2.3.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
+Verify your `v2.4.0` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`):
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-Setup.exe` | 1,728,000 bytes | `3BBDDC5833D6DD5C6E5E830B70C1ADA449390E159EAFA80F0A73CF4D38FE316E` |
-| `LiquidMetalDock-Portable.exe` | 1,364,992 bytes | `6278B97D14D76653FAB9393A73D831725C67690691443A025B0080FE87C8F15E` |
-| `LiquidMetalDock-Installer.zip` | 1,227,626 bytes | `17BC25E60B0C195EA8CD6411F8E69F695CC217242AE8B19486794DDF883E16DE` |
-| `LiquidMetalDock-Source.zip` | 506,274 bytes | `6D54D02495D614D075016DB41A0DCAB6BCEF6017077658C64F10369F21B91B07` |
+| `LiquidMetalDock-Setup.exe` | 1,743,360 bytes | `CB6823F6418F2224D4DD578338D58A0554E3F3C696F1022059796CBBE2D42863` |
+| `LiquidMetalDock-Portable.exe` | 1,380,352 bytes | `C44511912D549DB84D2C67808204D80B7360E0405600B348687BB5A66F25EDFF` |
+| `LiquidMetalDock-Installer.zip` | 1,233,674 bytes | `DCCAB8F1B61F3F28EE651B2EF7F393E04D5347AC9114D8ED72B5137778EFE2C2` |
+| `LiquidMetalDock-Source.zip` | 512,670 bytes | `E8853EA7FE701967EFD8A15152E08630EC27D1DF18ED1ECA0B4F608E1F27770A` |
 
 ## Project Docs
 
@@ -199,6 +199,7 @@ Verify your `v2.3.0` download using PowerShell (`Get-FileHash <file> -Algorithm 
 - [Contributing](CONTRIBUTING.md) — how to build, test, and send pull requests
 - [Security Policy](SECURITY.md) — reporting vulnerabilities and download verification
 - [Code of Conduct](CODE_OF_CONDUCT.md) — community guidelines
+- [Package Manifests (WinGet &amp; Scoop)](packaging/README.md) — package manager setup
 - [MIT License](LICENSE)
 
 Not connected to Microsoft.

@@ -33,7 +33,7 @@ public static class Wall
         K("Black hole", "Hole", "#0B0A14,#FF7A2E,#FFE7C2", 1), K("Deep space", "Nebula", "#0A0A24,#6A3FE0,#FF7FA8", 1), K("Horizon", "Hills", "#24407A,#C86B7E,#FFC79A", 1), K("Moonlight", "Ocean", "#0B1A33,#2C5A8E,#CFE4FF", 1),
         K("Rainy night", "Rain", "#101A33,#FF7A3C,#FFD08A", 1, true), K("Neon drive", "Neon", "#1A0B3A,#F0309E,#4FE6FF", 1), K("Light threads", "Threads", "#070A18,#3D6BFF,#9FF3FF", 1), K("Lava", "Lava", "#2A0618,#FF3D2E,#FFC24B", .8),
         K("Ink", "Ink", "#F2EFE9,#1C2A5E,#E0567A", .7), K("Gradient", "Mesh", "#1A1036,#FF5C8A,#FFC56B", .4), K("Contours", "Contours", "#0B1220,#2C5E8C,#9AE6FF", 1), K("Dots", "Dots", "#0B0C10,#5566FF,#E8ECFF", 1),
-        K("Your photo", "Picture", "#12325A,#2F8FC4,#CFF3FF", 1, true) };
+        K("Prism", "Prism", "#110B2E,#7B4DFF,#6BFFEC", .9), K("Your photo", "Picture", "#12325A,#2F8FC4,#CFF3FF", 1, true) };
     public static readonly string[] Palettes = { "Midnight|#0B0F2A,#3B4FD8,#BFD0FF", "Ocean|#04202E,#0E7FA8,#9FF0E6", "Aurora|#07162B,#1FD39A,#A98BFF", "Forest|#0C1A14,#2F7D55,#D8F2B0", "Sunset|#2A1040,#F2496B,#FFC06A", "Ember|#1A0808,#E8421F,#FFC24B", "Candy|#2B1055,#FF5CA8,#8AF0FF", "Orchid|#1C0B33,#8A3FFC,#FFB3E6", "Gold|#120D05,#A8732A,#FFE9B8", "Ice|#0E1C2C,#5EA7D8,#F2FBFF", "Rose|#2A1420,#C76B86,#FFE1D6", "Graphite|#0A0A0C,#5B606B,#F1F3F7", "Paper|#EFEBE4,#8C97AD,#33405C" };
     public static Kind Of(string name) { return Kinds.FirstOrDefault(k => k.Name == name) ?? Kinds[0]; }
     public static float[] Rgb(string three) // null when it is not three colours

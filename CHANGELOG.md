@@ -2,6 +2,16 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.4.0] — 2026-12-27
+
+### Added
+- **In-App `Auto` / `Dark` / `Light` Mode & 6 Surface Tones (`Settings > Look`):** Added `Appearance` (`Auto`, `Dark`, `Light` — `Auto` reads Windows `AppsUseLightTheme` for Glass) and `Surface tone` (`Vivid`, `Deep`, `Soft`, `Frost`, `Warm`, `Cool`) across the dock, previews, Quick Settings, and `GlowBorder` engine (`Liquid.cs`, `LiquidMetalDock.cs`, `Settings.xaml`).
+- **New Live Wallpaper #18 — `Prism` (`Wall.hlsl`, `Wall.cs`):** Added an iridescent liquid-prism caustic crystal shader that reacts to your mouse and ripples.
+- **New Dock Widget — `Theme switcher` (`Extra.cs`, `Widgets.cs`, `Carry.cs`):** Added a dock widget showing the live glowing theme orb — left-click cycles all 12 Border Glow themes, right-click switches `Auto` / `Dark` / `Light` and all 6 Tones.
+- **New Cursor FX Preset #13 — `Prism` (`Sparks.cs`, `Library.cs`):** Added orbiting diamond-star **`Prism`** trail and chromatic shockwave **`Prism Burst`** click effect (13 one-click presets total).
+- **Package Manifests & Funding:** Added Scoop manifest (`packaging/scoop/liquid-metal-dock.json`), WinGet singleton manifest (`packaging/winget/Samar-019.LiquidMetalDock.yaml`), `.github/FUNDING.yml`, and `scripts/optimize-media.ps1` (optional `ffmpeg` GIF → MP4/WebM script).
+- **Website Performance (`docs/index.html`):** Added `loading="lazy" decoding="async"` on below-the-fold showcase GIFs and added the **`Prism`** cursor effect live on the website (`13` total)!
+
 ## [v2.3.0] — 2026-12-26
 
 ### Added

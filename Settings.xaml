@@ -77,7 +77,7 @@
               <StackPanel Margin="0,9"><TextBlock Text="Custom cursor"/><TextBlock Style="{StaticResource Sub}" Text="Windows moves it itself, so it is exactly as quick as the normal one. Trails and click effects rest while a game fills the screen."/></StackPanel>
             </CheckBox>
           </Border>
-          <TextBlock Style="{StaticResource H}" Text="All 12 Cursor Effects (One-click presets)"/>
+          <TextBlock Style="{StaticResource H}" Text="All 13 Cursor Effects (One-click presets)"/>
           <ListBox x:Name="FxPresetList" Style="{StaticResource Four}" Margin="-5,-5,-5,18" AutomationProperties.Name="Cursor effect preset"/>
           <ListBox x:Name="CursorTab" Style="{StaticResource Seg}" Width="330" HorizontalAlignment="Left" Margin="0,0,0,18" SelectedIndex="0" AutomationProperties.Name="Library"><ListBoxItem>Pointers</ListBoxItem><ListBoxItem>Trails</ListBoxItem><ListBoxItem>Clicks</ListBoxItem></ListBox>
           <StackPanel x:Name="CursorPointers">
@@ -263,6 +263,22 @@
         <StackPanel x:Name="PageLook" Visibility="Collapsed">
           <TextBlock Style="{StaticResource Title}" Text="Look"/>
           <ListBox x:Name="StyleList" Style="{StaticResource Choices}" SelectedValue="{Binding Style}" AutomationProperties.Name="Style"/>
+          <TextBlock Style="{StaticResource H}" Text="Appearance &amp; tone"/>
+          <Border Style="{StaticResource Group}" Margin="0,0,0,18"><StackPanel>
+            <DockPanel Style="{StaticResource Row}">
+              <ListBox x:Name="AppearanceList" Style="{StaticResource Seg}" Width="264" DockPanel.Dock="Right" SelectedValue="{Binding Appearance}" AutomationProperties.Name="Appearance">
+                <ListBoxItem>Auto</ListBoxItem><ListBoxItem>Dark</ListBoxItem><ListBoxItem>Light</ListBoxItem>
+              </ListBox>
+              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Appearance"/><TextBlock Style="{StaticResource Sub}" Text="Auto follows Windows Dark/Light mode for Glass."/></StackPanel>
+            </DockPanel>
+            <Border Style="{StaticResource Line}"/>
+            <DockPanel Style="{StaticResource Row}">
+              <ListBox x:Name="ToneList" Style="{StaticResource Seg}" Width="402" DockPanel.Dock="Right" SelectedValue="{Binding Tone}" AutomationProperties.Name="Surface tone">
+                <ListBoxItem>Vivid</ListBoxItem><ListBoxItem>Deep</ListBoxItem><ListBoxItem>Soft</ListBoxItem><ListBoxItem>Frost</ListBoxItem><ListBoxItem>Warm</ListBoxItem><ListBoxItem>Cool</ListBoxItem>
+              </ListBox>
+              <TextBlock Style="{StaticResource Name}" Text="Surface tone"/>
+            </DockPanel>
+          </StackPanel></Border>
           <TextBlock Style="{StaticResource H}" Text="Border glow"/>
           <ListBox x:Name="BorderList" Style="{StaticResource Choices}" SelectedValue="{Binding BorderFx}" AutomationProperties.Name="Border glow">
             <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate></ListBox.ItemsPanel>

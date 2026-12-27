@@ -28,7 +28,7 @@ using Microsoft.Win32;
 using Path = System.IO.Path;
 [assembly: AssemblyTitle("Liquid Metal Dock")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
-[assembly: AssemblyVersion("2.3.0.0")]
+[assembly: AssemblyVersion("2.4.0.0")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup
@@ -41,6 +41,8 @@ public class AppGroup
 public class Settings : INotifyPropertyChanged
 {
     public string Style { get; set; }
+    public string Appearance { get; set; } // Auto, Dark, Light
+    public string Tone { get; set; } // Vivid, Deep, Soft, Frost, Warm, Cool
     public string BorderFx { get; set; } // Off + 12 themes: Rainbow, Neon, RGB, Aurora, Liquid Metal, Sunset, Ocean, Emerald, Sakura, Gold, Ice, Crimson
     public string Accent { get; set; }
     public string Layout { get; set; }
@@ -138,7 +140,7 @@ public class Settings : INotifyPropertyChanged
 
     public void ResetLook()
     {
-        Style = "Glass"; BorderFx = "Off"; Accent = "#34C759"; Layout = "Floating"; Position = "Bottom";
+        Style = "Glass"; Appearance = "Auto"; Tone = "Vivid"; BorderFx = "Off"; Accent = "#34C759"; Layout = "Floating"; Position = "Bottom";
         Opacity = 45; Blur = 24; IconSize = 30; Radius = 18; Gap = 6; Tiles = Liquid = true; HoverFx = "Calm"; LaunchStyle = "Water drop"; SwitchStyle = "Enlarge"; PanelFx = "Liquid"; Photo = ""; PhotoAt = 50; Plain = null;
         Notify();
     }
@@ -176,6 +178,8 @@ public class Settings : INotifyPropertyChanged
         s.WallLooks = (s.WallLooks ?? new Dictionary<string, WallLook>()).Where(p => p.Value != null && Wall.Kinds.Any(k => k.Name == p.Key)).ToDictionary(p => p.Key, p => p.Value); foreach (var l in s.WallLooks.Values) l.Fix();
         s.CursorColour = Colour(s.CursorColour); s.FxColour = Colour(s.FxColour);
         s.BorderFx = GlowBorder.Normalize(s.BorderFx);
+        s.Appearance = GlowBorder.NormalizeAppearance(s.Appearance);
+        s.Tone = GlowBorder.NormalizeTone(s.Tone);
         if (s.Events == null) s.Events = new Dictionary<string, List<string>>();
         if (s.Groups != null) { s.Groups.RemoveAll(g => g == null || g.Apps == null); foreach (var g in s.Groups) g.Apps.RemoveAll(a => a == null || a.Id == null); }
         try { ColorConverter.ConvertFromString(s.Accent); } catch { s.Accent = "#34C759"; }
@@ -384,7 +388,7 @@ public partial class Dock : Window
 
     void Apply()
     {
-        bool light = S.Style == "White";
+        bool light = S.Style == "White" || (S.Style == "Glass" && GlowBorder.ResolveLight(S.Appearance));
         var r = Application.Current.Resources;
         double tile = S.IconSize + 14;
         r["TextBrush"] = B(light ? "#1A1A1E" : "#FFFFFF");
@@ -406,9 +410,11 @@ public partial class Dock : Window
         bar.Height = tile + 14;
         liquid.Edge = light ? (Brush)B("#CCFFFFFF") : Goo.Ice(new LinearGradientBrush(Color.FromArgb(0x80, 255, 255, 255), Color.FromArgb(0x1F, 255, 255, 255), 90));
         Color c = (Color)ColorConverter.ConvertFromString(light ? "#FFFFFF" : S.Style == "Midnight" ? "#0A1030" : S.Style == "Black" ? "#000000" : S.Metal ? "#0F1014" : "#101014");
-        c.A = (byte)(S.Style == "Black" && Photo.File(S) == null ? 178 + S.Opacity * .77 : S.Opacity * 2.55);
+        double toneShift = S.Tone == "Deep" ? 15 : S.Tone == "Frost" ? -12 : S.Tone == "Soft" ? -6 : 0;
+        double effOp = Math.Max(10, Math.Min(100, S.Opacity + toneShift));
+        c.A = (byte)(S.Style == "Black" && Photo.File(S) == null ? 178 + effOp * .77 : effOp * 2.55);
         r["TintBrush"] = liquid.Tint = Goo.Ice(new SolidColorBrush(c)); liquid.Lay();
-        GlowBorder.Set(S.BorderFx);
+        GlowBorder.Set(S.BorderFx, S.Tone);
         if (GlowBorder.Active(S.BorderFx)) GlowBorder.Attach(PaintRim); else GlowBorder.Detach(PaintRim);
         PaintRim();
         WinKey.Enabled = S.WinKey && S.Bar; if (main == null) Tune();
@@ -1361,8 +1367,8 @@ public static class App
         var moved = Settings.Parse(File.ReadAllText(Path.Combine(to, "settings.json"))); ok(moved.Gap == 9 && moved.Pins[0] == Path.Combine(to, "pins", "a.lnk") && File.Exists(moved.Pins[0]) && moved.Pins[1] == "steam:1");
         ok(Crashed(unchecked((int)Native.Broken)) && Crashed(unchecked((int)0xE0434352)) && !Crashed(0) && !Crashed(1) && !Crashed(-1));
         var steel = new Settings(); steel.Pick("Liquid metal"); ok(steel.Metal && steel.Opacity == 30 && Settings.Parse(new JavaScriptSerializer().Serialize(steel)).Metal);
-        var bfx = new Settings { BorderFx = "Aurora" }; ok(GlowBorder.Modes.Length == 13 && new Settings().BorderFx == "Off" && Settings.Parse("{}").BorderFx == "Off" && Settings.Parse("{\"BorderFx\":\"Invalid\"}").BorderFx == "Off" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).BorderFx == "Aurora" && Settings.Parse("{\"BorderFx\":\"Sakura\"}").BorderFx == "Sakura" && GlowBorder.Modes.Skip(1).All(GlowBorder.Active) && !GlowBorder.Active("Off"));
-        ok(Dock.FxPresets.Length == 12 && Sparks.Trails.Contains("All Combo") && Sparks.Trails.Contains("Aurora") && Sparks.Trails.Contains("RGB") && Sparks.Trails.Contains("Liquid Metal") && Sparks.Trails.Contains("Ripple") && Sparks.Trails.Contains("Halo Ring") && Sparks.Trails.Contains("Glitch") && Sparks.Clicks.Contains("All Combo") && Sparks.Clicks.Contains("Neon Burst") && Sparks.Clicks.Contains("Liquid Metal") && Sparks.Clicks.Contains("Glitch"));
+        var bfx = new Settings { BorderFx = "Aurora", Appearance = "Light", Tone = "Frost" }; ok(GlowBorder.Modes.Length == 13 && GlowBorder.Appearances.Length == 3 && GlowBorder.Tones.Length == 6 && new Settings().BorderFx == "Off" && new Settings().Appearance == "Auto" && new Settings().Tone == "Vivid" && Settings.Parse("{}").BorderFx == "Off" && Settings.Parse("{\"BorderFx\":\"Invalid\",\"Appearance\":\"Nope\",\"Tone\":\"Bad\"}").Appearance == "Auto" && Settings.Parse("{\"Tone\":\"Bad\"}").Tone == "Vivid" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).BorderFx == "Aurora" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).Appearance == "Light" && Settings.Parse(new JavaScriptSerializer().Serialize(bfx)).Tone == "Frost" && Settings.Parse("{\"BorderFx\":\"Sakura\"}").BorderFx == "Sakura" && GlowBorder.Modes.Skip(1).All(GlowBorder.Active) && !GlowBorder.Active("Off"));
+        ok(Dock.FxPresets.Length == 13 && Wall.Kinds.Any(k => k.Name == "Prism") && Dock.WidgetName("theme") == "Theme switcher" && Sparks.Trails.Contains("All Combo") && Sparks.Trails.Contains("Prism") && Sparks.Trails.Contains("Aurora") && Sparks.Trails.Contains("RGB") && Sparks.Trails.Contains("Liquid Metal") && Sparks.Trails.Contains("Ripple") && Sparks.Trails.Contains("Halo Ring") && Sparks.Trails.Contains("Glitch") && Sparks.Clicks.Contains("All Combo") && Sparks.Clicks.Contains("Prism Burst") && Sparks.Clicks.Contains("Neon Burst") && Sparks.Clicks.Contains("Liquid Metal") && Sparks.Clicks.Contains("Glitch"));
         var gl = Glass.Make(new byte[80 * 40 * 4], 80, 40, 12, 5); ok(gl.PixelWidth == 80);
         ok(Settings.Parse("{\"IconSize\":26.7477}").IconSize == 27);
         // settings from the version with one switch per widget

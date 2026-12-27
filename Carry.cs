@@ -231,7 +231,7 @@ public class WidgetPage : Grid
     {
         Section("Time and plans", "clock weather sun event count zone timer stopwatch note todo water".Split(' '));
         Section("Your PC", ("system graph busy gpu net ping disk" + (Dock.HasBattery ? " battery" : "") + " bin").Split(' '));
-        Section("Controls", "quick volume mixer output mic bright awake shot pick desktop tray".Split(' '));
+        Section("Controls", "quick volume mixer output mic bright awake shot pick desktop tray theme".Split(' '));
         Section("Music", "playing media waves".Split(' '));
         Section("AI", new[] { "ai" });
         var bars = new CheckBox { Content = "Show 5-hour and weekly usage bars on the Claude widget", IsChecked = S.AiBars, Margin = new Thickness(2, 0, 0, 4) };

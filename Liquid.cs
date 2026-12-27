@@ -322,12 +322,14 @@ public class LiquidBar : Surface
     static readonly Brush faint = Goo.Ice(new SolidColorBrush(Color.FromArgb(1, 0, 0, 0))); // should the shader ever not run, there is nothing to see
 }
 
-// Shared animated multi-colour border glow (all 12 website themes + Off) for the dock, previews, and panels.
+// Shared animated multi-colour border glow (all 12 website themes + Off), Appearance & Surface Tones for the dock, previews, and panels.
 public static class GlowBorder
 {
     public static readonly string[] Modes = new[] { "Off", "Rainbow", "Neon", "RGB", "Aurora", "Liquid Metal", "Sunset", "Ocean", "Emerald", "Sakura", "Gold", "Ice", "Crimson" };
+    public static readonly string[] Appearances = new[] { "Auto", "Dark", "Light" };
+    public static readonly string[] Tones = new[] { "Vivid", "Deep", "Soft", "Frost", "Warm", "Cool" };
     public static double Phase { get; private set; }
-    static string mode = "Off";
+    static string mode = "Off", tone = "Vivid";
     static readonly System.Collections.Generic.HashSet<Action> listeners = new System.Collections.Generic.HashSet<Action>();
     static readonly DispatcherTimer clock = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
     static DateTime last = DateTime.UtcNow;
@@ -352,10 +354,44 @@ public static class GlowBorder
         foreach (var k in Modes) if (string.Equals(k, m, StringComparison.OrdinalIgnoreCase)) return k;
         return "Off";
     }
+    public static string NormalizeAppearance(string a)
+    {
+        if (string.IsNullOrEmpty(a)) return "Auto";
+        foreach (var k in Appearances) if (string.Equals(k, a, StringComparison.OrdinalIgnoreCase)) return k;
+        return "Auto";
+    }
+    public static string NormalizeTone(string t)
+    {
+        if (string.IsNullOrEmpty(t)) return "Vivid";
+        foreach (var k in Tones) if (string.Equals(k, t, StringComparison.OrdinalIgnoreCase)) return k;
+        return "Vivid";
+    }
+    public static bool ResolveLight(string appearance)
+    {
+        string a = NormalizeAppearance(appearance);
+        if (a == "Light") return true;
+        if (a == "Dark") return false;
+        try
+        {
+            using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
+                if (k != null) { object v = k.GetValue("AppsUseLightTheme"); if (v is int) return (int)v != 0; }
+        }
+        catch { }
+        return false;
+    }
+    public static double ToneScale(string t)
+    {
+        t = NormalizeTone(t);
+        if (t == "Deep") return 0.78;
+        if (t == "Soft") return 0.56;
+        if (t == "Frost") return 0.88;
+        return 1.0;
+    }
     public static bool Active(string m) { return Normalize(m) != "Off"; }
-    public static void Set(string m)
+    public static void Set(string m, string newTone = null)
     {
         mode = Normalize(m);
+        if (newTone != null) tone = NormalizeTone(newTone);
         last = DateTime.UtcNow;
         if (mode != "Off" && listeners.Count > 0 && SystemParameters.ClientAreaAnimation) { if (!clock.IsEnabled) clock.Start(); }
         else clock.Stop();
@@ -382,11 +418,19 @@ public static class GlowBorder
         return Color.FromArgb(a, (byte)Math.Round(ch(h + 1.0 / 3) * 255), (byte)Math.Round(ch(h) * 255), (byte)Math.Round(ch(h - 1.0 / 3) * 255));
     }
 
+    static Color TintTone(Color c)
+    {
+        if (tone == "Warm") return Pointer.Mix(c, Color.FromArgb(c.A, 255, 184, 107), 0.18);
+        if (tone == "Cool") return Pointer.Mix(c, Color.FromArgb(c.A, 107, 232, 255), 0.18);
+        if (tone == "Frost") return Pointer.Mix(c, Color.FromArgb(c.A, 224, 244, 255), 0.16);
+        return c;
+    }
+
     static void AddHexStops(GradientStopCollection stops, byte alpha, params string[] hex)
     {
         for (int i = 0; i < hex.Length; i++)
         {
-            var c = (Color)ColorConverter.ConvertFromString(hex[i]);
+            var c = TintTone((Color)ColorConverter.ConvertFromString(hex[i]));
             stops.Add(new GradientStop(Color.FromArgb(alpha, c.R, c.G, c.B), i / (double)(hex.Length - 1)));
         }
     }
@@ -430,6 +474,8 @@ public static class GlowBorder
         m = Normalize(m);
         if (m == "Off" || opacity <= 0.01 || rect.Width < 4 || rect.Height < 4) return;
         double r = Math.Max(0, Math.Min(radius, Math.Min(rect.Width, rect.Height) / 2));
+        double ts = ToneScale(tone);
+        opacity *= ts;
         bool pushed = opacity < 0.99;
         if (pushed) dc.PushOpacity(Goo.Clamp(opacity));
         dc.DrawRoundedRectangle(null, Goo.Ice(new Pen(Brush(m, Phase, 46), thickness + 5.0)), rect, r, r);
@@ -442,6 +488,8 @@ public static class GlowBorder
     {
         m = Normalize(m);
         if (m == "Off" || shape == null || opacity <= 0.01) return;
+        double ts = ToneScale(tone);
+        opacity *= ts;
         bool pushed = opacity < 0.99;
         if (pushed) dc.PushOpacity(Goo.Clamp(opacity));
         dc.DrawGeometry(null, Goo.Ice(new Pen(Brush(m, Phase, 44), thickness + 5.2)), shape);

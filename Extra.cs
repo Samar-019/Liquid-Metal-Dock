@@ -312,6 +312,15 @@ public partial class Dock
                 return true;
             case "shot": w.View = Tile(icon("\uE722"), "Take a screenshot", delegate { Native.Keys(0x5B, 0x10, 0x53); }); return true;
             case "desktop": w.View = Tile(icon("\uE7F4"), "Show the desktop", delegate { Native.Keys(0x5B, 0x44); }); return true;
+            case "theme":
+                var orb = new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Margin = new Thickness(8, 0, 6, 0), Stroke = B("#80FFFFFF"), StrokeThickness = 1 };
+                Action drawOrb = delegate { orb.Fill = S.BorderFx == "Off" ? (Brush)B("#66FFFFFF") : GlowBorder.Brush(S.BorderFx, 0.14); a.Text = S.BorderFx == "Off" ? "Theme" : S.BorderFx; b.Text = S.Appearance + " \u00B7 " + S.Tone; };
+                Action applyLook = delegate { S.Notify(); Save(); foreach (var d in All.ToList()) d.Apply(); drawOrb(); };
+                two(orb, 76, "Theme switcher (click to cycle 12 themes, right-click for Auto/Dark/Light & Tones)", delegate { if (preview) return; int idx = Array.IndexOf(GlowBorder.Modes, GlowBorder.Normalize(S.BorderFx)); S.BorderFx = GlowBorder.Modes[(idx + 1) % GlowBorder.Modes.Length]; applyLook(); });
+                Menu(w.View, () => GlowBorder.Appearances.Select(ap => Entry("Mode: " + ap + (S.Appearance == ap ? " \u2713" : ""), delegate { S.Appearance = ap; applyLook(); })).Concat(GlowBorder.Tones.Select(tn => Entry("Tone: " + tn + (S.Tone == tn ? " \u2713" : ""), delegate { S.Tone = tn; applyLook(); }))).ToList());
+                drawOrb();
+                w.Update = drawOrb;
+                return true;
         }
         return false;
     }
