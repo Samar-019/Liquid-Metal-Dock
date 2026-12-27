@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.3/LiquidMetalDock-Portable.exe",
-            "hash": "D09D2822A4A8B2105229348BB2A1BA0C9190561D0AADCB41139ECDFDB10D6FA3",
+            "hash": "4949B048254F11CC5DC1CF90B3CA9FEA36F0D6E7F462BC4ECDF260FE4B93EE07",
             "bin": [
                 [
                     "LiquidMetalDock-Portable.exe",
