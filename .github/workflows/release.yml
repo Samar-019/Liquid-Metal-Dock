@@ -91,8 +91,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ steps.meta.outputs.tag }}"
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -ne 0) {
+          $ErrorActionPreference = 'Continue'
+          gh release view $tag 1>$null 2>$null
+          $exists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = 'Stop'
+          if (-not $exists) {
             gh release create $tag --title "Liquid Metal Dock $tag" --generate-notes --latest
           }
           gh release upload $tag `
