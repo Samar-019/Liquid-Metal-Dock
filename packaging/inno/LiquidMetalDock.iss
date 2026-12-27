@@ -2,7 +2,7 @@
 ; Features dynamic Dark/Light Windows 11 styling, high-DPI custom artwork,
 ; initial Look/Theme/Tone personalization, and clean per-user installation.
 #define MyAppName "Liquid Metal Dock"
-#define MyAppVersion "2.4.1"
+#define MyAppVersion "2.4.2"
 #define MyAppPublisher "Samar-019"
 #define MyAppURL "https://github.com/Samar-019/Liquid-Metal-Dock"
 #define MyAppExeName "LiquidMetalDock.exe"
@@ -44,7 +44,7 @@ WizardSmallImageFileDynamicDark=wizard-small-dark.bmp
 WizardImageStretch=yes
 
 ; PE Version Metadata
-VersionInfoVersion=2.4.1.0
+VersionInfoVersion=2.4.2.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Modern Installer (MIT License)
 VersionInfoCopyright=Copyright (c) 2026 {#MyAppPublisher} (MIT License)

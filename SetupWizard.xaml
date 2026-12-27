@@ -1,59 +1,886 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Liquid Metal Dock Setup" Width="580" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
-        Background="#141417" Foreground="#F4F4F6" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5" UseLayoutRounding="True">
-  <StackPanel Margin="28,24">
-    <DockPanel Margin="0,0,0,18">
-      <Image x:Name="AppIcon" Width="52" Height="52" Margin="0,0,16,0" VerticalAlignment="Center"/>
-      <StackPanel VerticalAlignment="Center">
-        <TextBlock Text="Liquid Metal Dock Setup" FontSize="22" FontWeight="SemiBold"/>
-        <TextBlock Text="Version 2.4.1  &#x2022;  All-in-One Windows 11 Installer" FontSize="12.5" Foreground="#9A9AA6" Margin="0,2,0,0"/>
-      </StackPanel>
-    </DockPanel>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Liquid Metal Dock Installer"
+        Width="616" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="13.5"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
 
-    <Border Background="#0DFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,14" Margin="0,0,0,14">
-      <StackPanel>
-        <TextBlock Text="Taskbar Style" FontWeight="SemiBold" Margin="0,0,0,8"/>
-        <ListBox x:Name="Styles" SelectedValuePath="Content" SelectedIndex="0" Margin="0,0,0,4">
-          <ListBoxItem>Glass</ListBoxItem>
-          <ListBoxItem>Liquid metal</ListBoxItem>
-          <ListBoxItem>Midnight</ListBoxItem>
-          <ListBoxItem>Black</ListBoxItem>
-          <ListBoxItem>White</ListBoxItem>
-        </ListBox>
-      </StackPanel>
-    </Border>
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="40"
+                        ResizeBorderThickness="0"
+                        GlassFrameThickness="-1"
+                        CornerRadius="0"
+                        UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
 
-    <Border Background="#0DFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,10" Margin="0,0,0,14">
-      <StackPanel>
-        <CheckBox x:Name="AutoStart" IsChecked="True" Content="Start Liquid Metal Dock when Windows starts"/>
-        <CheckBox x:Name="AutoHide" IsChecked="False" Content="Hide taskbar while using apps"/>
-        <CheckBox x:Name="StartShortcut" IsChecked="True" Content="Create Start menu shortcut"/>
-        <CheckBox x:Name="DesktopShortcut" IsChecked="True" Content="Create Desktop shortcut"/>
-        <CheckBox x:Name="LaunchNow" IsChecked="True" Content="Launch Liquid Metal Dock after installation"/>
-      </StackPanel>
-    </Border>
+  <Window.Resources>
+    <!-- Dynamic theme tokens (populated at runtime from Windows AppsUseLightTheme) -->
+    <SolidColorBrush x:Key="WindowFallbackBg" Color="#202020"/>
+    <SolidColorBrush x:Key="MicaTintBg" Color="#40202020"/>
+    <SolidColorBrush x:Key="CardBg" Color="#0FFFFFFF"/>
+    <SolidColorBrush x:Key="CardBgAlt" Color="#0AFFFFFF"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#19FFFFFF"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#C5FFFFFF"/>
+    <SolidColorBrush x:Key="TextTertiary" Color="#93FFFFFF"/>
+    <SolidColorBrush x:Key="ControlBg" Color="#10FFFFFF"/>
+    <SolidColorBrush x:Key="ControlHover" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="ControlPressed" Color="#0BFFFFFF"/>
+    <SolidColorBrush x:Key="ControlBorder" Color="#1DFFFFFF"/>
+    <SolidColorBrush x:Key="ControlBottomBorder" Color="#8AFFFFFF"/>
+    <SolidColorBrush x:Key="PopupBg" Color="#2C2C2C"/>
+    <SolidColorBrush x:Key="PopupBorder" Color="#22FFFFFF"/>
+    <SolidColorBrush x:Key="BadgeBg" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="BadgeBorder" Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#60CDFF"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#56BBE8"/>
+    <SolidColorBrush x:Key="AccentPressed" Color="#4AA8D1"/>
+    <SolidColorBrush x:Key="AccentText" Color="#000000"/>
+    <SolidColorBrush x:Key="TrackBg" Color="#2AFFFFFF"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#6CCB5F"/>
+    <SolidColorBrush x:Key="SuccessSoftBg" Color="#226CCB5F"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="#FF99A4"/>
+    <SolidColorBrush x:Key="ErrorSoftBg" Color="#33442726"/>
+    <SolidColorBrush x:Key="ErrorBorder" Color="#4DFF99A4"/>
+    <SolidColorBrush x:Key="CaptionHover" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="CloseHover" Color="#C42B1C"/>
+    <SolidColorBrush x:Key="IconTileBg" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="IconTileBorder" Color="#22FFFFFF"/>
+    <SolidColorBrush x:Key="FooterBg" Color="#12000000"/>
+    <SolidColorBrush x:Key="FocusStroke" Color="#FFFFFF"/>
 
-    <Border Background="#0DFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="18,12" Margin="0,0,0,14">
-      <StackPanel>
-        <DockPanel>
-          <TextBlock Text="Weather city (optional)" VerticalAlignment="Center" Margin="0,0,12,0"/>
-          <TextBox x:Name="City" MaxLength="80"/>
-        </DockPanel>
-        <TextBlock x:Name="InstallPath" FontSize="11.5" Foreground="#8C8C98" Margin="0,10,0,0" TextWrapping="Wrap"/>
-      </StackPanel>
-    </Border>
+    <!-- Subtle keyboard focus visual -->
+    <Style x:Key="FluentFocus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Rectangle Margin="-2" Stroke="{DynamicResource FocusStroke}" StrokeThickness="1.5" RadiusX="6" RadiusY="6" SnapsToDevicePixels="True"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
 
-    <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="0,0,0,12">
-      <TextBlock x:Name="StatusText" Text="Ready to install" FontSize="12.5" Foreground="#C4C4CC" Margin="0,0,0,6"/>
-      <ProgressBar x:Name="Bar" Style="{StaticResource Bar}" Height="7" Minimum="0" Maximum="100" Value="0"/>
-    </StackPanel>
+    <!-- Subtle thin Fluent ScrollBar for expanded content -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="7"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="1,2">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{DynamicResource TrackBg}" CornerRadius="2.5" Margin="1"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
 
-    <DockPanel Margin="0,6,0,0">
-      <TextBlock DockPanel.Dock="Left" Text="No admin rights required" FontSize="11.5" Foreground="#8C8C98" VerticalAlignment="Center"/>
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button x:Name="CancelBtn" Style="{StaticResource Pill}" Content="Cancel" IsCancel="True" Margin="0,0,10,0"/>
-        <Button x:Name="InstallBtn" Style="{StaticResource Pill}" Background="#34C759" Foreground="#101014" FontWeight="SemiBold" Content="Install Liquid Metal Dock" IsDefault="True" MinWidth="170"/>
-      </StackPanel>
-    </DockPanel>
-  </StackPanel>
+    <!-- Titlebar caption buttons -->
+    <Style x:Key="CaptionBtn" TargetType="Button">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.72"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="CloseCaptionBtn" TargetType="Button" BasedOn="{StaticResource CaptionBtn}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CloseHover}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#B02618"/>
+                <Setter Property="Foreground" Value="#E0FFFFFF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent Accent Primary Button (Windows 11 App Installer Install/Update button) -->
+    <Style x:Key="AccentBtn" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="MinWidth" Value="108"/>
+      <Setter Property="Padding" Value="18,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentPressed}"/>
+                <Setter TargetName="Bd" Property="Opacity" Value="0.9"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent Secondary Button -->
+    <Style x:Key="SecondaryBtn" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource ControlBg}"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="MinWidth" Value="96"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlPressed}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.42"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Subtle inline link / pill button -->
+    <Style x:Key="SubtleBtn" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlPressed}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 CheckBox (rounded 18x18 square with animated check feel) -->
+    <Style x:Key="FluentCheck" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+              <Border x:Name="Box" Width="18" Height="18" CornerRadius="4"
+                      Background="{DynamicResource ControlBg}"
+                      BorderBrush="{DynamicResource ControlBottomBorder}"
+                      BorderThickness="1" VerticalAlignment="Center" Margin="0,0,9,0">
+                <Path x:Name="Mark" Data="M 3.5,9.2 L 7.2,12.8 L 14.5,5.2"
+                      Stroke="{DynamicResource AccentText}" StrokeThickness="1.9"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                      Visibility="Collapsed" SnapsToDevicePixels="False"/>
+              </Border>
+              <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{DynamicResource ControlHover}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <MultiTrigger>
+                <MultiTrigger.Conditions>
+                  <Condition Property="IsChecked" Value="True"/>
+                  <Condition Property="IsMouseOver" Value="True"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentHover}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentHover}"/>
+              </MultiTrigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 ComboBoxItem -->
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="Margin" Value="4,1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Grid>
+              <Border x:Name="Bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="SelPill" Width="3" Height="16" CornerRadius="1.5"
+                      Background="{DynamicResource AccentBrush}"
+                      HorizontalAlignment="Left" VerticalAlignment="Center"
+                      Margin="2,0,0,0" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHover}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlBg}"/>
+                <Setter TargetName="SelPill" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 ComboBox -->
+    <Style x:Key="FluentCombo" TargetType="ComboBox">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="ToggleBtn" Focusable="False" ClickMode="Press"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="{DynamicResource ControlBg}"
+                            BorderBrush="{DynamicResource ControlBorder}" BorderThickness="1"
+                            CornerRadius="5">
+                      <Grid>
+                        <TextBlock Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="10" Foreground="{DynamicResource TextSecondary}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                      </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHover}"/>
+                      </Trigger>
+                      <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlPressed}"/>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter IsHitTestVisible="False"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                Margin="11,0,28,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+              <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                     AllowsTransparency="True" Focusable="False" PopupAnimation="Slide" VerticalOffset="2">
+                <Border Background="{DynamicResource PopupBg}"
+                        BorderBrush="{DynamicResource PopupBorder}" BorderThickness="1"
+                        CornerRadius="7" Padding="0,4" Margin="0,0,0,6"
+                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                        MaxHeight="230">
+                  <Border.Effect>
+                    <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.32" Color="#000000"/>
+                  </Border.Effect>
+                  <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 TextBox with bottom accent underline when focused -->
+    <Style x:Key="FluentTextBox" TargetType="TextBox">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Grid>
+              <Border x:Name="Bd" Background="{DynamicResource ControlBg}"
+                      BorderBrush="{DynamicResource ControlBorder}" BorderThickness="1"
+                      CornerRadius="5" Padding="10,0">
+                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="AccentLine" Height="2" VerticalAlignment="Bottom"
+                      Background="{DynamicResource AccentBrush}" CornerRadius="0,0,4,4"
+                      Margin="1,0" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHover}"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="AccentLine" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 Thin Rounded ProgressBar -->
+    <Style x:Key="FluentBar" TargetType="ProgressBar">
+      <Setter Property="Height" Value="5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" Background="{DynamicResource TrackBg}" CornerRadius="2.5"/>
+              <Border x:Name="PART_Indicator" Background="{DynamicResource AccentBrush}" CornerRadius="2.5" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent 2 Expander Header -->
+    <Style x:Key="FluentExpander" TargetType="Expander">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Expander">
+            <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                    BorderThickness="1" CornerRadius="8">
+              <StackPanel>
+                <ToggleButton IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                              Cursor="Hand" FocusVisualStyle="{StaticResource FluentFocus}">
+                  <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton">
+                      <Border x:Name="Hdr" Background="Transparent" CornerRadius="7" Padding="14,10">
+                        <DockPanel>
+                          <TextBlock x:Name="Chev" DockPanel.Dock="Right" Text="&#xE70D;"
+                                     FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                     FontSize="10" Foreground="{DynamicResource TextSecondary}"
+                                     VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                            <TextBlock.RenderTransform>
+                              <RotateTransform Angle="0"/>
+                            </TextBlock.RenderTransform>
+                          </TextBlock>
+                          <ContentPresenter VerticalAlignment="Center"/>
+                        </DockPanel>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="Hdr" Property="Background" Value="{DynamicResource ControlHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                          <Setter TargetName="Chev" Property="RenderTransform">
+                            <Setter.Value>
+                              <RotateTransform Angle="180"/>
+                            </Setter.Value>
+                          </Setter>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </ToggleButton.Template>
+                  <ContentPresenter ContentSource="Header"/>
+                </ToggleButton>
+                <Border x:Name="ContentHost" BorderBrush="{DynamicResource DividerBrush}"
+                        BorderThickness="0,1,0,0" Padding="14,11,14,13" Visibility="Collapsed">
+                  <ContentPresenter/>
+                </Border>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsExpanded" Value="True">
+                <Setter TargetName="ContentHost" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border x:Name="RootSurface" Background="{DynamicResource MicaTintBg}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <!-- Custom Windows 11 App Installer Title Bar -->
+      <Grid Grid.Row="0" Background="Transparent">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <TextBlock Text="&#xE7B8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                     FontSize="13" Foreground="{DynamicResource AccentBrush}"
+                     VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <TextBlock Text="Liquid Metal Dock Installer" FontSize="12"
+                     Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="ThemeBtn" Style="{StaticResource CaptionBtn}" Width="40"
+                  Content="&#xE793;" ToolTip="Switch Light / Dark theme"
+                  AutomationProperties.Name="Switch theme"/>
+          <Button x:Name="MinBtn" Style="{StaticResource CaptionBtn}"
+                  Content="&#xE921;" ToolTip="Minimize"
+                  AutomationProperties.Name="Minimize"/>
+          <Button x:Name="CloseBtn" Style="{StaticResource CloseCaptionBtn}"
+                  Content="&#xE8BB;" ToolTip="Close"
+                  AutomationProperties.Name="Close"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Shared Hero Header (Pinned across Ready -> Installing -> Complete, authentic MSIX layout) -->
+      <Grid Grid.Row="1" Margin="28,10,28,18">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,22,0">
+          <TextBlock x:Name="Headline" Text="Install Liquid Metal Dock?"
+                     FontFamily="Segoe UI Variable Display, Segoe UI"
+                     FontSize="24" FontWeight="SemiBold"
+                     Foreground="{DynamicResource TextPrimary}"/>
+
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <TextBlock Text="Publisher:" FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,0,5,0"/>
+            <TextBlock Text="Samar-019" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+            <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                       FontSize="11" Foreground="{DynamicResource SuccessBrush}"
+                       VerticalAlignment="Center" Margin="6,1,0,0" ToolTip="Open-source MIT project"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+            <TextBlock Text="Version:" FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,0,5,0"/>
+            <TextBlock x:Name="VersionText" Text="2.4.2.0" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+            <Border x:Name="InstalledBadge" Visibility="Collapsed"
+                    Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+              <TextBlock x:Name="InstalledBadgeText" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+            </Border>
+          </StackPanel>
+
+          <!-- Compact MSIX-style metadata chips -->
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Border Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="7,2" Margin="0,0,6,0">
+              <TextBlock Text="x64 · Windows 11" FontSize="11.5" Foreground="{DynamicResource TextSecondary}"/>
+            </Border>
+            <Border Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="7,2" Margin="0,0,6,0">
+              <TextBlock Text="MIT Open Source" FontSize="11.5" Foreground="{DynamicResource TextSecondary}"/>
+            </Border>
+            <Border Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
+                    BorderThickness="1" CornerRadius="4" Padding="7,2">
+              <TextBlock x:Name="SizeText" Text="~1.4 MB" FontSize="11.5" Foreground="{DynamicResource TextSecondary}"/>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Right-side Hero App Icon -->
+        <Border Grid.Column="1" Width="80" Height="80" VerticalAlignment="Center"
+                Background="Transparent" CornerRadius="18">
+          <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Direction="270" Opacity="0.28" Color="#000000"/>
+          </Border.Effect>
+          <Image x:Name="AppIcon" Width="80" Height="80"
+                 RenderOptions.BitmapScalingMode="HighQuality"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+      </Grid>
+
+      <!-- Main Body Area (Scrollable when expanded so footer never clips behind taskbar) -->
+      <ScrollViewer x:Name="BodyScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled" MaxHeight="440"
+                    Padding="28,0,28,18" Focusable="False">
+      <Grid>
+
+        <!-- VIEW 1: Ready to Install / Update -->
+        <StackPanel x:Name="ReadyView" Visibility="Visible">
+
+          <!-- Inline Error InfoBar (replaces MessageBox on error) -->
+          <Border x:Name="ErrorBar" Visibility="Collapsed"
+                  Background="{DynamicResource ErrorSoftBg}" BorderBrush="{DynamicResource ErrorBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
+            <DockPanel>
+              <TextBlock Text="&#xEA39;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                         FontSize="15" Foreground="{DynamicResource ErrorBrush}"
+                         VerticalAlignment="Top" Margin="0,1,10,0"/>
+              <StackPanel>
+                <TextBlock Text="Installation failed" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource ErrorBrush}"/>
+                <TextBlock x:Name="ErrorText" FontSize="12" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <!-- Compact summary + Customize toggle -->
+          <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,8">
+            <DockPanel>
+              <Button x:Name="ToggleCustomBtn" DockPanel.Dock="Right" Style="{StaticResource SubtleBtn}" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="CustomBtnLabel" Text="Customize" Margin="0,0,5,0"/>
+                  <TextBlock x:Name="CustomChev" Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="9" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                           FontSize="14" Foreground="{DynamicResource AccentBrush}"
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <StackPanel>
+                  <TextBlock Text="Per-user install · No administrator rights required" FontSize="13" FontWeight="Medium"/>
+                  <TextBlock x:Name="QuickSummary" Text="Glass style  ·  Auto appearance  ·  Start with Windows"
+                             FontSize="11.5" Foreground="{DynamicResource TextTertiary}" Margin="0,1,0,0"/>
+                </StackPanel>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <!-- Expandable Customization Drawer -->
+          <Border x:Name="CustomPanel" Visibility="Collapsed"
+                  Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="15,11" Margin="0,0,0,8">
+            <StackPanel>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="12"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="Dock style" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                  <ComboBox x:Name="Styles" Style="{StaticResource FluentCombo}" SelectedIndex="0">
+                    <ComboBoxItem Content="Glass"/>
+                    <ComboBoxItem Content="Liquid metal"/>
+                    <ComboBoxItem Content="Midnight"/>
+                    <ComboBoxItem Content="Black"/>
+                    <ComboBoxItem Content="White"/>
+                  </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Appearance" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                  <ComboBox x:Name="AppearanceBox" Style="{StaticResource FluentCombo}" SelectedIndex="0">
+                    <ComboBoxItem Content="Auto"/>
+                    <ComboBoxItem Content="Dark"/>
+                    <ComboBoxItem Content="Light"/>
+                  </ComboBox>
+                </StackPanel>
+              </Grid>
+
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="12"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="Surface tone" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                  <ComboBox x:Name="ToneBox" Style="{StaticResource FluentCombo}" SelectedIndex="0">
+                    <ComboBoxItem Content="Vivid"/>
+                    <ComboBoxItem Content="Deep"/>
+                    <ComboBoxItem Content="Soft"/>
+                    <ComboBoxItem Content="Frost"/>
+                    <ComboBoxItem Content="Warm"/>
+                    <ComboBoxItem Content="Cool"/>
+                  </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="Border glow theme" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                  <ComboBox x:Name="GlowBox" Style="{StaticResource FluentCombo}" SelectedIndex="0">
+                    <ComboBoxItem Content="Rainbow"/>
+                    <ComboBoxItem Content="Neon"/>
+                    <ComboBoxItem Content="RGB"/>
+                    <ComboBoxItem Content="Aurora"/>
+                    <ComboBoxItem Content="Liquid Metal"/>
+                    <ComboBoxItem Content="Sunset"/>
+                    <ComboBoxItem Content="Ocean"/>
+                    <ComboBoxItem Content="Emerald"/>
+                    <ComboBoxItem Content="Sakura"/>
+                    <ComboBoxItem Content="Gold"/>
+                    <ComboBoxItem Content="Ice"/>
+                    <ComboBoxItem Content="Crimson"/>
+                    <ComboBoxItem Content="Off"/>
+                  </ComboBox>
+                </StackPanel>
+              </Grid>
+
+              <StackPanel Margin="0,0,0,10">
+                <TextBlock Text="Weather city (optional)" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                <Grid>
+                  <TextBox x:Name="City" Style="{StaticResource FluentTextBox}" MaxLength="80" AutomationProperties.Name="Weather city"/>
+                  <TextBlock x:Name="CityHint" Text="e.g. Mumbai, London, Tokyo" FontSize="12.5"
+                             Foreground="{DynamicResource TextTertiary}" Margin="11,0,0,0"
+                             VerticalAlignment="Center" IsHitTestVisible="False"/>
+                </Grid>
+              </StackPanel>
+
+              <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,0,0,9"/>
+
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="12"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <CheckBox x:Name="AutoStart" Grid.Row="0" Grid.Column="0" Style="{StaticResource FluentCheck}"
+                          IsChecked="True" Content="Start with Windows" Margin="0,0,0,8"/>
+                <CheckBox x:Name="AutoHide" Grid.Row="0" Grid.Column="2" Style="{StaticResource FluentCheck}"
+                          IsChecked="False" Content="Auto-hide dock" Margin="0,0,0,8"/>
+                <CheckBox x:Name="StartShortcut" Grid.Row="1" Grid.Column="0" Style="{StaticResource FluentCheck}"
+                          IsChecked="True" Content="Start menu shortcut"/>
+                <CheckBox x:Name="DesktopShortcut" Grid.Row="1" Grid.Column="2" Style="{StaticResource FluentCheck}"
+                          IsChecked="True" Content="Desktop shortcut"/>
+              </Grid>
+
+              <CheckBox x:Name="ApplyPrefs" Visibility="Collapsed" Style="{StaticResource FluentCheck}"
+                        IsChecked="False" Margin="0,10,0,0"
+                        Content="Overwrite my existing look &amp; behavior settings"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Capabilities & Package Details Expander (authentic MSIX App Installer section) -->
+          <Expander x:Name="CapExpander" Style="{StaticResource FluentExpander}" IsExpanded="False">
+            <Expander.Header>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                           FontSize="13" Foreground="{DynamicResource TextSecondary}"
+                           VerticalAlignment="Center" Margin="0,0,9,0"/>
+                <TextBlock Text="Capabilities &amp; package details" FontSize="13" FontWeight="Medium"/>
+              </StackPanel>
+            </Expander.Header>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,9,0"/>
+                <TextBlock Text="Installs LiquidMetalDock.exe into your user Programs folder" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,9,0"/>
+                <TextBlock Text="Saves dock settings in Local AppData and registers Installed Apps entry" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="&#xE7E8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,9,0"/>
+                <TextBlock Text="Optionally registers a least-privilege Windows logon task &amp; shortcuts" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="&#xE777;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,9,0"/>
+                <TextBlock Text="Restores your normal Windows taskbar cleanly on uninstall" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+
+              <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,0,0,9"/>
+
+              <TextBlock x:Name="InstallPath" FontSize="11.5" Foreground="{DynamicResource TextTertiary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+              <DockPanel>
+                <Button x:Name="CopyHashBtn" DockPanel.Dock="Right" Style="{StaticResource SubtleBtn}" Padding="6,2" Margin="6,0,0,0" ToolTip="Copy full SHA-256 hash">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="CopyHashIcon" Text="&#xE8C8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="CopyHashLabel" Text="Copy" FontSize="11"/>
+                  </StackPanel>
+                </Button>
+                <TextBlock x:Name="PayloadHash" FontSize="11.5" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+
+        <!-- VIEW 2: Installing Progress View -->
+        <StackPanel x:Name="ProgressView" Visibility="Collapsed">
+          <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="18,16">
+            <StackPanel>
+              <DockPanel Margin="0,0,0,10">
+                <TextBlock x:Name="ProgressPct" DockPanel.Dock="Right" Text="0%"
+                           FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                <TextBlock x:Name="StatusText" Text="Preparing installation..."
+                           FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+              </DockPanel>
+              <ProgressBar x:Name="Bar" Style="{StaticResource FluentBar}" Minimum="0" Maximum="100" Value="0" Margin="0,0,0,16"/>
+
+              <StackPanel x:Name="StepList">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <TextBlock x:Name="Step1Icon" Text="&#xEA3A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Width="20" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="Step1Text" Text="Close any running instance" FontSize="12.5" Foreground="{DynamicResource TextTertiary}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <TextBlock x:Name="Step2Icon" Text="&#xEA3A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Width="20" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="Step2Text" Text="Extract LiquidMetalDock.exe" FontSize="12.5" Foreground="{DynamicResource TextTertiary}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                  <TextBlock x:Name="Step3Icon" Text="&#xEA3A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Width="20" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="Step3Text" Text="Apply preferences, shortcuts &amp; app registration" FontSize="12.5" Foreground="{DynamicResource TextTertiary}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock x:Name="Step4Icon" Text="&#xEA3A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Width="20" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="Step4Text" Text="Configure Windows startup task" FontSize="12.5" Foreground="{DynamicResource TextTertiary}"/>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- VIEW 3: Installation Complete View -->
+        <StackPanel x:Name="DoneView" Visibility="Collapsed">
+          <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="18,16">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource SuccessSoftBg}" Margin="0,0,12,0" VerticalAlignment="Center">
+                  <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                             FontSize="14" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock x:Name="DoneTitle" Text="Installed and ready to use" FontSize="14" FontWeight="SemiBold"/>
+                  <TextBlock x:Name="DoneSubtitle" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </StackPanel>
+              <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,4,0,10"/>
+              <TextBlock Text="Tip: Click the Theme switcher widget on the dock anytime to cycle all 12 border glow themes, or right-click it for Auto / Dark / Light mode and surface tones."
+                         FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" LineHeight="18"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+      </Grid>
+      </ScrollViewer>
+
+      <!-- Authentic Windows 11 App Installer Footer Strip -->
+      <Border Grid.Row="3" Background="{DynamicResource FooterBg}"
+              BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0"
+              Padding="28,14">
+        <Grid>
+          <!-- Ready Footer -->
+          <DockPanel x:Name="ReadyFooter" Visibility="Visible">
+            <CheckBox x:Name="LaunchNow" DockPanel.Dock="Left" Style="{StaticResource FluentCheck}"
+                      IsChecked="True" Content="Launch when ready" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="CancelBtn" Style="{StaticResource SecondaryBtn}" Content="Cancel" IsCancel="True" Margin="0,0,8,0"/>
+              <Button x:Name="InstallBtn" Style="{StaticResource AccentBtn}" Content="Install" IsDefault="True"/>
+            </StackPanel>
+          </DockPanel>
+
+          <!-- Progress Footer -->
+          <DockPanel x:Name="ProgressFooter" Visibility="Collapsed">
+            <TextBlock DockPanel.Dock="Left" Text="Please keep this window open until finished"
+                       FontSize="12" Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+            <Button Style="{StaticResource SecondaryBtn}" Content="Cancel" IsEnabled="False" HorizontalAlignment="Right"/>
+          </DockPanel>
+
+          <!-- Done Footer -->
+          <DockPanel x:Name="DoneFooter" Visibility="Collapsed">
+            <TextBlock x:Name="DoneNote" DockPanel.Dock="Left" FontSize="12"
+                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="OpenFolderBtn" Style="{StaticResource SecondaryBtn}" Content="Open folder" Margin="0,0,8,0"/>
+              <Button x:Name="DonePrimaryBtn" Style="{StaticResource AccentBtn}" Content="Close" IsDefault="True"/>
+            </StackPanel>
+          </DockPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
 </Window>

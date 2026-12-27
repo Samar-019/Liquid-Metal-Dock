@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| `v2.4.1` (latest) | Yes |
+| `v2.4.2` (latest) | Yes |
 | Earlier builds | No — please upgrade to the latest release |
 
 ## Verifying Downloads
@@ -31,7 +31,7 @@ If you discover a security vulnerability, **please do not open a public issue**.
 
 Instead, use GitHub's private reporting feature under the repository's **Security** tab (**Report a vulnerability**). Include:
 
-- Affected version (`v2.4.1`, etc.) and Windows 11 build number
+- Affected version (`v2.4.2`, etc.) and Windows 11 build number
 - Steps to reproduce or proof of concept
 - Potential impact and suggested fix (if known)
 

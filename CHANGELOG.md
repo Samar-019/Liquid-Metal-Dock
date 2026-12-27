@@ -2,6 +2,21 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.4.2] — 2026-12-27
+
+### Added &amp; Changed
+- **Modern Windows 11 MSIX App Installer-style `Setup.exe` (`SetupWizard.xaml`, `SetupWizard.cs`):**
+  - Redesigned the standalone installer with Fluent 2 styling, borderless custom title bar (`WindowStyle="None"` + `WindowChrome`), native Windows 11 Mica backdrop, and rounded corners.
+  - Automatic Windows **Dark / Light theme** detection (`AppsUseLightTheme`) plus a manual Sun/Moon toggle button.
+  - Clean hero header with Publisher (`Samar-019`), Version, `x64 · Windows 11` / `MIT Open Source` / dynamic payload size badges, and crisp high-DPI app icon.
+  - Smart **Update detection** (`Installed: <ver>` badge + preserves existing look/behavior settings unless the user opts to overwrite).
+  - Compact auto-collapsing **Customize** drawer (Dock style, Appearance, Surface tone, Border glow theme, Weather city, startup &amp; shortcut toggles) and **Capabilities &amp; package details** drawer with embedded payload **SHA-256** and one-click Copy.
+  - Replaced `MessageBox` dialogs with in-window 4-step live progress tracking, inline error banner with Retry, and a clean completion card (`Open folder` / `Launch` / `Close`).
+  - Dynamic `ScrollViewer` height clamping keeps the action footer visible above the taskbar on all screen heights.
+  - Preserved silent `/S` / `--silent` installation support.
+- **Modern Dynamic Dark/Light Inno Setup Wizard (`packaging/inno/LiquidMetalDock.iss`):** Updated Inno Setup build with dynamic Windows 11 Dark/Light artwork, custom personalization page, and `[Code]` array parsing fix.
+- **Updated Setup Screenshot (`docs/screenshots/setup-wizard.png`):** Refreshed README preview to showcase the new MSIX App Installer-style setup wizard.
+
 ## [v2.4.1] — 2026-12-27
 
 ### Security &amp; Installer Hardening

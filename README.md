@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.1 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.2 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
 </p>
 
-<h1 align="center">Liquid Metal Dock <code>v2.4.1</code></h1>
+<h1 align="center">Liquid Metal Dock <code>v2.4.2</code></h1>
 
 <p align="center">
   A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.1)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.2)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-InnoSetup.exe"><b>Download Inno Setup (Recommended)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Setup EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
@@ -35,8 +35,8 @@
 ## Live Previews &amp; Animated Shorts
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.1 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
-  <sub><b>Liquid Metal Dock v2.4.1 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.2 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
+  <sub><b>Liquid Metal Dock v2.4.2 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
 </p>
 
 <table>
@@ -82,7 +82,7 @@
     </td>
     <td align="center" width="56%">
       <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.4.1)</b></sub>
+      <sub><b>Setup Wizard (v2.4.2)</b></sub>
     </td>
   </tr>
   <tr>
@@ -181,16 +181,16 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 ## Checksums (SHA-256)
 
-Verify your `v2.4.1` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`), `SHA256SUMS.txt`, or `gh attestation verify <file> -R Samar-019/Liquid-Metal-Dock`:
+Verify your `v2.4.2` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`), `SHA256SUMS.txt`, or `gh attestation verify <file> -R Samar-019/Liquid-Metal-Dock`:
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | 2,667,788 bytes | `765FD621DA3BB542576BCABCDDD81D269D4575D623FA59C4D69E27151B6ACE4A` |
-| `LiquidMetalDock-Setup.exe` | 1,745,408 bytes | `C012246ADD2910138376C380366D77EE376F2F95AEAEA76BAFCDDFD306499FD0` |
-| `LiquidMetalDock-Portable.exe` | 1,381,888 bytes | `A13F118BA42075B7DBDB03F767ED56F8911EB2CD0F62FADA5EC39788D11210CD` |
-| `LiquidMetalDock-Installer.zip` | 3,333,464 bytes | `F81F1E4AB465A923301EB393D7F21B25BEDAABE7D0CC69FED8EC74D4BAF6A842` |
-| `LiquidMetalDock-Source.zip` | 1,114,293 bytes | `D7C8EC62A9C693FB5CBFEA91D30693BEDFD823ACA0FC03C5CB282C264236956F` |
-| `SHA256SUMS.txt` | 477 bytes | `676BEA2A06B1D7EC8E4E318BC7B3AAC53C35724824E0E28203BF615EA397A9E7` |
+| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Setup.exe` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Portable.exe` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Installer.zip` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Source.zip` | See release | See `SHA256SUMS.txt` |
+| `SHA256SUMS.txt` | See release | Attached on release |
 
 ## Project Docs
 

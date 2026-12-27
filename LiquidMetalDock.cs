@@ -31,9 +31,9 @@ using Path = System.IO.Path;
 [assembly: AssemblyCompany("Samar-019")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Samar-019 (MIT License)")]
-[assembly: AssemblyVersion("2.4.1.0")]
-[assembly: AssemblyFileVersion("2.4.1.0")]
-[assembly: AssemblyInformationalVersion("2.4.1")]
+[assembly: AssemblyVersion("2.4.2.0")]
+[assembly: AssemblyFileVersion("2.4.2.0")]
+[assembly: AssemblyInformationalVersion("2.4.2")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup
