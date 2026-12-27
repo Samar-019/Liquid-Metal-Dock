@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +13,10 @@ using Microsoft.Win32;
 // The one file people download puts itself in place, and takes everything away again.
 public static class Setup
 {
+    [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool MoveFileEx(string existingFileName, string newFileName, int flags);
+    const int MOVEFILE_DELAY_UNTIL_REBOOT = 4;
+
     static readonly string Mark = Settings.Testing ? " test" : "", Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Liquid Metal Dock" + Mark;
     static readonly string Folder = Settings.Testing ? Path.Combine(Settings.Dir, "program") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Liquid Metal Dock");
     static readonly string Link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Liquid Metal Dock" + Mark + ".lnk");
@@ -78,7 +83,7 @@ public static class Setup
         if (Directory.Exists(Folder) && !Directory.EnumerateFileSystemEntries(Folder).Any()) Directory.Delete(Folder);
         clean &= Try(() => { if (Directory.Exists(Settings.Dir)) Directory.Delete(Settings.Dir, true); });
         if (!Settings.Testing) MessageBox.Show(clean ? "Liquid Metal Dock is uninstalled and your normal Windows taskbar is back." : "Liquid Metal Dock is uninstalled, but a file was in use. After a restart you can delete this folder:\n" + Settings.Dir, "Liquid Metal Dock");
-        Process.Start(new ProcessStartInfo("cmd.exe", "/c for /l %i in (1,1,15) do if exist \"" + Me + "\" (ping -n 2 127.0.0.1 >nul & del \"" + Me + "\")") { CreateNoWindow = true, UseShellExecute = false }); // and the copy itself
+        try { MoveFileEx(Me, null, MOVEFILE_DELAY_UNTIL_REBOOT); } catch (Exception) { } // schedule temp uninstall helper removal without spawning cmd.exe
         return clean ? 0 : 1;
     }
 }

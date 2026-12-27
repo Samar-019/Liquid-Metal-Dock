@@ -18,8 +18,13 @@ using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Liquid Metal Dock Setup")]
+[assembly: AssemblyDescription("Installer wizard for Liquid Metal Dock (MIT License, open source).")]
+[assembly: AssemblyCompany("Samar-019")]
 [assembly: AssemblyProduct("Liquid Metal Dock Setup")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Samar-019 (MIT License)")]
 [assembly: AssemblyVersion("2.4.0.0")]
+[assembly: AssemblyFileVersion("2.4.0.0")]
+[assembly: AssemblyInformationalVersion("2.4.0")]
 
 static class SetupWizard
 {
