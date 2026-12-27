@@ -185,12 +185,12 @@ Verify your `v2.4.3` download using PowerShell (`Get-FileHash <file> -Algorithm 
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | See release | See `SHA256SUMS.txt` |
-| `LiquidMetalDock-Setup.exe` | See release | See `SHA256SUMS.txt` |
-| `LiquidMetalDock-Portable.exe` | See release | See `SHA256SUMS.txt` |
-| `LiquidMetalDock-Installer.zip` | See release | See `SHA256SUMS.txt` |
-| `LiquidMetalDock-Source.zip` | See release | See `SHA256SUMS.txt` |
-| `SHA256SUMS.txt` | See release | Attached on release |
+| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | 3,248,321 bytes | `9E87D3F31B81F39AF27A11D1F09717D469CB43B686EC26FDE01DCFE6E4F71127` |
+| `LiquidMetalDock-Setup.exe` | 2,067,456 bytes | `3B219DFFA89C9F394B32B82D5F587C6559BE78289D7B2A533473A09E5E51A257` |
+| `LiquidMetalDock-Portable.exe` | 1,618,432 bytes | `D09D2822A4A8B2105229348BB2A1BA0C9190561D0AADCB41139ECDFDB10D6FA3` |
+| `LiquidMetalDock-Installer.zip` | 4,176,549 bytes | `FBBF520F614C41FA63CA936BC66E25028EE2776E9898FB859B721A25A83E303C` |
+| `LiquidMetalDock-Source.zip` | 1,657,557 bytes | `A7F8BCEED2D44FA06EC6E693FBCCDB073547742C5DF7B263583AE4CD9A6B4E2F` |
+| `SHA256SUMS.txt` | 477 bytes | `ADBC7106827733D01DD1974DEA927172706DC404E4C6C07868805C34761B8F8B` |
 
 ## Project Docs
 
