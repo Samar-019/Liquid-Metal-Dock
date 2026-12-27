@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| `v2.4.0` (latest) | Yes |
+| `v2.4.1` (latest) | Yes |
 | Earlier builds | No — please upgrade to the latest release |
 
 ## Verifying Downloads
@@ -15,7 +15,11 @@ Always download **Liquid Metal Dock** directly from the [official GitHub Release
 Get-FileHash .\LiquidMetalDock-Setup.exe -Algorithm SHA256
 ```
 
-Compare the output against the checksum table listed in the release notes and [`README.md`](README.md#checksums-sha-256).
+Compare the output against `SHA256SUMS.txt` in the release assets and [`README.md`](README.md#checksums-sha-256). You can also cryptographically verify build provenance via GitHub Artifact Attestations:
+
+```powershell
+gh attestation verify .\LiquidMetalDock-InnoSetup.exe -R Samar-019/Liquid-Metal-Dock
+```
 
 ### SmartScreen &amp; Antivirus False Positives
 
@@ -27,7 +31,7 @@ If you discover a security vulnerability, **please do not open a public issue**.
 
 Instead, use GitHub's private reporting feature under the repository's **Security** tab (**Report a vulnerability**). Include:
 
-- Affected version (`v2.4.0`, etc.) and Windows 11 build number
+- Affected version (`v2.4.1`, etc.) and Windows 11 build number
 - Steps to reproduce or proof of concept
 - Potential impact and suggested fix (if known)
 

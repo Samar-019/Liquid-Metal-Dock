@@ -1,6 +1,6 @@
 ; Standard Inno Setup script for Liquid Metal Dock (avoids embedded-EXE resource extraction)
 #define MyAppName "Liquid Metal Dock"
-#define MyAppVersion "2.4.0"
+#define MyAppVersion "2.4.1"
 #define MyAppPublisher "Samar-019"
 #define MyAppURL "https://github.com/Samar-019/Liquid-Metal-Dock"
 #define MyAppExeName "LiquidMetalDock.exe"

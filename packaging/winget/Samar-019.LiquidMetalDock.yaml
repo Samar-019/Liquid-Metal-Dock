@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.singleton.1.6.0.schema.json
 
 PackageIdentifier: Samar-019.LiquidMetalDock
-PackageVersion: 2.4.0
+PackageVersion: 2.4.1
 PackageLocale: en-US
 Publisher: Samar-019
 PublisherUrl: https://github.com/Samar-019
@@ -27,7 +27,7 @@ InstallerType: exe
 Scope: user
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.0/LiquidMetalDock-Setup.exe
+    InstallerUrl: https://github.com/Samar-019/Liquid-Metal-Dock/releases/download/v2.4.1/LiquidMetalDock-Setup.exe
     InstallerSha256: CB6823F6418F2224D4DD578338D58A0554E3F3C696F1022059796CBBE2D42863
     InstallerSwitches:
       Silent: /S

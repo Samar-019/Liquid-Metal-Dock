@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.0 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.1 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
 </p>
 
-<h1 align="center">Liquid Metal Dock <code>v2.4.0</code></h1>
+<h1 align="center">Liquid Metal Dock <code>v2.4.1</code></h1>
 
 <p align="center">
   A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
@@ -20,8 +20,9 @@
 
 <p align="center">
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.0)</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Download LiquidMetalDock-Setup.exe</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.1)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-InnoSetup.exe"><b>Download Inno Setup (Recommended)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Setup EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Installer.zip"><b>Installer ZIP</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Source.zip"><b>Source ZIP</b></a>
@@ -34,8 +35,8 @@
 ## Live Previews &amp; Animated Shorts
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.0 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
-  <sub><b>Liquid Metal Dock v2.4.0 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.1 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
+  <sub><b>Liquid Metal Dock v2.4.1 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
 </p>
 
 <table>
@@ -81,7 +82,7 @@
     </td>
     <td align="center" width="56%">
       <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.4.0)</b></sub>
+      <sub><b>Setup Wizard (v2.4.1)</b></sub>
     </td>
   </tr>
   <tr>
