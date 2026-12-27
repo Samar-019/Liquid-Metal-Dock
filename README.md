@@ -101,13 +101,9 @@
     </td>
   </tr>
   <tr>
-    <td align="center" width="55%">
-      <img src="docs/screenshots/settings-general.png" width="440" alt="Settings - General"><br>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/settings-general.png" width="520" alt="Settings - General"><br>
       <sub><b>Settings — General &amp; Updates</b></sub>
-    </td>
-    <td align="center" width="45%">
-      <img src="docs/screenshots/uninstall-dialog.png" width="360" alt="Uninstall Dialog"><br>
-      <sub><b>Clean Uninstall Dialog</b></sub>
     </td>
   </tr>
 </table>
