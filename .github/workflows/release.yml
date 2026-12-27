@@ -13,34 +13,89 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: release-assets-${{ github.event.inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  attach-assets:
-    runs-on: ubuntu-latest
+  build-attest-and-publish:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Determine release tag
         id: meta
+        shell: powershell
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          fi
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ascii
+
+      - name: Build app, setup wizard & run self-test
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Compile standard Inno Setup installer
+        shell: powershell
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+          & $iscc "packaging\inno\LiquidMetalDock.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package zip archives and SHA256SUMS.txt
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Compress-Archive -Path dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, dist\LiquidMetalDock-InnoSetup.exe, README.md -DestinationPath dist\LiquidMetalDock-Installer.zip -Force
+          $stage = Join-Path $env:TEMP "lmd-src-stage"
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Get-ChildItem -Exclude "dist",".git" | ForEach-Object { Copy-Item $_.FullName $stage -Recurse -Force }
+          $shots = Join-Path $stage "docs\screenshots"
+          if (Test-Path $shots) { Remove-Item $shots -Recurse -Force }
+          Compress-Archive -Path "$stage\*" -DestinationPath dist\LiquidMetalDock-Source.zip -Force
+          Remove-Item $stage -Recurse -Force
+          $assets = @(
+            "dist\LiquidMetalDock-Setup.exe",
+            "dist\LiquidMetalDock-Portable.exe",
+            "dist\LiquidMetalDock-InnoSetup.exe",
+            "dist\LiquidMetalDock-Installer.zip",
+            "dist\LiquidMetalDock-Source.zip"
+          )
+          $lines = foreach ($a in $assets) {
+            $h = (Get-FileHash $a -Algorithm SHA256).Hash
+            "$h  $(Split-Path $a -Leaf)"
+          }
+          $lines | Set-Content -Path dist\SHA256SUMS.txt -Encoding ascii
+          Get-Content dist\SHA256SUMS.txt
+
+      - name: Generate GitHub Artifact Attestations (SLSA provenance)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/LiquidMetalDock-Setup.exe
+            dist/LiquidMetalDock-Portable.exe
+            dist/LiquidMetalDock-InnoSetup.exe
+            dist/LiquidMetalDock-Installer.zip
+            dist/LiquidMetalDock-Source.zip
+            dist/SHA256SUMS.txt
 
       - name: Upload dist packages to Release Assets
+        shell: powershell
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${{ steps.meta.outputs.tag }}"
-          gh release upload "$TAG" \
-            dist/LiquidMetalDock-Setup.exe \
-            dist/LiquidMetalDock-Portable.exe \
-            dist/LiquidMetalDock-Installer.zip \
-            dist/LiquidMetalDock-Source.zip \
+          $tag = "${{ steps.meta.outputs.tag }}"
+          gh release upload $tag `
+            dist/LiquidMetalDock-Setup.exe `
+            dist/LiquidMetalDock-Portable.exe `
+            dist/LiquidMetalDock-InnoSetup.exe `
+            dist/LiquidMetalDock-Installer.zip `
+            dist/LiquidMetalDock-Source.zip `
+            dist/SHA256SUMS.txt `
             --clobber

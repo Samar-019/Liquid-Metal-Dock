@@ -8,6 +8,7 @@ on:
       - "**.xaml"
       - "**.hlsl"
       - "build.ps1"
+      - "packaging/inno/**"
       - ".github/workflows/ci.yml"
   pull_request:
     branches: ["main"]
@@ -16,6 +17,7 @@ on:
       - "**.xaml"
       - "**.hlsl"
       - "build.ps1"
+      - "packaging/inno/**"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -35,3 +37,14 @@ jobs:
       - name: Compile shaders, app, setup wizard & run self-test
         shell: powershell
         run: .\build.ps1
+
+      - name: Compile standard Inno Setup installer
+        shell: powershell
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+          & $iscc "packaging\inno\LiquidMetalDock.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash dist\LiquidMetalDock-Setup.exe, dist\LiquidMetalDock-Portable.exe, dist\LiquidMetalDock-InnoSetup.exe -Algorithm SHA256 | Format-Table -AutoSize
