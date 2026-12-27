@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.2 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
+  <img src="docs/screenshots/hero-banner.gif" width="860" alt="Liquid Metal Dock v2.4.3 — 12 Themes, 18 Live Wallpapers & 13 Cursor FX">
 </p>
 
-<h1 align="center">Liquid Metal Dock <code>v2.4.2</code></h1>
+<h1 align="center">Liquid Metal Dock <code>v2.4.3</code></h1>
 
 <p align="center">
   A free Windows 11 app that brings <b>rounded liquid metal UI</b>, smooth <b>rainbow / neon / RGB / aurora</b> effects, <b>live wallpapers</b>, animated <b>cursors</b>, and satisfying <b>click sounds</b> to your desktop.
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://samar-019.github.io/Liquid-Metal-Dock/"><b>Try Live Interactive Demo</b></a> &bull;
-  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.2)</b></a> &bull;
+  <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest"><b>Latest Release (v2.4.3)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-InnoSetup.exe"><b>Download Inno Setup (Recommended)</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe"><b>Setup EXE</b></a> &bull;
   <a href="https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe"><b>Portable EXE</b></a> &bull;
@@ -35,8 +35,8 @@
 ## Live Previews &amp; Animated Shorts
 
 <p align="center">
-  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.2 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
-  <sub><b>Liquid Metal Dock v2.4.2 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
+  <img src="docs/screenshots/dock-preview.png" width="840" alt="Liquid Metal Dock v2.4.3 Hero Preview — Rounded Liquid Metal UI with 12 Animated Themes"><br>
+  <sub><b>Liquid Metal Dock v2.4.3 — Floating Molten Chrome Dock with 12 Themes, Auto/Dark/Light &amp; 6 Tones</b></sub>
 </p>
 
 <table>
@@ -82,7 +82,7 @@
     </td>
     <td align="center" width="56%">
       <img src="docs/screenshots/setup-wizard.png" width="420" alt="Liquid Metal Dock Setup Wizard"><br>
-      <sub><b>Setup Wizard (v2.4.2)</b></sub>
+      <sub><b>Setup Wizard (v2.4.3)</b></sub>
     </td>
   </tr>
   <tr>
@@ -147,7 +147,7 @@
 
 1. **[Download LiquidMetalDock-Setup.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Setup.exe)** (or standalone **[LiquidMetalDock-Portable.exe](https://github.com/Samar-019/Liquid-Metal-Dock/releases/latest/download/LiquidMetalDock-Portable.exe)**).
 2. Open it. It is not signed, so Windows may show a blue warning. If you are happy to run it, choose **More info**, then **Run anyway**.
-3. Pick a style and press **Install Liquid Metal Dock**. That is all: Liquid Metal Dock puts itself in place and becomes your dock. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
+3. Open **Customize** to pick your dock style, theme, appearance, and shortcuts (optional), then press **Install**. That is all: Liquid Metal Dock puts itself in place and becomes your dock. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
 
 ## Uninstall
 
@@ -181,16 +181,16 @@ Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, 
 
 ## Checksums (SHA-256)
 
-Verify your `v2.4.2` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`), `SHA256SUMS.txt`, or `gh attestation verify <file> -R Samar-019/Liquid-Metal-Dock`:
+Verify your `v2.4.3` download using PowerShell (`Get-FileHash <file> -Algorithm SHA256`), `SHA256SUMS.txt`, or `gh attestation verify <file> -R Samar-019/Liquid-Metal-Dock`:
 
 | Asset | Size | SHA-256 |
 | --- | ---: | --- |
-| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | 3,237,342 bytes | `1B2A842597299ED629114DD0B08BE01ED24F173E8DF46AEE122275FA3B87BB12` |
-| `LiquidMetalDock-Setup.exe` | 1,810,944 bytes | `156AAC6AB3D54205EF04AEDB84F2263045C7EE2CD60E0B028409D564290FAFBB` |
-| `LiquidMetalDock-Portable.exe` | 1,381,888 bytes | `3103C10BCBF6A3C67BDE1C34C44404EE70320C3E1CB894017CC9538159B907F6` |
-| `LiquidMetalDock-Installer.zip` | 3,916,924 bytes | `B7CA78A78A82AEBBD2BE5B7AFBB655B70412F4A111BC0557D364E93051517E17` |
-| `LiquidMetalDock-Source.zip` | 1,521,925 bytes | `2FB2E667DF392D97786DAA35373AF08F0F3FBAB3529425A77FC14C53701B32FD` |
-| `SHA256SUMS.txt` | 477 bytes | `FEFA138C452925A8B193C75EE385FD5DA7F31BFE48550463B2F81A92830528BB` |
+| `LiquidMetalDock-InnoSetup.exe` *(recommended)* | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Setup.exe` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Portable.exe` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Installer.zip` | See release | See `SHA256SUMS.txt` |
+| `LiquidMetalDock-Source.zip` | See release | See `SHA256SUMS.txt` |
+| `SHA256SUMS.txt` | See release | Attached on release |
 
 ## Project Docs
 

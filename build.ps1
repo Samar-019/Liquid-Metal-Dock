@@ -29,7 +29,7 @@ $walls = $scenes | % { "/resource:$_.cso,$_.cso" }
   /r:$md\Windows.Devices.winmd /r:$md\Windows.Media.winmd /r:$md\Windows.Foundation.winmd /r:$md\Windows.Storage.winmd `
   /r:"$fw\System.Runtime.dll" /r:"$fw\System.Runtime.WindowsRuntime.dll" `
   /r:"$fw\System.Runtime.InteropServices.WindowsRuntime.dll" /r:"$fw\System.Threading.Tasks.dll" `
-  /resource:Styles.xaml,Styles.xaml /resource:Settings.xaml,Settings.xaml /resource:Welcome.xaml,Welcome.xaml /resource:Uninstall.xaml,Uninstall.xaml /resource:Glass.ps,Glass.ps /resource:Drop.ps,Drop.ps /resource:Blob.ps,Blob.ps /resource:Portal.ps,Portal.ps /resource:Genie.ps,Genie.ps /resource:Hole.ps,Hole.ps /resource:Burn.ps,Burn.ps /resource:GlassMetal.ps,GlassMetal.ps /resource:DropMetal.ps,DropMetal.ps /resource:BlobMetal.ps,BlobMetal.ps LiquidMetalDock.cs Native.cs Panels.cs Sys.cs Fx.cs Liquid.cs Widgets.cs Tray.cs Ai.cs Preview.cs Carry.cs Extra.cs Update.cs Demo.cs Switch.cs Setup.cs Screens.cs Pane.cs Photo.cs More.cs Cursor.cs Sparks.cs Sound.cs Library.cs Painter.cs Wall.cs Walls.cs $walls
+  /resource:Styles.xaml,Styles.xaml /resource:Settings.xaml,Settings.xaml /resource:Welcome.xaml,Welcome.xaml /resource:Uninstall.xaml,Uninstall.xaml /resource:LiquidMetalDock.ico,LiquidMetalDock.ico /resource:Glass.ps,Glass.ps /resource:Drop.ps,Drop.ps /resource:Blob.ps,Blob.ps /resource:Portal.ps,Portal.ps /resource:Genie.ps,Genie.ps /resource:Hole.ps,Hole.ps /resource:Burn.ps,Burn.ps /resource:GlassMetal.ps,GlassMetal.ps /resource:DropMetal.ps,DropMetal.ps /resource:BlobMetal.ps,BlobMetal.ps LiquidMetalDock.cs Native.cs Panels.cs Sys.cs Fx.cs Liquid.cs Widgets.cs Tray.cs Ai.cs Preview.cs Carry.cs Extra.cs Update.cs Demo.cs Switch.cs Setup.cs FluentShell.cs Screens.cs Pane.cs Photo.cs More.cs Cursor.cs Sparks.cs Sound.cs Library.cs Painter.cs Wall.cs Walls.cs $walls
 if ($LASTEXITCODE) { exit 1 }
 $env:LIQUIDMETALDOCK_DATA = "$env:TEMP\liquidmetaldock-selftest" # not the real settings
 $p = Start-Process .\LiquidMetalDock.exe '--selftest' -Wait -PassThru
@@ -42,7 +42,7 @@ if (Test-Path "$PSScriptRoot\SetupWizard.cs") {
     /lib:"$fw\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll `
     /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
     /resource:LiquidMetalDock.exe,LiquidMetalDock.exe /resource:SetupWizard.xaml,SetupWizard.xaml /resource:Styles.xaml,Styles.xaml /resource:LiquidMetalDock.ico,LiquidMetalDock.ico `
-    SetupWizard.cs
+    SetupWizard.cs FluentShell.cs
   if ($LASTEXITCODE) { exit 1 }
   Copy-Item "$PSScriptRoot\LiquidMetalDock.exe" "$PSScriptRoot\dist\LiquidMetalDock-Portable.exe" -Force
   "Built dist\LiquidMetalDock-Setup.exe and dist\LiquidMetalDock-Portable.exe"

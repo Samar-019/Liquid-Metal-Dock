@@ -31,9 +31,9 @@ using Path = System.IO.Path;
 [assembly: AssemblyCompany("Samar-019")]
 [assembly: AssemblyProduct("Liquid Metal Dock")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Samar-019 (MIT License)")]
-[assembly: AssemblyVersion("2.4.2.0")]
-[assembly: AssemblyFileVersion("2.4.2.0")]
-[assembly: AssemblyInformationalVersion("2.4.2")]
+[assembly: AssemblyVersion("2.4.3.0")]
+[assembly: AssemblyFileVersion("2.4.3.0")]
+[assembly: AssemblyInformationalVersion("2.4.3")]
 
 public class GroupApp { public string Id { get; set; } public string Name { get; set; } }
 public class AppGroup
@@ -561,7 +561,7 @@ public partial class Dock : Window
         if (!Tucked) return;
         Go(0); linger.Start(); // goes away again once the mouse has left
     }
-    public void Uninstall() { if (main != null) { main.Uninstall(); return; } if (!Setup.Confirm()) return; try { Setup.Leave(); } catch (Exception e) { App.Log(e); MessageBox.Show("Could not uninstall.\n" + e.Message, "Liquid Metal Dock"); return; } Quit(); }
+    public void Uninstall() { if (main != null) { main.Uninstall(); return; } bool keep; if (!Setup.Confirm(out keep)) return; try { Setup.Leave(keep); } catch (Exception e) { App.Log(e); MessageBox.Show("Could not uninstall.\n" + e.Message, "Liquid Metal Dock"); return; } Quit(); }
     public void Hello() // the first time after installing
     {
         var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.2) };
@@ -887,7 +887,8 @@ public partial class Dock : Window
         return new List<MenuItem> {
             Entry("Liquid Metal Dock settings", OpenSettings),
             Entry("Task Manager", delegate { Native.Keys(0x11, 0x10, 0x1B); }),
-            Entry("Quit and restore Windows taskbar", Quit) };
+            Entry("Quit and restore Windows taskbar", Quit),
+            Entry("Uninstall Liquid Metal Dock\u2026", Uninstall) };
     }
     void OpenMenu(UIElement at, List<MenuItem> entries)
     {
@@ -1066,25 +1067,144 @@ public partial class Dock : Window
             "<Settings><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries><ExecutionTimeLimit>PT0S</ExecutionTimeLimit><Priority>4</Priority></Settings>" +
             "<Actions Context=\"A\"><Exec><Command>" + x(exe) + "</Command><Arguments>--boot</Arguments></Exec></Actions></Task>";
     }
-    public static bool Welcome(Settings s) // before anything on the PC is touched. False: not now
+    public static bool Welcome(Settings s) // modern Windows 11 MSIX-style first-run installer
     {
-        var w = (Window)XamlReader.Parse(App.Res("Welcome.xaml")); bool yes = false;
-        w.SourceInitialized += delegate { int on = 1; Native.DwmSetWindowAttribute(new WindowInteropHelper(w).Handle, 20, ref on, 4); };
-        Application.Current.Resources["AccentBrush"] = B(s.Accent);
-        var bar = (Border)w.FindName("Bar"); var styles = (ListBox)w.FindName("Styles"); CheckBox auto = (CheckBox)w.FindName("Auto"), hide = (CheckBox)w.FindName("Away"); var city = (TextBox)w.FindName("City");
-        Action show = delegate { bar.Background = Sample(s.Style); };
-        styles.SelectedValue = s.Style; styles.SelectionChanged += delegate { s.Pick((string)((ListBoxItem)styles.SelectedItem).Content); show(); }; show();
-        hide.IsChecked = s.AutoHide; city.Text = s.City;
-        try // their own wallpaper and apps
+        var w = (Window)XamlReader.Parse(App.Res("Welcome.xaml"));
+        bool yes = false;
+        FluentShell.WireChrome(w, null, null);
+        FluentShell.LoadHeroIcon(w, "LiquidMetalDock.ico");
+
+        var bodyScroll = (ScrollViewer)w.FindName("BodyScroll");
+        var capExpander = (Expander)w.FindName("CapExpander");
+        var toggleCustomBtn = (Button)w.FindName("ToggleCustomBtn");
+        var customBtnLabel = (TextBlock)w.FindName("CustomBtnLabel");
+        var customChev = (TextBlock)w.FindName("CustomChev");
+        var customPanel = (Border)w.FindName("CustomPanel");
+        var quickSummary = (TextBlock)w.FindName("QuickSummary");
+
+        var bar = (Border)w.FindName("Bar");
+        var styles = (ComboBox)w.FindName("Styles");
+        var appearanceBox = (ComboBox)w.FindName("AppearanceBox");
+        var toneBox = (ComboBox)w.FindName("ToneBox");
+        var glowBox = (ComboBox)w.FindName("GlowBox");
+        CheckBox auto = (CheckBox)w.FindName("Auto"), hide = (CheckBox)w.FindName("Away");
+        var city = (TextBox)w.FindName("City");
+        var cityHint = (TextBlock)w.FindName("CityHint");
+
+        ((TextBlock)w.FindName("VersionText")).Text = Update.Mine.ToString();
+        ((TextBlock)w.FindName("InstallPath")).Text = "Location: " + Setup.Folder;
+        try
         {
-            ((Border)w.FindName("Desk")).Background = new ImageBrush(Small(Native.Wallpaper())) { Stretch = Stretch.UniformToFill };
+            string me = Assembly.GetExecutingAssembly().Location;
+            byte[] myBytes = File.ReadAllBytes(me);
+            ((TextBlock)w.FindName("SizeText")).Text = "~" + FluentShell.FormatSize(myBytes.Length);
+            string fullHash = FluentShell.ComputeSha256(myBytes);
+            var hashText = (TextBlock)w.FindName("PayloadHash");
+            hashText.Text = "SHA-256: " + fullHash.Substring(0, 12) + "\u2026" + fullHash.Substring(fullHash.Length - 8);
+            hashText.ToolTip = fullHash;
+            var copyBtn = (Button)w.FindName("CopyHashBtn");
+            var copyIcon = (TextBlock)w.FindName("CopyHashIcon");
+            var copyLbl = (TextBlock)w.FindName("CopyHashLabel");
+            copyBtn.Click += async delegate
+            {
+                try
+                {
+                    Clipboard.SetText(fullHash);
+                    copyIcon.Text = "\uE73E"; copyLbl.Text = "Copied";
+                    await System.Threading.Tasks.Task.Delay(1600);
+                    copyIcon.Text = "\uE8C8"; copyLbl.Text = "Copy";
+                }
+                catch { }
+            };
         }
-        catch (Exception) { } // a plain desktop: the colour in the window's own file
-        foreach (var i in s.Pins.Take(7).Select(p => Native.Icon(p, 64)).Where(i => i != null)) ((StackPanel)w.FindName("Icons")).Children.Add(new Image { Source = i, Width = 30, Height = 30, Margin = new Thickness(6, 0, 6, 0) });
-        ((Button)w.FindName("Yes")).Click += delegate { yes = true; w.Close(); }; // No closes by itself
-        Entrance.Rise(w); w.ShowDialog();
-        s.AskedStart = true; if (!yes) return false;
-        s.AutoHide = hide.IsChecked == true; s.City = city.Text.Trim(); if (auto.IsChecked == true) StartsWithWindows = true;
+        catch { }
+
+        Action show = delegate { bar.Background = Sample(s.Style); };
+        FluentShell.SelectComboText(styles, s.Style);
+        FluentShell.SelectComboText(appearanceBox, s.Appearance);
+        FluentShell.SelectComboText(toneBox, s.Tone);
+        FluentShell.SelectComboText(glowBox, s.BorderFx == "Off" ? "Rainbow" : s.BorderFx);
+        show();
+
+        hide.IsChecked = s.AutoHide;
+        city.Text = s.City;
+
+        Action refreshSummary = delegate
+        {
+            string st = FluentShell.GetComboText(styles, "Glass");
+            string ap = FluentShell.GetComboText(appearanceBox, "Auto");
+            string sp = auto.IsChecked == true ? "Start with Windows" : "Manual launch";
+            quickSummary.Text = st + " style  \u00B7  " + ap + " appearance  \u00B7  " + sp;
+        };
+        Action refreshCityHint = delegate { cityHint.Visibility = string.IsNullOrEmpty(city.Text) ? Visibility.Visible : Visibility.Collapsed; };
+
+        styles.SelectionChanged += delegate { s.Pick(FluentShell.GetComboText(styles, "Glass")); show(); refreshSummary(); };
+        appearanceBox.SelectionChanged += delegate { refreshSummary(); };
+        auto.Checked += delegate { refreshSummary(); };
+        auto.Unchecked += delegate { refreshSummary(); };
+        city.TextChanged += delegate { refreshCityHint(); };
+        refreshSummary();
+        refreshCityHint();
+
+        FluentShell.ClampToWorkArea(w, bodyScroll);
+        w.SizeChanged += delegate { FluentShell.ClampToWorkArea(w, bodyScroll); };
+
+        toggleCustomBtn.Click += delegate
+        {
+            bool open = customPanel.Visibility != Visibility.Visible;
+            if (open)
+            {
+                if (capExpander != null) capExpander.IsExpanded = false;
+                FluentShell.AnimateFadeIn(customPanel);
+                customBtnLabel.Text = "Hide options"; customChev.Text = "\uE70E";
+            }
+            else
+            {
+                customPanel.Visibility = Visibility.Collapsed;
+                customBtnLabel.Text = "Customize"; customChev.Text = "\uE70D";
+            }
+            FluentShell.ClampToWorkArea(w, bodyScroll);
+        };
+        if (capExpander != null)
+        {
+            capExpander.Expanded += delegate
+            {
+                if (customPanel.Visibility == Visibility.Visible)
+                {
+                    customPanel.Visibility = Visibility.Collapsed;
+                    customBtnLabel.Text = "Customize"; customChev.Text = "\uE70D";
+                }
+                FluentShell.ClampToWorkArea(w, bodyScroll);
+            };
+        }
+
+        try { ((Border)w.FindName("Desk")).Background = new ImageBrush(Small(Native.Wallpaper())) { Stretch = Stretch.UniformToFill }; }
+        catch (Exception) { }
+        var previewIcons = (StackPanel)w.FindName("Icons");
+        foreach (var i in s.Pins.Take(7).Select(p => Native.Icon(p, 64)).Where(i => i != null))
+            previewIcons.Children.Add(new Image { Source = i, Width = 30, Height = 30, Margin = new Thickness(6, 0, 6, 0) });
+        if (previewIcons.Children.Count == 0)
+        {
+            string[] glyphs = new[] { "\uE8A5", "\uE774", "\uE8F1", "\uE719", "\uE713" };
+            string[] tints = new[] { "#FF3B82F6", "#FF06B6D4", "#FF8B5CF6", "#FF10B981", "#FF64748B" };
+            for (int k = 0; k < glyphs.Length; k++)
+            {
+                var tile = new Border { Width = 30, Height = 30, CornerRadius = new CornerRadius(8), Margin = new Thickness(5, 0, 5, 0), Background = B(tints[k]) };
+                tile.Child = new TextBlock { Text = glyphs[k], FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 14, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                previewIcons.Children.Add(tile);
+            }
+        }
+
+        ((Button)w.FindName("Yes")).Click += delegate { yes = true; w.Close(); };
+        w.ShowDialog();
+        s.AskedStart = true;
+        if (!yes) return false;
+        s.Appearance = FluentShell.GetComboText(appearanceBox, "Auto");
+        s.Tone = FluentShell.GetComboText(toneBox, "Vivid");
+        s.BorderFx = FluentShell.GetComboText(glowBox, "Rainbow");
+        s.AutoHide = hide.IsChecked == true;
+        s.City = city.Text.Trim();
+        if (auto.IsChecked == true) StartsWithWindows = true;
         return true;
     }
     static BitmapSource Small(string picture)
@@ -1292,7 +1412,7 @@ public static class App
             if (again) Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location, "--boot") { UseShellExecute = false });
             return 0;
         }
-        if (args.Length == 3 && args[0] == "--remove") return Setup.Remove(int.Parse(args[1]), args[2]);
+        if ((args.Length == 3 || args.Length == 4) && args[0] == "--remove") return Setup.Remove(int.Parse(args[1]), args[2], args.Length == 4 && (args[3] == "--keep" || args[3] == "--keep-settings"));
         bool bye = args.Length == 1 && args[0] == "--uninstall"; // from Windows' list of installed apps
         if (!bye && !Setup.Here && Setup.Current) { Setup.Start(""); return 0; } // opened the download again: go to the installed one
         if (args.Length >= 2 && args[0] == "--after") Update.After(int.Parse(args[1])); // just updated
@@ -1318,7 +1438,7 @@ public static class App
                 Log(e.Exception); if (e.Exception is System.Runtime.InteropServices.COMException && (e.Exception.HResult & 0xFFFF0000) == 0x88980000) Native.Die(); // drawing is gone for good, after a graphics driver restart for example: start afresh
                 e.Handled = true; // one failed click must not take the taskbar down with it
             };
-            if (bye) { if (Setup.Confirm()) Setup.Leave(); return 0; }
+            if (bye) { bool keep; if (Setup.Confirm(out keep)) Setup.Leave(keep); return 0; }
             var settings = Settings.Load(); bool starts = settings.AskedStart || Dock.StartsWithWindows;
             bool yes = starts || Dock.Welcome(settings); if (!yes && settings.Fresh) return 0; // nothing has been changed yet
             settings.AskedStart = true; open.Reset(); remove.Reset();

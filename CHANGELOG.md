@@ -2,6 +2,18 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+## [v2.4.3] — 2026-12-27
+
+### Added &amp; Changed
+- **Shared Windows 11 Fluent 2 / MSIX UI Helper (`FluentShell.cs`):** Unified Mica backdrop, rounded corners, auto Dark/Light theme (`AppsUseLightTheme`) + manual Sun/Moon toggle, high-DPI hero icon loading, SHA-256 helper, step progress indicators, and work-area height clamping across `Setup.exe`, `Portable.exe`, and the main application.
+- **Modern Uninstaller Mode in `Setup.exe` (`SetupWizard.xaml`, `SetupWizard.cs`):** Added an in-window **Uninstall** mode (accessible from the Update view and via `--uninstall` / `/U`, plus silent `/U /S` &amp; `--keep-settings`) featuring a dynamic Uninstaller title bar, `"Keep my settings, notes, calendar events &amp; app groups"` option, 4-step live red progress bar, taskbar/cursor restoration, and completion card with `Reinstall` / `Close`.
+- **Modern MSIX-style First-Run Installer &amp; Uninstaller in `Portable.exe` &amp; Main App (`Welcome.xaml`, `Uninstall.xaml`, `Setup.cs`, `LiquidMetalDock.cs`, `Settings.xaml`, `build.ps1`):**
+  - Upgraded `Welcome.xaml` with live wallpaper + glass dock preview bar (with Fluent fallback tiles on fresh profiles), auto-collapsing **Customize** &amp; **Capabilities** drawers (with SHA-256 copy), and Fluent controls.
+  - Upgraded `Uninstall.xaml`, `Setup.Confirm`, and `Setup.Remove` to replace `MessageBox` dialogs with a full in-window confirm → 4-step live progress → completion flow (with optional `--keep` settings preservation).
+  - Added `Uninstall Liquid Metal Dock…` to the dock right-click menu and updated `Settings > General > Uninstall` description.
+  - Embedded `LiquidMetalDock.ico` into `LiquidMetalDock.exe` (`build.ps1`) for crisp high-DPI icons in `Portable.exe` and the main app.
+- **Repo Maintenance:** Updated `.github/workflows/release.yml` default `workflow_dispatch` tag, `README.md` install step instructions, and `docs/sitemap.xml` `<lastmod>`.
+
 ## [v2.4.2] — 2026-12-27
 
 ### Added &amp; Changed

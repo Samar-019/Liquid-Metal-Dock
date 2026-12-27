@@ -421,8 +421,8 @@
             </DockPanel>
             <Border Style="{StaticResource Line}"/>
             <DockPanel Style="{StaticResource Row}">
-              <Button x:Name="Uninstall" Style="{StaticResource Pill}" Background="#D9343B" Foreground="White" DockPanel.Dock="Right" VerticalAlignment="Center" Content="Uninstall"/>
-              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Uninstall Liquid Metal Dock"/><TextBlock Style="{StaticResource Sub}" Text="Removes the app and everything it saved. Asks first."/></StackPanel>
+              <Button x:Name="Uninstall" Style="{StaticResource Pill}" Background="#C42B1C" Foreground="White" DockPanel.Dock="Right" VerticalAlignment="Center" Content="Uninstall"/>
+              <StackPanel VerticalAlignment="Center" Margin="0,9"><TextBlock Text="Uninstall Liquid Metal Dock"/><TextBlock Style="{StaticResource Sub}" Text="Opens the modern uninstaller to remove the app, restore your Windows taskbar, and optionally keep your settings."/></StackPanel>
             </DockPanel>
           </StackPanel></Border>
         </StackPanel>

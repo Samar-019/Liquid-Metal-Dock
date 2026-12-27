@@ -46,6 +46,12 @@
     <SolidColorBrush x:Key="AccentHover" Color="#56BBE8"/>
     <SolidColorBrush x:Key="AccentPressed" Color="#4AA8D1"/>
     <SolidColorBrush x:Key="AccentText" Color="#000000"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#E04F58"/>
+    <SolidColorBrush x:Key="DangerHover" Color="#E8646C"/>
+    <SolidColorBrush x:Key="DangerPressed" Color="#C93E47"/>
+    <SolidColorBrush x:Key="DangerText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DangerSoftBg" Color="#29E04F58"/>
+    <SolidColorBrush x:Key="DangerSoftBorder" Color="#4DE04F58"/>
     <SolidColorBrush x:Key="TrackBg" Color="#2AFFFFFF"/>
     <SolidColorBrush x:Key="SuccessBrush" Color="#6CCB5F"/>
     <SolidColorBrush x:Key="SuccessSoftBg" Color="#226CCB5F"/>
@@ -174,6 +180,69 @@
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Fluent Danger Primary Button (MSIX Uninstall action) -->
+    <Style x:Key="DangerBtn" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DangerText}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="MinWidth" Value="108"/>
+      <Setter Property="Padding" Value="18,0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DangerHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DangerPressed}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Subtle Danger Pill Button -->
+    <Style x:Key="DangerSubtleBtn" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource DangerSoftBg}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerSoftBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,4"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocus}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.72"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -428,12 +497,13 @@
     <!-- Fluent 2 Thin Rounded ProgressBar -->
     <Style x:Key="FluentBar" TargetType="ProgressBar">
       <Setter Property="Height" Value="5"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="ProgressBar">
             <Grid>
               <Border x:Name="PART_Track" Background="{DynamicResource TrackBg}" CornerRadius="2.5"/>
-              <Border x:Name="PART_Indicator" Background="{DynamicResource AccentBrush}" CornerRadius="2.5" HorizontalAlignment="Left"/>
+              <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="2.5" HorizontalAlignment="Left"/>
             </Grid>
           </ControlTemplate>
         </Setter.Value>
@@ -511,10 +581,10 @@
       <!-- Custom Windows 11 App Installer Title Bar -->
       <Grid Grid.Row="0" Background="Transparent">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
-          <TextBlock Text="&#xE7B8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+          <TextBlock x:Name="TitleGlyph" Text="&#xE7B8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                      FontSize="13" Foreground="{DynamicResource AccentBrush}"
                      VerticalAlignment="Center" Margin="0,0,8,0"/>
-          <TextBlock Text="Liquid Metal Dock Installer" FontSize="12"
+          <TextBlock x:Name="TitleLabel" Text="Liquid Metal Dock Installer" FontSize="12"
                      Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -553,7 +623,7 @@
 
           <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
             <TextBlock Text="Version:" FontSize="13" Foreground="{DynamicResource TextSecondary}" Margin="0,0,5,0"/>
-            <TextBlock x:Name="VersionText" Text="2.4.2.0" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
+            <TextBlock x:Name="VersionText" Text="2.4.3.0" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimary}"/>
             <Border x:Name="InstalledBadge" Visibility="Collapsed"
                     Background="{DynamicResource BadgeBg}" BorderBrush="{DynamicResource BadgeBorder}"
                     BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
@@ -614,16 +684,20 @@
             </DockPanel>
           </Border>
 
-          <!-- Compact summary + Customize toggle -->
+          <!-- Compact summary + Customize / Uninstall actions -->
           <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
                   BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,8">
             <DockPanel>
-              <Button x:Name="ToggleCustomBtn" DockPanel.Dock="Right" Style="{StaticResource SubtleBtn}" VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock x:Name="CustomBtnLabel" Text="Customize" Margin="0,0,5,0"/>
-                  <TextBlock x:Name="CustomChev" Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="9" VerticalAlignment="Center"/>
-                </StackPanel>
-              </Button>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="GoUninstallBtn" Style="{StaticResource DangerSubtleBtn}" Visibility="Collapsed"
+                        Content="Uninstall" Margin="0,0,6,0" ToolTip="Uninstall Liquid Metal Dock"/>
+                <Button x:Name="ToggleCustomBtn" Style="{StaticResource SubtleBtn}" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="CustomBtnLabel" Text="Customize" Margin="0,0,5,0"/>
+                    <TextBlock x:Name="CustomChev" Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="9" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                            FontSize="14" Foreground="{DynamicResource AccentBrush}"
@@ -787,7 +861,46 @@
           </Expander>
         </StackPanel>
 
-        <!-- VIEW 2: Installing Progress View -->
+        <!-- VIEW 1B: Uninstall Confirmation View (MSIX App Uninstaller mode) -->
+        <StackPanel x:Name="UninstallView" Visibility="Collapsed">
+          <Border x:Name="UninstallErrorBar" Visibility="Collapsed"
+                  Background="{DynamicResource ErrorSoftBg}" BorderBrush="{DynamicResource ErrorBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,0,10">
+            <DockPanel>
+              <TextBlock Text="&#xEA39;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                         FontSize="15" Foreground="{DynamicResource ErrorBrush}"
+                         VerticalAlignment="Top" Margin="0,1,10,0"/>
+              <StackPanel>
+                <TextBlock Text="Uninstall could not finish cleanly" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource ErrorBrush}"/>
+                <TextBlock x:Name="UninstallErrorText" FontSize="12" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+
+          <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
+                  BorderThickness="1" CornerRadius="8" Padding="16,14" Margin="0,0,0,8">
+            <StackPanel>
+              <TextBlock Text="What this will do" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,10"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                <TextBlock Text="&#xE777;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource SuccessBrush}" Margin="0,1,10,0"/>
+                <TextBlock Text="Restores your normal Windows taskbar, mouse cursors, and wallpaper" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                <TextBlock Text="&#xE74D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource DangerBrush}" Margin="0,1,10,0"/>
+                <TextBlock Text="Removes LiquidMetalDock.exe, shortcuts, startup entry, and Installed Apps listing" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource AccentBrush}" Margin="0,1,10,0"/>
+                <TextBlock Text="Your personal files and other apps are never touched" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,0,0,10"/>
+              <CheckBox x:Name="KeepSettings" Style="{StaticResource FluentCheck}" IsChecked="False"
+                        Content="Keep my settings, notes, calendar events &amp; app groups"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- VIEW 2: Installing / Uninstalling Progress View -->
         <StackPanel x:Name="ProgressView" Visibility="Collapsed">
           <Border Background="{DynamicResource CardBg}" BorderBrush="{DynamicResource CardBorder}"
                   BorderThickness="1" CornerRadius="8" Padding="18,16">
@@ -863,6 +976,16 @@
             </StackPanel>
           </DockPanel>
 
+          <!-- Uninstall Confirmation Footer -->
+          <DockPanel x:Name="UninstallFooter" Visibility="Collapsed">
+            <Button x:Name="BackToUpdateBtn" DockPanel.Dock="Left" Style="{StaticResource SubtleBtn}"
+                    Content="Back" VerticalAlignment="Center" Visibility="Collapsed"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button x:Name="UninstallCancelBtn" Style="{StaticResource SecondaryBtn}" Content="Keep app" IsCancel="True" Margin="0,0,8,0"/>
+              <Button x:Name="ConfirmUninstallBtn" Style="{StaticResource DangerBtn}" Content="Uninstall"/>
+            </StackPanel>
+          </DockPanel>
+
           <!-- Progress Footer -->
           <DockPanel x:Name="ProgressFooter" Visibility="Collapsed">
             <TextBlock DockPanel.Dock="Left" Text="Please keep this window open until finished"
@@ -875,7 +998,7 @@
             <TextBlock x:Name="DoneNote" DockPanel.Dock="Left" FontSize="12"
                        Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-              <Button x:Name="OpenFolderBtn" Style="{StaticResource SecondaryBtn}" Content="Open folder" Margin="0,0,8,0"/>
+              <Button x:Name="DoneSecondaryBtn" Style="{StaticResource SecondaryBtn}" Content="Open folder" Margin="0,0,8,0"/>
               <Button x:Name="DonePrimaryBtn" Style="{StaticResource AccentBtn}" Content="Close" IsDefault="True"/>
             </StackPanel>
           </DockPanel>

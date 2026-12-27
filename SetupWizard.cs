@@ -6,27 +6,22 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security;
-using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Interop;
 using System.Windows.Markup;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Liquid Metal Dock Setup")]
-[assembly: AssemblyDescription("Modern Windows 11 package-style installer for Liquid Metal Dock (MIT License, open source).")]
+[assembly: AssemblyDescription("Modern Windows 11 MSIX-style installer & uninstaller for Liquid Metal Dock (MIT License, open source).")]
 [assembly: AssemblyCompany("Samar-019")]
 [assembly: AssemblyProduct("Liquid Metal Dock Setup")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Samar-019 (MIT License)")]
-[assembly: AssemblyVersion("2.4.2.0")]
-[assembly: AssemblyFileVersion("2.4.2.0")]
-[assembly: AssemblyInformationalVersion("2.4.2")]
+[assembly: AssemblyVersion("2.4.3.0")]
+[assembly: AssemblyFileVersion("2.4.3.0")]
+[assembly: AssemblyInformationalVersion("2.4.3")]
 
 static class SetupWizard
 {
@@ -34,301 +29,25 @@ static class SetupWizard
     static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Liquid Metal Dock");
     static readonly string TargetExe = Path.Combine(InstallDir, "LiquidMetalDock.exe");
     static readonly string SettingsPath = Path.Combine(DataDir, "settings.json");
+    static readonly string TaskbarMarker = Path.Combine(DataDir, "taskbar.orig");
+    static readonly string CursorMarker = Path.Combine(DataDir, "cursor.on");
     static readonly string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Liquid Metal Dock";
     static readonly string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     static readonly string TaskName = "Liquid Metal Dock";
     static readonly string StartLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Liquid Metal Dock.lnk");
     static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Liquid Metal Dock.lnk");
 
-    const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
-    const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
-    const int DWMWA_SYSTEMBACKDROP_TYPE = 38;
-    const int DWMWCP_ROUND = 2;
-    const int DWMSBT_MAINWINDOW = 2; // Windows 11 Mica
-
     [StructLayout(LayoutKind.Sequential)]
-    struct MARGINS { public int Left, Right, Top, Bottom; }
+    struct APPBARDATA { public int cbSize; public IntPtr hWnd; public uint uCallbackMessage, uEdge; public int L, T, R, B; public IntPtr lParam; }
 
-    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int val, int size);
-    [DllImport("dwmapi.dll")] static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref MARGINS margins);
     [DllImport("shell32.dll")] static extern void SHChangeNotify(int what, int how, IntPtr a, IntPtr b);
-
-    static bool isDarkTheme = true;
-    static bool micaActive = false;
-
-    static string ResText(string name)
-    {
-        using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
-        using (var r = new StreamReader(s))
-            return r.ReadToEnd();
-    }
-
-    static byte[] ResBytes(string name)
-    {
-        using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
-        using (var ms = new MemoryStream())
-        {
-            s.CopyTo(ms);
-            return ms.ToArray();
-        }
-    }
-
-    static string ComputeSha256(byte[] data)
-    {
-        using (var sha = SHA256.Create())
-        {
-            byte[] hash = sha.ComputeHash(data);
-            var sb = new System.Text.StringBuilder(hash.Length * 2);
-            for (int i = 0; i < hash.Length; i++) sb.Append(hash[i].ToString("X2"));
-            return sb.ToString();
-        }
-    }
-
-    static string FormatSize(long bytes)
-    {
-        if (bytes >= 1024 * 1024) return string.Format("{0:0.0} MB", bytes / (1024.0 * 1024.0));
-        return string.Format("{0:0} KB", Math.Max(1, bytes / 1024));
-    }
-
-    static bool DetectWindowsDarkMode()
-    {
-        try
-        {
-            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
-            {
-                if (k != null)
-                {
-                    object v = k.GetValue("AppsUseLightTheme");
-                    if (v is int) return (int)v == 0;
-                }
-            }
-        }
-        catch { }
-        return true;
-    }
-
-    static bool IsTransparencyEnabled()
-    {
-        try
-        {
-            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
-            {
-                if (k != null)
-                {
-                    object v = k.GetValue("EnableTransparency");
-                    if (v is int) return (int)v != 0;
-                }
-            }
-        }
-        catch { }
-        return true;
-    }
-
-    static bool IsWindows11MicaSupported()
-    {
-        try
-        {
-            using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion"))
-            {
-                if (k != null)
-                {
-                    object b = k.GetValue("CurrentBuildNumber");
-                    int build = 0;
-                    if (b != null && int.TryParse(b.ToString(), out build))
-                        return build >= 22621 && IsTransparencyEnabled();
-                }
-            }
-        }
-        catch { }
-        return false;
-    }
-
-    static Color ParseColor(string hex)
-    {
-        return (Color)ColorConverter.ConvertFromString(hex);
-    }
-
-    static void SetBrush(ResourceDictionary res, string key, string hex)
-    {
-        res[key] = new SolidColorBrush(ParseColor(hex));
-    }
-
-    static void ApplyTheme(Window w, bool dark, bool tryBackdrop)
-    {
-        isDarkTheme = dark;
-        var res = w.Resources;
-
-        if (dark)
-        {
-            SetBrush(res, "WindowFallbackBg", "#FF202020");
-            SetBrush(res, "MicaTintBg", micaActive ? "#60202020" : "#FF202020");
-            SetBrush(res, "CardBg", "#0FFFFFFF");
-            SetBrush(res, "CardBgAlt", "#0AFFFFFF");
-            SetBrush(res, "CardBorder", "#19FFFFFF");
-            SetBrush(res, "DividerBrush", "#15FFFFFF");
-            SetBrush(res, "TextPrimary", "#FFFFFFFF");
-            SetBrush(res, "TextSecondary", "#C6FFFFFF");
-            SetBrush(res, "TextTertiary", "#90FFFFFF");
-            SetBrush(res, "ControlBg", "#12FFFFFF");
-            SetBrush(res, "ControlHover", "#1BFFFFFF");
-            SetBrush(res, "ControlPressed", "#0CFFFFFF");
-            SetBrush(res, "ControlBorder", "#1FFFFFFF");
-            SetBrush(res, "ControlBottomBorder", "#90FFFFFF");
-            SetBrush(res, "PopupBg", "#FF2C2C2C");
-            SetBrush(res, "PopupBorder", "#24FFFFFF");
-            SetBrush(res, "BadgeBg", "#14FFFFFF");
-            SetBrush(res, "BadgeBorder", "#1BFFFFFF");
-            SetBrush(res, "AccentBrush", "#FF60CDFF");
-            SetBrush(res, "AccentHover", "#FF54BBE8");
-            SetBrush(res, "AccentPressed", "#FF46A7D1");
-            SetBrush(res, "AccentText", "#FF000000");
-            SetBrush(res, "TrackBg", "#2BFFFFFF");
-            SetBrush(res, "SuccessBrush", "#FF6CCB5F");
-            SetBrush(res, "SuccessSoftBg", "#266CCB5F");
-            SetBrush(res, "ErrorBrush", "#FFFF99A4");
-            SetBrush(res, "ErrorSoftBg", "#38442726");
-            SetBrush(res, "ErrorBorder", "#55FF99A4");
-            SetBrush(res, "CaptionHover", "#18FFFFFF");
-            SetBrush(res, "CloseHover", "#FFC42B1C");
-            SetBrush(res, "IconTileBg", "#14FFFFFF");
-            SetBrush(res, "IconTileBorder", "#22FFFFFF");
-            SetBrush(res, "FooterBg", "#26000000");
-            SetBrush(res, "FocusStroke", "#FFFFFFFF");
-        }
-        else
-        {
-            SetBrush(res, "WindowFallbackBg", "#FFF3F3F3");
-            SetBrush(res, "MicaTintBg", micaActive ? "#70F3F3F3" : "#FFF3F3F3");
-            SetBrush(res, "CardBg", "#CCFFFFFF");
-            SetBrush(res, "CardBgAlt", "#99FFFFFF");
-            SetBrush(res, "CardBorder", "#14000000");
-            SetBrush(res, "DividerBrush", "#12000000");
-            SetBrush(res, "TextPrimary", "#FF1A1A1A");
-            SetBrush(res, "TextSecondary", "#B3000000");
-            SetBrush(res, "TextTertiary", "#85000000");
-            SetBrush(res, "ControlBg", "#CCFFFFFF");
-            SetBrush(res, "ControlHover", "#E6FFFFFF");
-            SetBrush(res, "ControlPressed", "#B0F0F0F0");
-            SetBrush(res, "ControlBorder", "#1F000000");
-            SetBrush(res, "ControlBottomBorder", "#75000000");
-            SetBrush(res, "PopupBg", "#FFF9F9F9");
-            SetBrush(res, "PopupBorder", "#1F000000");
-            SetBrush(res, "BadgeBg", "#0B000000");
-            SetBrush(res, "BadgeBorder", "#14000000");
-            SetBrush(res, "AccentBrush", "#FF0067C0");
-            SetBrush(res, "AccentHover", "#FF1975C5");
-            SetBrush(res, "AccentPressed", "#FF3183CA");
-            SetBrush(res, "AccentText", "#FFFFFFFF");
-            SetBrush(res, "TrackBg", "#22000000");
-            SetBrush(res, "SuccessBrush", "#FF0F7B0F");
-            SetBrush(res, "SuccessSoftBg", "#1A0F7B0F");
-            SetBrush(res, "ErrorBrush", "#FFC42B1C");
-            SetBrush(res, "ErrorSoftBg", "#FFFDE7E9");
-            SetBrush(res, "ErrorBorder", "#44C42B1C");
-            SetBrush(res, "CaptionHover", "#0F000000");
-            SetBrush(res, "CloseHover", "#FFC42B1C");
-            SetBrush(res, "IconTileBg", "#E6FFFFFF");
-            SetBrush(res, "IconTileBorder", "#17000000");
-            SetBrush(res, "FooterBg", "#0B000000");
-            SetBrush(res, "FocusStroke", "#FF1A1A1A");
-        }
-
-        var themeBtn = w.FindName("ThemeBtn") as Button;
-        if (themeBtn != null) themeBtn.Content = dark ? "\uE706" : "\uE708"; // Sun in dark mode, Moon in light mode
-
-        var hwnd = new WindowInteropHelper(w).Handle;
-        if (hwnd != IntPtr.Zero)
-        {
-            int darkFlag = dark ? 1 : 0;
-            DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref darkFlag, 4);
-
-            if (tryBackdrop)
-            {
-                int round = DWMWCP_ROUND;
-                DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref round, 4);
-
-                if (IsWindows11MicaSupported())
-                {
-                    var src = HwndSource.FromHwnd(hwnd);
-                    if (src != null && src.CompositionTarget != null)
-                    {
-                        src.CompositionTarget.BackgroundColor = Colors.Transparent;
-                        var margins = new MARGINS { Left = -1, Right = -1, Top = -1, Bottom = -1 };
-                        int ext = DwmExtendFrameIntoClientArea(hwnd, ref margins);
-                        int mica = DWMSBT_MAINWINDOW;
-                        int hr = DwmSetWindowAttribute(hwnd, DWMWA_SYSTEMBACKDROP_TYPE, ref mica, 4);
-                        micaActive = (ext == 0 && hr == 0);
-                    }
-                }
-                else
-                {
-                    micaActive = false;
-                }
-                SetBrush(res, "MicaTintBg", micaActive
-                    ? (dark ? "#60202020" : "#70F3F3F3")
-                    : (dark ? "#FF202020" : "#FFF3F3F3"));
-            }
-        }
-    }
-
-    static void AnimateFadeIn(UIElement el)
-    {
-        el.Opacity = 0;
-        el.Visibility = Visibility.Visible;
-        var anim = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-        };
-        el.BeginAnimation(UIElement.OpacityProperty, anim);
-    }
-
-    static void SelectComboText(ComboBox box, string value)
-    {
-        if (box == null || string.IsNullOrEmpty(value)) return;
-        for (int i = 0; i < box.Items.Count; i++)
-        {
-            var item = box.Items[i] as ComboBoxItem;
-            if (item != null && string.Equals(item.Content as string, value, StringComparison.OrdinalIgnoreCase))
-            {
-                box.SelectedIndex = i;
-                return;
-            }
-        }
-    }
-
-    static string GetComboText(ComboBox box, string fallback)
-    {
-        var item = box != null ? box.SelectedItem as ComboBoxItem : null;
-        return item != null && item.Content is string ? (string)item.Content : fallback;
-    }
-
-    static Dictionary<string, object> LoadExistingSettings()
-    {
-        try
-        {
-            if (File.Exists(SettingsPath))
-            {
-                var js = new JavaScriptSerializer();
-                return js.Deserialize<Dictionary<string, object>>(File.ReadAllText(SettingsPath));
-            }
-        }
-        catch { }
-        return null;
-    }
-
-    static string GetInstalledVersion()
-    {
-        try
-        {
-            if (File.Exists(TargetExe))
-            {
-                var info = FileVersionInfo.GetVersionInfo(TargetExe);
-                if (!string.IsNullOrWhiteSpace(info.FileVersion)) return info.FileVersion;
-            }
-        }
-        catch { }
-        return null;
-    }
+    [DllImport("shell32.dll")] static extern IntPtr SHAppBarMessage(int msg, ref APPBARDATA data);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string title);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h, int cmd);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int index);
+    [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int index, int value);
+    [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint key, byte alpha, uint flags);
+    [DllImport("user32.dll")] static extern bool SystemParametersInfo(uint action, uint param, IntPtr pv, uint init);
 
     static string SignInXml(string exe, string user)
     {
@@ -388,13 +107,94 @@ static class SetupWizard
                 if (string.Equals(file, TargetExe, StringComparison.OrdinalIgnoreCase))
                 {
                     p.CloseMainWindow();
-                    if (!p.WaitForExit(2000)) p.Kill();
+                    if (!p.WaitForExit(3500)) p.Kill();
                     p.WaitForExit(5000);
                 }
             }
             catch { }
             finally { p.Dispose(); }
         }
+    }
+
+    static void RestoreTaskbarAndCursors()
+    {
+        try
+        {
+            var bars = new List<IntPtr>();
+            IntPtr h = IntPtr.Zero;
+            while ((h = FindWindowEx(IntPtr.Zero, h, "Shell_TrayWnd", null)) != IntPtr.Zero) bars.Add(h);
+            h = IntPtr.Zero;
+            while ((h = FindWindowEx(IntPtr.Zero, h, "Shell_SecondaryTrayWnd", null)) != IntPtr.Zero) bars.Add(h);
+
+            int origState = 0;
+            bool hadState = false;
+            if (File.Exists(TaskbarMarker))
+            {
+                int parsed = 0;
+                if (int.TryParse(File.ReadAllText(TaskbarMarker).Trim(), out parsed))
+                {
+                    origState = parsed;
+                    hadState = true;
+                }
+            }
+
+            foreach (var bar in bars)
+            {
+                int ex = GetWindowLong(bar, -20);
+                if ((ex & 0x80000) != 0)
+                {
+                    SetLayeredWindowAttributes(bar, 0, 255, 2);
+                    SetWindowLong(bar, -20, ex & ~0x80000);
+                }
+                ShowWindowAsync(bar, 8);
+            }
+
+            if (hadState && bars.Count > 0)
+            {
+                var d = new APPBARDATA { cbSize = Marshal.SizeOf(typeof(APPBARDATA)), hWnd = bars[0], lParam = (IntPtr)origState };
+                SHAppBarMessage(10, ref d);
+            }
+            if (File.Exists(TaskbarMarker)) File.Delete(TaskbarMarker);
+        }
+        catch { }
+
+        try
+        {
+            if (File.Exists(CursorMarker))
+            {
+                SystemParametersInfo(0x0057, 0, IntPtr.Zero, 0); // SPI_SETCURSORS
+                File.Delete(CursorMarker);
+            }
+        }
+        catch { }
+    }
+
+    static Dictionary<string, object> LoadExistingSettings()
+    {
+        try
+        {
+            if (File.Exists(SettingsPath))
+            {
+                var js = new JavaScriptSerializer();
+                return js.Deserialize<Dictionary<string, object>>(File.ReadAllText(SettingsPath));
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    static string GetInstalledVersion()
+    {
+        try
+        {
+            if (File.Exists(TargetExe))
+            {
+                var info = FileVersionInfo.GetVersionInfo(TargetExe);
+                if (!string.IsNullOrWhiteSpace(info.FileVersion)) return info.FileVersion;
+            }
+        }
+        catch { }
+        return null;
     }
 
     static void SaveInitialSettings(bool applyPrefs, string style, string appearance, string tone, string borderFx, bool autoHide, string city)
@@ -420,6 +220,16 @@ static class SetupWizard
         File.WriteAllText(tmp, js.Serialize(cfg));
         if (File.Exists(SettingsPath)) File.Replace(tmp, SettingsPath, SettingsPath + ".bak");
         else File.Move(tmp, SettingsPath);
+    }
+
+    static bool TryDelete(Action act)
+    {
+        for (int i = 0; i < 20; i++)
+        {
+            try { act(); return true; }
+            catch { Thread.Sleep(200); }
+        }
+        return false;
     }
 
     static void PerformInstall(
@@ -472,7 +282,7 @@ static class SetupWizard
         {
             k.SetValue("DisplayName", "Liquid Metal Dock");
             k.SetValue("DisplayIcon", TargetExe);
-            k.SetValue("DisplayVersion", "2.4.2");
+            k.SetValue("DisplayVersion", "2.4.3");
             k.SetValue("Publisher", "Samar-019");
             k.SetValue("InstallLocation", InstallDir);
             k.SetValue("UninstallString", "\"" + TargetExe + "\" --uninstall");
@@ -489,63 +299,85 @@ static class SetupWizard
         report(5, 100, "Installation complete!");
     }
 
-    static void UpdateStepIndicators(Window w, int activeStep)
+    static bool PerformUninstall(bool keepSettings, Action<int, int, string> report)
     {
-        var icons = new[] {
-            w.FindName("Step1Icon") as TextBlock,
-            w.FindName("Step2Icon") as TextBlock,
-            w.FindName("Step3Icon") as TextBlock,
-            w.FindName("Step4Icon") as TextBlock
-        };
-        var labels = new[] {
-            w.FindName("Step1Text") as TextBlock,
-            w.FindName("Step2Text") as TextBlock,
-            w.FindName("Step3Text") as TextBlock,
-            w.FindName("Step4Text") as TextBlock
-        };
-        var doneBrush = (Brush)w.Resources["SuccessBrush"];
-        var activeBrush = (Brush)w.Resources["AccentBrush"];
-        var textPrimary = (Brush)w.Resources["TextPrimary"];
-        var textMuted = (Brush)w.Resources["TextTertiary"];
+        bool clean = true;
+        report(1, 15, "Closing running Liquid Metal Dock instance...");
+        StopExisting();
 
-        for (int i = 0; i < 4; i++)
+        report(2, 40, "Restoring Windows taskbar & mouse cursors...");
+        RestoreTaskbarAndCursors();
+
+        report(3, 68, "Removing application files, shortcuts & registry...");
+        SetAutoStart(false);
+
+        string downloaded = null;
+        try
         {
-            int stepNum = i + 1;
-            if (icons[i] == null || labels[i] == null) continue;
-            if (stepNum < activeStep)
+            using (var k = Registry.CurrentUser.OpenSubKey(UninstallKey))
+                if (k != null) downloaded = k.GetValue("Downloaded") as string;
+        }
+        catch { }
+
+        if (File.Exists(TargetExe)) clean &= TryDelete(() => File.Delete(TargetExe));
+        try
+        {
+            string oldExe = Path.Combine(InstallDir, "LiquidMetalDock.old.exe");
+            if (File.Exists(oldExe)) File.Delete(oldExe);
+            if (!string.IsNullOrEmpty(downloaded) && !string.Equals(downloaded, Assembly.GetExecutingAssembly().Location, StringComparison.OrdinalIgnoreCase))
             {
-                icons[i].Text = "\uE73E";
-                icons[i].Foreground = doneBrush;
-                labels[i].Foreground = textPrimary;
-                labels[i].FontWeight = FontWeights.Normal;
-            }
-            else if (stepNum == activeStep)
-            {
-                icons[i].Text = "\uE768";
-                icons[i].Foreground = activeBrush;
-                labels[i].Foreground = textPrimary;
-                labels[i].FontWeight = FontWeights.SemiBold;
-            }
-            else
-            {
-                icons[i].Text = "\uEA3A";
-                icons[i].Foreground = textMuted;
-                labels[i].Foreground = textMuted;
-                labels[i].FontWeight = FontWeights.Normal;
+                string dlOld = Path.Combine(Path.GetDirectoryName(downloaded), "LiquidMetalDock.old.exe");
+                if (File.Exists(dlOld)) File.Delete(dlOld);
             }
         }
+        catch { }
+
+        try { if (File.Exists(StartLink)) File.Delete(StartLink); } catch { }
+        try { if (File.Exists(DesktopLink)) File.Delete(DesktopLink); } catch { }
+        try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false); } catch { }
+        try
+        {
+            if (Directory.Exists(InstallDir) && !Directory.EnumerateFileSystemEntries(InstallDir).Any())
+                Directory.Delete(InstallDir);
+        }
+        catch { }
+
+        if (keepSettings)
+        {
+            report(4, 90, "Keeping your settings folder as requested...");
+        }
+        else
+        {
+            report(4, 90, "Removing saved settings & local data...");
+            if (Directory.Exists(DataDir)) clean &= TryDelete(() => Directory.Delete(DataDir, true));
+        }
+
+        SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
+        report(5, 100, clean ? "Uninstall complete!" : "Uninstall finished with a file still in use.");
+        return clean;
+    }
+
+    static void SetStepLabels(Window w, string s1, string s2, string s3, string s4)
+    {
+        ((TextBlock)w.FindName("Step1Text")).Text = s1;
+        ((TextBlock)w.FindName("Step2Text")).Text = s2;
+        ((TextBlock)w.FindName("Step3Text")).Text = s3;
+        ((TextBlock)w.FindName("Step4Text")).Text = s4;
     }
 
     [STAThread]
     static int Main(string[] args)
     {
-        byte[] exeBytes = ResBytes("LiquidMetalDock.exe");
-
+        byte[] exeBytes = FluentShell.ResBytes("LiquidMetalDock.exe");
         bool silent = args.Any(a => a.Equals("/S", StringComparison.OrdinalIgnoreCase) || a.Equals("--silent", StringComparison.OrdinalIgnoreCase));
+        bool startUninstall = args.Any(a => a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase) || a.Equals("/U", StringComparison.OrdinalIgnoreCase));
+        bool silentKeep = args.Any(a => a.Equals("--keep-settings", StringComparison.OrdinalIgnoreCase) || a.Equals("--keep", StringComparison.OrdinalIgnoreCase));
+
         if (silent)
         {
             try
             {
+                if (startUninstall) return PerformUninstall(silentKeep, (st, p, s) => { }) ? 0 : 1;
                 PerformInstall(exeBytes, true, "Glass", "Auto", "Vivid", "Rainbow", true, false, true, true, "", (st, p, s) => { });
                 Process.Start(new ProcessStartInfo(TargetExe, "--after 0 new") { UseShellExecute = false });
                 return 0;
@@ -554,51 +386,25 @@ static class SetupWizard
         }
 
         var app = new Application();
-        var w = (Window)XamlReader.Parse(ResText("SetupWizard.xaml"));
+        var w = (Window)XamlReader.Parse(FluentShell.ResText("SetupWizard.xaml"));
 
-        // Apply initial theme before showing
-        bool startDark = DetectWindowsDarkMode();
-        ApplyTheme(w, startDark, false);
-
-        w.SourceInitialized += delegate
-        {
-            ApplyTheme(w, isDarkTheme, true);
-        };
-
-        // Load high-DPI app icon (largest frame from ICO)
-        try
-        {
-            var iconBytes = ResBytes("LiquidMetalDock.ico");
-            var decoder = new IconBitmapDecoder(new MemoryStream(iconBytes), BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-            BitmapSource best = decoder.Frames.OrderByDescending(f => f.PixelWidth).FirstOrDefault();
-            if (best != null)
-            {
-                best.Freeze();
-                ((Image)w.FindName("AppIcon")).Source = best;
-                w.Icon = best;
-            }
-        }
-        catch { }
-
-        // Title bar buttons
-        var themeBtn = (Button)w.FindName("ThemeBtn");
-        var minBtn = (Button)w.FindName("MinBtn");
-        var closeBtn = (Button)w.FindName("CloseBtn");
-
-        bool installing = false;
-        bool installed = false;
+        bool busy = false;
+        bool busyIsUninstall = false;
         bool launched = false;
+        bool isDoneUninstall = false;
         int currentStep = 0;
 
-        themeBtn.Click += delegate
+        Action onThemeRefresh = null;
+        FluentShell.WireChrome(w, delegate
         {
-            ApplyTheme(w, !isDarkTheme, false);
-            if (installing) UpdateStepIndicators(w, currentStep);
-        };
-        minBtn.Click += delegate { w.WindowState = WindowState.Minimized; };
-        closeBtn.Click += delegate { if (!installing) w.Close(); };
+            if (onThemeRefresh != null) onThemeRefresh();
+        }, delegate { return !busy; });
+        FluentShell.LoadHeroIcon(w, "LiquidMetalDock.ico");
 
         // Controls
+        var closeBtn = (Button)w.FindName("CloseBtn");
+        var titleGlyph = (TextBlock)w.FindName("TitleGlyph");
+        var titleLabel = (TextBlock)w.FindName("TitleLabel");
         var headline = (TextBlock)w.FindName("Headline");
         var sizeText = (TextBlock)w.FindName("SizeText");
         var installedBadge = (Border)w.FindName("InstalledBadge");
@@ -609,15 +415,25 @@ static class SetupWizard
         var copyHashIcon = (TextBlock)w.FindName("CopyHashIcon");
         var copyHashLabel = (TextBlock)w.FindName("CopyHashLabel");
 
+        var bodyScroll = (ScrollViewer)w.FindName("BodyScroll");
+        var capExpander = (Expander)w.FindName("CapExpander");
+
         var readyView = (StackPanel)w.FindName("ReadyView");
+        var uninstallView = (StackPanel)w.FindName("UninstallView");
         var progressView = (StackPanel)w.FindName("ProgressView");
         var doneView = (StackPanel)w.FindName("DoneView");
+
         var readyFooter = (DockPanel)w.FindName("ReadyFooter");
+        var uninstallFooter = (DockPanel)w.FindName("UninstallFooter");
         var progressFooter = (DockPanel)w.FindName("ProgressFooter");
         var doneFooter = (DockPanel)w.FindName("DoneFooter");
 
         var errorBar = (Border)w.FindName("ErrorBar");
         var errorText = (TextBlock)w.FindName("ErrorText");
+        var uninstallErrorBar = (Border)w.FindName("UninstallErrorBar");
+        var uninstallErrorText = (TextBlock)w.FindName("UninstallErrorText");
+
+        var goUninstallBtn = (Button)w.FindName("GoUninstallBtn");
         var toggleCustomBtn = (Button)w.FindName("ToggleCustomBtn");
         var customBtnLabel = (TextBlock)w.FindName("CustomBtnLabel");
         var customChev = (TextBlock)w.FindName("CustomChev");
@@ -636,9 +452,12 @@ static class SetupWizard
         var desktopShortcut = (CheckBox)w.FindName("DesktopShortcut");
         var applyPrefs = (CheckBox)w.FindName("ApplyPrefs");
         var launchNow = (CheckBox)w.FindName("LaunchNow");
+        var keepSettings = (CheckBox)w.FindName("KeepSettings");
 
         var installBtn = (Button)w.FindName("InstallBtn");
-        var cancelBtn = (Button)w.FindName("CancelBtn");
+        var backToUpdateBtn = (Button)w.FindName("BackToUpdateBtn");
+        var confirmUninstallBtn = (Button)w.FindName("ConfirmUninstallBtn");
+
         var statusText = (TextBlock)w.FindName("StatusText");
         var progressPct = (TextBlock)w.FindName("ProgressPct");
         var bar = (ProgressBar)w.FindName("Bar");
@@ -646,13 +465,13 @@ static class SetupWizard
         var doneTitle = (TextBlock)w.FindName("DoneTitle");
         var doneSubtitle = (TextBlock)w.FindName("DoneSubtitle");
         var doneNote = (TextBlock)w.FindName("DoneNote");
-        var openFolderBtn = (Button)w.FindName("OpenFolderBtn");
+        var doneSecondaryBtn = (Button)w.FindName("DoneSecondaryBtn");
         var donePrimaryBtn = (Button)w.FindName("DonePrimaryBtn");
 
         // Dynamic metadata
-        sizeText.Text = "~" + FormatSize(exeBytes.Length);
+        sizeText.Text = "~" + FluentShell.FormatSize(exeBytes.Length);
         installPath.Text = "Location: " + InstallDir;
-        string fullHash = ComputeSha256(exeBytes);
+        string fullHash = FluentShell.ComputeSha256(exeBytes);
         payloadHashText.Text = "SHA-256: " + fullHash.Substring(0, 12) + "\u2026" + fullHash.Substring(fullHash.Length - 8);
         payloadHashText.ToolTip = fullHash;
 
@@ -670,32 +489,44 @@ static class SetupWizard
             catch { }
         };
 
-        // Detect existing installation (Update mode just like Windows App Installer)
         string existingVer = GetInstalledVersion();
         bool isUpdate = existingVer != null;
-        if (isUpdate)
-        {
-            headline.Text = "Update Liquid Metal Dock?";
-            installBtn.Content = "Update";
-            installedBadgeText.Text = "Installed: " + existingVer;
-            installedBadge.Visibility = Visibility.Visible;
-            applyPrefs.Visibility = Visibility.Visible;
-            applyPrefs.IsChecked = false;
-        }
-        else
-        {
-            applyPrefs.IsChecked = true;
-        }
 
-        // Pre-populate controls from existing settings.json if present
+        Action<bool> refreshInstallModeUI = delegate(bool installedNow)
+        {
+            isUpdate = installedNow;
+            if (isUpdate)
+            {
+                string ver = GetInstalledVersion();
+                headline.Text = "Update Liquid Metal Dock?";
+                installBtn.Content = "Update";
+                installedBadgeText.Text = "Installed: " + (ver ?? "Unknown");
+                installedBadge.Visibility = Visibility.Visible;
+                applyPrefs.Visibility = Visibility.Visible;
+                applyPrefs.IsChecked = false;
+                goUninstallBtn.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                headline.Text = "Install Liquid Metal Dock?";
+                installBtn.Content = "Install";
+                installedBadge.Visibility = Visibility.Collapsed;
+                applyPrefs.Visibility = Visibility.Collapsed;
+                applyPrefs.IsChecked = true;
+                goUninstallBtn.Visibility = Visibility.Collapsed;
+            }
+        };
+
+        refreshInstallModeUI(isUpdate);
+
         var existingCfg = LoadExistingSettings();
         if (existingCfg != null)
         {
             object v;
-            if (existingCfg.TryGetValue("Style", out v) && v is string) SelectComboText(styles, (string)v);
-            if (existingCfg.TryGetValue("Appearance", out v) && v is string) SelectComboText(appearanceBox, (string)v);
-            if (existingCfg.TryGetValue("Tone", out v) && v is string) SelectComboText(toneBox, (string)v);
-            if (existingCfg.TryGetValue("BorderFx", out v) && v is string) SelectComboText(glowBox, (string)v);
+            if (existingCfg.TryGetValue("Style", out v) && v is string) FluentShell.SelectComboText(styles, (string)v);
+            if (existingCfg.TryGetValue("Appearance", out v) && v is string) FluentShell.SelectComboText(appearanceBox, (string)v);
+            if (existingCfg.TryGetValue("Tone", out v) && v is string) FluentShell.SelectComboText(toneBox, (string)v);
+            if (existingCfg.TryGetValue("BorderFx", out v) && v is string) FluentShell.SelectComboText(glowBox, (string)v);
             if (existingCfg.TryGetValue("City", out v) && v is string) city.Text = (string)v;
             if (existingCfg.TryGetValue("AutoHide", out v) && v is bool) autoHide.IsChecked = (bool)v;
         }
@@ -707,12 +538,11 @@ static class SetupWizard
                 quickSummary.Text = "Preserves your current dock style, theme & settings";
                 return;
             }
-            string st = GetComboText(styles, "Glass");
-            string ap = GetComboText(appearanceBox, "Auto");
+            string st = FluentShell.GetComboText(styles, "Glass");
+            string ap = FluentShell.GetComboText(appearanceBox, "Auto");
             string startPart = autoStart.IsChecked == true ? "Start with Windows" : "Manual launch";
             quickSummary.Text = st + " style  \u00B7  " + ap + " appearance  \u00B7  " + startPart;
         };
-
         Action refreshCityHint = delegate
         {
             cityHint.Visibility = string.IsNullOrEmpty(city.Text) ? Visibility.Visible : Visibility.Collapsed;
@@ -728,38 +558,72 @@ static class SetupWizard
         refreshCityHint();
         refreshSummary();
 
-        var bodyScroll = (ScrollViewer)w.FindName("BodyScroll");
-        var capExpander = (Expander)w.FindName("CapExpander");
+        FluentShell.ClampToWorkArea(w, bodyScroll);
+        w.SizeChanged += delegate { FluentShell.ClampToWorkArea(w, bodyScroll); };
 
-        // Keep window cleanly within screen work area when drawers expand
-        Action clampWindowHeight = delegate
+        Action hideAllViews = delegate
         {
-            var wa = SystemParameters.WorkArea;
-            if (bodyScroll != null)
-            {
-                double maxBody = Math.Max(220, wa.Height - 250);
-                bodyScroll.MaxHeight = maxBody;
-            }
-            w.Dispatcher.BeginInvoke((Action)delegate
-            {
-                double bottom = w.Top + w.ActualHeight;
-                if (bottom > wa.Bottom - 16)
-                    w.Top = Math.Max(wa.Top + 12, wa.Bottom - w.ActualHeight - 16);
-                if (w.Top < wa.Top + 8)
-                    w.Top = wa.Top + 8;
-            }, System.Windows.Threading.DispatcherPriority.Loaded);
+            readyView.Visibility = Visibility.Collapsed;
+            uninstallView.Visibility = Visibility.Collapsed;
+            progressView.Visibility = Visibility.Collapsed;
+            doneView.Visibility = Visibility.Collapsed;
+            readyFooter.Visibility = Visibility.Collapsed;
+            uninstallFooter.Visibility = Visibility.Collapsed;
+            progressFooter.Visibility = Visibility.Collapsed;
+            doneFooter.Visibility = Visibility.Collapsed;
         };
-        clampWindowHeight();
-        w.SizeChanged += delegate { clampWindowHeight(); };
 
-        // Toggle Customize drawer (auto-collapse Capabilities so UI stays sleek & compact)
+        Action<bool> setTitleMode = delegate(bool uninstallMode)
+        {
+            if (uninstallMode)
+            {
+                w.Title = "Liquid Metal Dock Uninstaller";
+                titleLabel.Text = "Liquid Metal Dock Uninstaller";
+                titleGlyph.Text = "\uE74D";
+                titleGlyph.Foreground = (System.Windows.Media.Brush)w.Resources["DangerBrush"];
+            }
+            else
+            {
+                w.Title = "Liquid Metal Dock Installer";
+                titleLabel.Text = "Liquid Metal Dock Installer";
+                titleGlyph.Text = "\uE7B8";
+                titleGlyph.Foreground = (System.Windows.Media.Brush)w.Resources["AccentBrush"];
+            }
+        };
+
+        Action<bool> showUninstallConfirm = delegate(bool allowBack)
+        {
+            uninstallErrorBar.Visibility = Visibility.Collapsed;
+            setTitleMode(true);
+            headline.Text = "Uninstall Liquid Metal Dock?";
+            backToUpdateBtn.Visibility = allowBack ? Visibility.Visible : Visibility.Collapsed;
+            hideAllViews();
+            FluentShell.AnimateFadeIn(uninstallView);
+            uninstallFooter.Visibility = Visibility.Visible;
+            FluentShell.ClampToWorkArea(w, bodyScroll);
+        };
+
+        onThemeRefresh = delegate
+        {
+            setTitleMode(uninstallView.Visibility == Visibility.Visible || (busy && busyIsUninstall) || isDoneUninstall);
+            if (busy)
+            {
+                FluentShell.SetProgressBarTone(w, busyIsUninstall);
+                FluentShell.UpdateSteps(w, currentStep, busyIsUninstall);
+            }
+        };
+
+        // Enter uninstall mode directly when invoked with --uninstall or /U
+        if (startUninstall) showUninstallConfirm(false);
+
+        // Toggle Customize drawer
         toggleCustomBtn.Click += delegate
         {
             bool open = customPanel.Visibility != Visibility.Visible;
             if (open)
             {
                 if (capExpander != null) capExpander.IsExpanded = false;
-                AnimateFadeIn(customPanel);
+                FluentShell.AnimateFadeIn(customPanel);
                 customBtnLabel.Text = "Hide options";
                 customChev.Text = "\uE70E";
             }
@@ -769,7 +633,7 @@ static class SetupWizard
                 customBtnLabel.Text = "Customize";
                 customChev.Text = "\uE70D";
             }
-            clampWindowHeight();
+            FluentShell.ClampToWorkArea(w, bodyScroll);
         };
 
         if (capExpander != null)
@@ -782,31 +646,51 @@ static class SetupWizard
                     customBtnLabel.Text = "Customize";
                     customChev.Text = "\uE70D";
                 }
-                clampWindowHeight();
+                FluentShell.ClampToWorkArea(w, bodyScroll);
             };
         }
 
-        // Install / Update flow
+        goUninstallBtn.Click += delegate { showUninstallConfirm(true); };
+        backToUpdateBtn.Click += delegate
+        {
+            hideAllViews();
+            setTitleMode(false);
+            refreshInstallModeUI(GetInstalledVersion() != null);
+            refreshSummary();
+            FluentShell.AnimateFadeIn(readyView);
+            readyFooter.Visibility = Visibility.Visible;
+        };
+
+        // Install / Update action
         installBtn.Click += async delegate
         {
-            if (installing || installed) return;
-            installing = true;
+            if (busy) return;
+            busy = true;
+            busyIsUninstall = false;
+            isDoneUninstall = false;
             errorBar.Visibility = Visibility.Collapsed;
             closeBtn.IsEnabled = false;
             headline.Text = isUpdate ? "Updating Liquid Metal Dock\u2026" : "Installing Liquid Metal Dock\u2026";
+            SetStepLabels(w,
+                "Close any running instance",
+                "Extract LiquidMetalDock.exe",
+                "Apply preferences, shortcuts & app registration",
+                "Configure Windows startup task");
+            FluentShell.SetProgressBarTone(w, false);
 
-            readyView.Visibility = Visibility.Collapsed;
-            readyFooter.Visibility = Visibility.Collapsed;
-            AnimateFadeIn(progressView);
+            hideAllViews();
+            bar.Value = 0;
+            progressPct.Text = "0%";
+            FluentShell.AnimateFadeIn(progressView);
             progressFooter.Visibility = Visibility.Visible;
             currentStep = 1;
-            UpdateStepIndicators(w, 1);
+            FluentShell.UpdateSteps(w, 1, false);
 
             bool optApply = !isUpdate || applyPrefs.IsChecked == true;
-            string selStyle = GetComboText(styles, "Glass");
-            string selApp = GetComboText(appearanceBox, "Auto");
-            string selTone = GetComboText(toneBox, "Vivid");
-            string selGlow = GetComboText(glowBox, "Rainbow");
+            string selStyle = FluentShell.GetComboText(styles, "Glass");
+            string selApp = FluentShell.GetComboText(appearanceBox, "Auto");
+            string selTone = FluentShell.GetComboText(toneBox, "Vivid");
+            string selGlow = FluentShell.GetComboText(glowBox, "Rainbow");
             bool optAuto = autoStart.IsChecked == true;
             bool optHide = autoHide.IsChecked == true;
             bool optStart = startShortcut.IsChecked == true;
@@ -827,21 +711,20 @@ static class SetupWizard
                             bar.Value = pct;
                             progressPct.Text = pct + "%";
                             statusText.Text = msg;
-                            UpdateStepIndicators(w, step);
+                            FluentShell.UpdateSteps(w, step, false);
                         });
                     }));
 
-                await Task.Delay(260); // brief beat so user sees 100% checkmarks
-                installed = true;
-                installing = false;
+                await Task.Delay(260);
+                busy = false;
                 closeBtn.IsEnabled = true;
 
-                progressView.Visibility = Visibility.Collapsed;
-                progressFooter.Visibility = Visibility.Collapsed;
-
+                hideAllViews();
                 headline.Text = isUpdate ? "Liquid Metal Dock updated" : "Liquid Metal Dock installed";
-                doneTitle.Text = isUpdate ? "Updated to version 2.4.2" : "Installed and ready to use";
+                doneTitle.Text = isUpdate ? "Updated to version 2.4.3" : "Installed and ready to use";
                 doneSubtitle.Text = InstallDir;
+                doneSecondaryBtn.Content = "Open folder";
+                doneSecondaryBtn.Visibility = Visibility.Visible;
 
                 if (optLaunch)
                 {
@@ -854,42 +737,127 @@ static class SetupWizard
                     }
                     catch
                     {
+                        launched = false;
                         doneNote.Text = "Ready to launch whenever you like.";
                         donePrimaryBtn.Content = "Launch";
                     }
                 }
                 else
                 {
+                    launched = false;
                     doneNote.Text = "Ready to launch whenever you like.";
                     donePrimaryBtn.Content = "Launch";
                 }
 
-                AnimateFadeIn(doneView);
+                FluentShell.AnimateFadeIn(doneView);
                 doneFooter.Visibility = Visibility.Visible;
             }
             catch (Exception ex)
             {
-                installing = false;
+                busy = false;
                 closeBtn.IsEnabled = true;
-                headline.Text = isUpdate ? "Update Liquid Metal Dock?" : "Install Liquid Metal Dock?";
-                progressView.Visibility = Visibility.Collapsed;
-                progressFooter.Visibility = Visibility.Collapsed;
+                refreshInstallModeUI(isUpdate);
+                hideAllViews();
                 errorText.Text = ex.Message;
                 errorBar.Visibility = Visibility.Visible;
                 installBtn.Content = "Retry";
-                AnimateFadeIn(readyView);
+                FluentShell.AnimateFadeIn(readyView);
                 readyFooter.Visibility = Visibility.Visible;
             }
         };
 
-        openFolderBtn.Click += delegate
+        // Uninstall action
+        confirmUninstallBtn.Click += async delegate
         {
-            try { Process.Start(new ProcessStartInfo("explorer.exe", "\"" + InstallDir + "\"") { UseShellExecute = true }); } catch { }
+            if (busy) return;
+            busy = true;
+            busyIsUninstall = true;
+            isDoneUninstall = true;
+            bool keep = keepSettings.IsChecked == true;
+            uninstallErrorBar.Visibility = Visibility.Collapsed;
+            closeBtn.IsEnabled = false;
+            headline.Text = "Uninstalling Liquid Metal Dock\u2026";
+            SetStepLabels(w,
+                "Close running Liquid Metal Dock instance",
+                "Restore Windows taskbar & mouse cursors",
+                "Remove app files, shortcuts & registration",
+                keep ? "Keep settings folder as requested" : "Remove saved settings & local data");
+            FluentShell.SetProgressBarTone(w, true);
+
+            hideAllViews();
+            bar.Value = 0;
+            progressPct.Text = "0%";
+            FluentShell.AnimateFadeIn(progressView);
+            progressFooter.Visibility = Visibility.Visible;
+            currentStep = 1;
+            FluentShell.UpdateSteps(w, 1, true);
+
+            try
+            {
+                bool clean = await Task.Run(() => PerformUninstall(keep, (step, pct, msg) =>
+                {
+                    w.Dispatcher.BeginInvoke((Action)delegate
+                    {
+                        currentStep = step;
+                        bar.Value = pct;
+                        progressPct.Text = pct + "%";
+                        statusText.Text = msg;
+                        FluentShell.UpdateSteps(w, step, true);
+                    });
+                }));
+
+                await Task.Delay(260);
+                busy = false;
+                closeBtn.IsEnabled = true;
+
+                hideAllViews();
+                headline.Text = "Liquid Metal Dock uninstalled";
+                doneTitle.Text = clean ? "Removed cleanly" : "Removed (restart to finish cleanup)";
+                doneSubtitle.Text = keep
+                    ? "Your normal Windows taskbar is back. Settings were kept at: " + DataDir
+                    : "Your normal Windows taskbar is back. Your personal files were not touched.";
+                doneNote.Text = "You can reinstall anytime from this package.";
+                doneSecondaryBtn.Content = "Reinstall";
+                doneSecondaryBtn.Visibility = Visibility.Visible;
+                donePrimaryBtn.Content = "Close";
+                FluentShell.AnimateFadeIn(doneView);
+                doneFooter.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                busy = false;
+                closeBtn.IsEnabled = true;
+                headline.Text = "Uninstall Liquid Metal Dock?";
+                hideAllViews();
+                uninstallErrorText.Text = ex.Message;
+                uninstallErrorBar.Visibility = Visibility.Visible;
+                FluentShell.AnimateFadeIn(uninstallView);
+                uninstallFooter.Visibility = Visibility.Visible;
+            }
+        };
+
+        doneSecondaryBtn.Click += delegate
+        {
+            if (isDoneUninstall)
+            {
+                isDoneUninstall = false;
+                launched = false;
+                hideAllViews();
+                setTitleMode(false);
+                refreshInstallModeUI(false);
+                refreshSummary();
+                FluentShell.AnimateFadeIn(readyView);
+                readyFooter.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                try { Process.Start(new ProcessStartInfo("explorer.exe", "\"" + InstallDir + "\"") { UseShellExecute = true }); } catch { }
+            }
         };
 
         donePrimaryBtn.Click += delegate
         {
-            if (!launched)
+            if (!isDoneUninstall && !launched)
             {
                 try { Process.Start(new ProcessStartInfo(TargetExe, "--after 0 new") { UseShellExecute = false }); } catch { }
             }
@@ -898,7 +866,7 @@ static class SetupWizard
 
         w.Closing += delegate(object s, System.ComponentModel.CancelEventArgs e)
         {
-            if (installing) e.Cancel = true;
+            if (busy) e.Cancel = true;
         };
 
         app.Run(w);
