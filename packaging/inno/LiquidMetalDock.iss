@@ -149,14 +149,10 @@ begin
   );
 
   Y := ScaleY(4);
-  AddComboRow(LookPage, Y, 'Dock style:', StyleBox,
-    ['Glass', 'Liquid metal', 'Midnight', 'Black', 'White'], 0);
-  AddComboRow(LookPage, Y, 'Appearance:', ModeBox,
-    ['Auto', 'Dark', 'Light'], 0);
-  AddComboRow(LookPage, Y, 'Surface tone:', ToneBox,
-    ['Vivid', 'Deep', 'Soft', 'Frost', 'Warm', 'Cool'], 0);
-  AddComboRow(LookPage, Y, 'Border glow theme:', GlowBox,
-    ['Rainbow', 'Neon', 'RGB', 'Aurora', 'Liquid Metal', 'Sunset', 'Ocean', 'Emerald', 'Sakura', 'Gold', 'Ice', 'Crimson', 'Off'], 0);
+  AddComboRow(LookPage, Y, 'Dock style:', StyleBox, ['Glass', 'Liquid metal', 'Midnight', 'Black', 'White'], 0);
+  AddComboRow(LookPage, Y, 'Appearance:', ModeBox, ['Auto', 'Dark', 'Light'], 0);
+  AddComboRow(LookPage, Y, 'Surface tone:', ToneBox, ['Vivid', 'Deep', 'Soft', 'Frost', 'Warm', 'Cool'], 0);
+  AddComboRow(LookPage, Y, 'Border glow theme:', GlowBox, ['Rainbow', 'Neon', 'RGB', 'Aurora', 'Liquid Metal', 'Sunset', 'Ocean', 'Emerald', 'Sakura', 'Gold', 'Ice', 'Crimson', 'Off'], 0);
 
   CityLbl := TNewStaticText.Create(LookPage);
   CityLbl.Parent := LookPage.Surface;
