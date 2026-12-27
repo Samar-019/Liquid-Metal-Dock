@@ -185,7 +185,14 @@ body::after{content:"";position:fixed;inset:0;z-index:88;pointer-events:none;pad
 .lmd-fx-opt{padding:8px 6px;border-radius:12px;border:1px solid var(--border);background:var(--chip-bg);color:var(--text);font-size:12px;font-weight:600;transition:background .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lmd-fx-opt:hover{background:var(--chip-hover);transform:translateY(-1px)}
 .lmd-fx-opt[aria-pressed="true"]{background:var(--lmd-grad);background-size:260% 260%;animation:lmdRgbFlow 3.5s linear infinite;color:#060810;border-color:transparent;font-weight:700;box-shadow:0 0 18px var(--lmd-glow)}
-.lmd-theme-menu{right:max(14px,calc(50vw - 350px));width:min(368px,calc(100vw - 24px))}
+.lmd-theme-menu{right:max(14px,calc(50vw - 350px));width:min(560px,calc(100vw - 24px));padding:12px 14px;max-height:calc(100svh - 88px);overflow-y:auto}
+.lmd-theme-menu p{margin:0 4px 6px}
+.lmd-theme-menu p.mt{margin-top:9px}
+.lmd-theme-menu .lmd-fx-opts{gap:6px}
+.lmd-theme-menu .lmd-fx-opts:nth-of-type(2){grid-template-columns:repeat(6,minmax(0,1fr))}
+.lmd-theme-menu .lmd-fx-opt{padding:6px 8px;font-size:11.5px}
+#lmd-theme-opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.lmd-theme-menu .lmd-fx-opts:nth-of-type(2){grid-template-columns:repeat(3,minmax(0,1fr))}#lmd-theme-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lmd-theme-opt{display:flex;align-items:center;gap:8px;text-align:left}
 .lmd-sw{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(128,128,148,.45)}
 
@@ -868,21 +875,29 @@ const themeMenu = $('#lmd-theme-menu'), themeBtn = $('#lmd-mode-btn');
 let themeAnchor = null;
 const positionThemeMenu = (anchor, preferAbove) => {
   if (!anchor || anchor === themeBtn) {
-    themeMenu.style.left = ''; themeMenu.style.right = ''; themeMenu.style.top = ''; themeMenu.style.bottom = '';
+    themeMenu.style.left = ''; themeMenu.style.right = ''; themeMenu.style.top = ''; themeMenu.style.bottom = ''; themeMenu.style.maxHeight = '';
     return;
   }
   const r = anchor.getBoundingClientRect();
-  const mw = Math.min(368, innerWidth - 24);
-  const mh = themeMenu.offsetHeight || 340;
+  const mw = themeMenu.offsetWidth || Math.min(560, innerWidth - 24);
+  const mh = themeMenu.offsetHeight || 255;
   let left = r.left + r.width / 2 - mw / 2;
   left = Math.max(12, Math.min(innerWidth - mw - 12, left));
+  const spaceBelow = innerHeight - r.bottom - 14;
   let top = preferAbove ? (r.top - mh - 14) : (r.bottom + 10);
-  if (!preferAbove && top + mh > innerHeight - 16 && r.top - mh - 12 > 64) top = r.top - mh - 12;
+  if (!preferAbove && spaceBelow < 180 && r.top - mh - 12 > 64) {
+    top = r.top - mh - 12;
+  }
+  if (!preferAbove && top + mh > innerHeight - 12) {
+    themeMenu.style.maxHeight = Math.max(160, innerHeight - top - 12) + 'px';
+  } else {
+    themeMenu.style.maxHeight = '';
+  }
   if (preferAbove && top < 64) top = Math.max(64, Math.min(innerHeight - mh - 16, r.bottom + 10));
   themeMenu.style.right = 'auto';
   themeMenu.style.bottom = 'auto';
   themeMenu.style.left = Math.round(left) + 'px';
-  themeMenu.style.top = Math.round(Math.max(12, Math.min(innerHeight - mh - 12, top))) + 'px';
+  themeMenu.style.top = Math.round(Math.max(12, top)) + 'px';
 };
 const toggleThemeMenu = (anchor, preferAbove) => {
   fxMenu.classList.remove('open'); fxBtn.setAttribute('aria-expanded', 'false');
