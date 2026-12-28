@@ -126,6 +126,10 @@
 - Styles, accent colours and your own photo as the background. **Liquid metal** makes the bar, the previews and the menus molten chrome that flows when something moves and lies still when nothing does
 - A choice of animations: apps can open out of a water drop, a drop of liquid metal, a portal, a black hole or like a genie, burn their way through the screen or shatter it like glass, an app that is already open can grow out of its preview, icons can wobble like jelly, flip like a coin or light up like neon, and all of it can be turned off
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Live wallpapers
 
 - 18 moving wallpapers behind your desktop icons: silk, liquid metal, liquid glass, lava, aurora, prism, a black hole, deep space, neon drive, rain on a window and more. Two of them take your own photo
@@ -133,10 +137,18 @@
 - Light: the graphics card draws them, and they stop by themselves while a game or an app covers the desktop. The glass of the bar shows the wallpaper moving behind it
 - Your own Windows wallpaper stays as it is, and is back the moment you turn this off
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Cursor
 
 - A library of 27 animated pointers, 20 trails and 16 click effects (plus 13 one-click presets including **Prism**). Pick one and it is on; change its size and colour
 - No added delay: the pointers are ordinary Windows cursors, which Windows itself draws and moves. Trails and click effects are drawn separately and rest while a game fills the screen
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## Click sounds
 
@@ -152,11 +164,19 @@
 2. Open it. It is not signed, so Windows may show a blue warning. If you are happy to run it, choose **More info**, then **Run anyway**.
 3. Open **Customize** to pick your dock style, theme, appearance, and shortcuts (optional), then press **Install**. That is all: Liquid Metal Dock puts itself in place and becomes your dock. The wallpapers, the cursor and the sounds are off until you turn them on under **Home**. Nothing on your PC changes before that.
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Uninstall
 
 Open **Liquid Metal Dock** from the Start menu, or right-click the bar and choose **Liquid Metal Dock settings**, then choose **Uninstall** under **General**. You can also find it in Windows under **Settings > Apps > Installed apps**. It deletes the app, its settings, shortcuts and the executable you downloaded, and brings your normal Windows taskbar back.
 
 It needs 64-bit Windows 11 and shows on every monitor.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## What it does on your PC
 
@@ -176,11 +196,19 @@ It needs 64-bit Windows 11 and shows on every monitor.
 - The busiest app widget reads the list of running programs, as Task Manager does. The brightness widget talks to your monitor over its cable; a few monitors, and the built-in screen of most laptops, do not answer.
 - The colour picker takes a picture of the screen when you click it, and forgets it once you have picked.
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Build it yourself
 
 Run `build.ps1` in PowerShell. It uses the C# compiler that comes with Windows, so there is nothing to install.
 
 `icon.ps1` draws the app icon.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## Checksums (SHA-256)
 
@@ -194,6 +222,10 @@ Verify your `v2.4.3` download using PowerShell (`Get-FileHash <file> -Algorithm 
 | `LiquidMetalDock-Source.zip` | 1,259,951 bytes | `B7023D25F5EDF51112D045871102DDBB4B5708D0DE606297AEAC49C328AECC45` |
 | `SHA256SUMS.txt` | 380 bytes | `122DAB9F14937F81A9989BD04EAF78F5F556924D497A43551250A782648C1B9F` |
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## Project Docs
 
 - [Changelog](CHANGELOG.md) — release history and highlights
@@ -204,3 +236,7 @@ Verify your `v2.4.3` download using PowerShell (`Get-FileHash <file> -Algorithm 
 - [MIT License](LICENSE)
 
 Not connected to Microsoft.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>

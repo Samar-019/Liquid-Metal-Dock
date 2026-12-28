@@ -2,6 +2,10 @@
 
 All notable changes to **Liquid Metal Dock** are documented in this file.
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## [v2.4.3] — 2026-12-27
 
 ### Added &amp; Changed
@@ -14,6 +18,10 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
   - Embedded `LiquidMetalDock.ico` into `LiquidMetalDock.exe` (`build.ps1`) for crisp high-DPI icons in `Portable.exe` and the main app.
 - **Removed Legacy Secondary Installer Assets:** Removed the legacy secondary installer build and related workflow/doc references in favor of the unified modern `LiquidMetalDock-Setup.exe` installer &amp; uninstaller.
 - **Repo Maintenance:** Updated `.github/workflows/release.yml` default `workflow_dispatch` tag, `README.md` install step instructions, and `docs/sitemap.xml` `<lastmod>`.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## [v2.4.2] — 2026-12-27
 
@@ -29,12 +37,20 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
   - Preserved silent `/S` / `--silent` installation support.
 - **Updated Setup Screenshot (`docs/screenshots/setup-wizard.png`):** Refreshed README preview to showcase the new MSIX App Installer-style setup wizard.
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## [v2.4.1] — 2026-12-27
 
 ### Security &amp; Installer Hardening
 - **Complete PE Assembly Metadata (`LiquidMetalDock.cs`, `SetupWizard.cs`):** Added `AssemblyDescription`, `AssemblyCompany`, `AssemblyCopyright`, `AssemblyFileVersion`, and `AssemblyInformationalVersion` to reduce heuristic false positives on Windows.
 - **Removed `cmd.exe` Self-Delete Ping Loop (`Setup.cs`):** Replaced the hidden `cmd.exe /c for /l ... ping ... & del` uninstall cleanup with native Windows `MoveFileEx(..., MOVEFILE_DELAY_UNTIL_REBOOT)`.
 - **Reproducible CI Releases &amp; SLSA Provenance (`.github/workflows/release.yml`, `.github/workflows/ci.yml`):** Release assets are now compiled directly from public source on GitHub Actions `windows-latest` with `SHA256SUMS.txt` and cryptographic **GitHub Artifact Attestations** (`gh attestation verify`).
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## [v2.4.0] — 2026-12-27
 
@@ -46,6 +62,10 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 - **Package Manifests & Funding:** Added Scoop manifest (`packaging/scoop/liquid-metal-dock.json`), WinGet singleton manifest (`packaging/winget/Samar-019.LiquidMetalDock.yaml`), `.github/FUNDING.yml`, and `scripts/optimize-media.ps1` (optional `ffmpeg` GIF → MP4/WebM script).
 - **Website Performance (`docs/index.html`):** Added `loading="lazy" decoding="async"` on below-the-fold showcase GIFs and added the **`Prism`** cursor effect live on the website (`13` total)!
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## [v2.3.0] — 2026-12-26
 
 ### Added
@@ -54,12 +74,20 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 - **Repository Quality:** Added `Build & Self-Test CI` (`.github/workflows/ci.yml`), `CODE_OF_CONDUCT.md`, `docs/robots.txt`, `docs/sitemap.xml`, and enabled **GitHub Discussions**.
 - Updated `--selftest` to validate all 13 `BorderFx` modes (`Off` + 12 themes).
 
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
+
 ## [v2.2.0] — 2026-12-26
 
 ### Added
 - **All 12 Native Windows Cursor Effects (`Settings > Cursor`):** Added a 1-click **4×3** **`FxPresetList`** grid (`All Combo`, `Comet`, `Neon`, `Aurora`, `RGB`, `Liquid Metal`, `Ripple`, `Sparkle`, `Fireworks`, `Halo Ring`, `Glitch`, `Off`) applying matching native Windows pointer + trail + click effects system-wide (`Library.cs`, `Settings.xaml`).
 - **Expanded Trail & Click Engines (`Sparks.cs`):** Added **`All Combo`**, **`Aurora`**, **`RGB`**, **`Liquid Metal`**, **`Ripple`**, **`Halo Ring`**, and **`Glitch`** trails plus **`All Combo`**, **`Neon Burst`**, **`Liquid Metal`**, and **`Glitch`** click effects — keeping all previous trails & clicks intact with safe palette indexing.
 - Updated `--selftest` to verify all 12 presets and new trail/click effect registrations.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## [v2.1.0] — 2026-12-26
 
@@ -72,6 +100,10 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 
 ### Fixed
 - **In-App Auto-Updater (`Update.cs`):** Updated release asset lookup from the removed `LiquidMetalDock.exe` to **`LiquidMetalDock-Portable.exe`** (and updated `--selftest` accordingly) so automatic updates detect and verify future releases cleanly.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
 
 ## [v2.0.0] — 2026-12-26
 
@@ -91,3 +123,7 @@ All notable changes to **Liquid Metal Dock** are documented in this file.
 - **Volume & Audio Controls:** Resolved grayed-out app/music volume slider (`-`), improved active audio session detection across Store/UWP/browser/hashed AUMIDs, preserved volume on mute/unmute, added auto-unmute on drag/scroll, mouse-wheel scrolling (±2%), and proper COM resource cleanup.
 - **Quick Settings & Media:** Hardened WinRT radio access with timeouts, added clickable fallback to Windows Settings, inline right-click **Sound output** switcher, safe Dark mode registry toggle, SMTC media commands with retry cooldown, and high-DPI sizing/text-trimming fixes.
 - **Volume Mixer, Brightness & System:** Added WMI brightness fallback for built-in laptop displays, hardened Volume Mixer background thread handling, and replaced hardcoded drive labels with dynamic system drive names.
+
+<p align="center">
+  <img src="docs/screenshots/rainbow-divider.gif" width="860" alt="">
+</p>
